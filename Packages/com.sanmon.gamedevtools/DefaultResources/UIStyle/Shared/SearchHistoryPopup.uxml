@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:dev="Sanmon.GameDevTools.GameUI" editor-extension-mode="False">
+    <ui:Style src="GameDevToolLayout.uss" />
+    <ui:Style src="Controls.uss" />
+    <ui:VisualElement name="searchHistoryPopup" class="search-history-popup">
+        <dev:TextureElement class="texture texture-surface" picking-mode="Ignore" />
+        <ui:VisualElement class="theme-shadow" picking-mode="Ignore" />
+        <dev:TextureElement class="texture texture-frame texture-dialog-frame" picking-mode="Ignore" />
+        <ui:VisualElement class="theme-popup-outline" picking-mode="Ignore" />
+        <ui:ScrollView name="searchHistoryScroll" class="search-history-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto" />
+    </ui:VisualElement>
+</ui:UXML>

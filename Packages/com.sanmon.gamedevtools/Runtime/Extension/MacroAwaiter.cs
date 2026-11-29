@@ -5,7 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 
-namespace GameConsole.Extension
+namespace Sanmon.GameDevTools.Extension
 {
     /// <summary> 将命令异步返回值观察一次, 宏停止只取消等待而不终止业务操作. </summary>
     internal static class MacroAwaiter

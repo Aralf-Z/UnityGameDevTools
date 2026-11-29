@@ -1,25 +1,27 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:dev="GameConsole.UI" editor-extension-mode="False">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:dev="Sanmon.GameDevTools.GameUI" editor-extension-mode="False">
     <ui:Template name="optionPageTemplate" src="GameDevToolOptions.uxml" />
     <ui:Template name="cheatPageTemplate" src="GameDevToolCheat.uxml" />
     <ui:Template name="consolePageTemplate" src="GameDevToolConsole.uxml" />
     <ui:Template name="macroPageTemplate" src="GameDevToolMacro.uxml" />
-    <ui:Template name="floatingSettingsTemplate" src="ToolkitFloatingSettings.uxml" />
-    <ui:Template name="commandDetailsTemplate" src="ToolkitCommandDetails.uxml" />
-    <ui:Template name="helpWindowTemplate" src="ToolkitHelpWindow.uxml" />
+    <ui:Template name="floatingSettingsTemplate" src="FloatingSettings.uxml" />
+    <ui:Template name="commandDetailsTemplate" src="CommandDetails.uxml" />
+    <ui:Template name="helpWindowTemplate" src="HelpWindow.uxml" />
     <ui:Style src="GameDevToolLayout.uss" />
-    <ui:Style src="ToolkitControls.uss" />
-    <ui:VisualElement name="toolkitLayers" class="dev-layers" picking-mode="Ignore">
+    <ui:Style src="Controls.uss" />
+    <ui:VisualElement name="layers" class="dev-layers" picking-mode="Ignore">
         <ui:VisualElement name="floatingLogPreview" class="floating-log-preview is-hidden" picking-mode="Ignore">
             <ui:VisualElement name="floatingPreviewLines" class="floating-log-lines" picking-mode="Ignore" />
         </ui:VisualElement>
-        <ui:VisualElement name="toolkitDesktop" class="dev-desktop" picking-mode="Ignore">
-            <ui:VisualElement name="toolkitWindow" class="dev-window">
+        <ui:VisualElement name="desktop" class="dev-desktop" picking-mode="Ignore">
+            <ui:VisualElement name="window" class="dev-window">
                 <ui:VisualElement class="theme-shadow" picking-mode="Ignore" />
+                <dev:TextureElement class="texture texture-frame texture-window-frame" picking-mode="Ignore" />
                 <ui:VisualElement class="theme-window-surface">
+                    <dev:TextureElement class="texture texture-surface" picking-mode="Ignore" />
                     <ui:VisualElement name="windowHeader" class="header">
                         <ui:VisualElement class="window-heading" picking-mode="Ignore">
                             <ui:Label name="windowTitle" text="@loc:ui.Window.windowTitle.text" class="title" />
-                            <dev:ToolkitHeaderPattern class="window-header-pattern" picking-mode="Ignore" />
+                            <dev:HeaderPattern class="window-header-pattern" picking-mode="Ignore" />
                         </ui:VisualElement>
                         <ui:VisualElement class="window-controls" picking-mode="Ignore">
                             <ui:Button name="helpWindow" text="@loc:icon.help" tooltip="@loc:ui.Window.helpWindow.tooltip" class="help-button" />
@@ -46,11 +48,10 @@
                     </ui:VisualElement>
                     <ui:VisualElement class="footer muted" picking-mode="Ignore">
                         <ui:Label name="shortcutHint" class="shortcut-hint" picking-mode="Ignore" />
-                        <ui:Label name="toolkitVersion" class="toolkit-version" picking-mode="Ignore" />
+                        <ui:Label name="version" class="version" picking-mode="Ignore" />
                     </ui:VisualElement>
                     <ui:VisualElement name="windowResizeHandle" class="resize-handle" tooltip="@loc:ui.Window.resize.tooltip">
-                        <ui:Image name="windowResizeImage" picking-mode="Ignore" />
-                        <ui:Label name="windowResizeFallback" class="is-hidden" picking-mode="Ignore" />
+                        <dev:TextureElement name="windowResizeImage" class="texture window-resize-image" picking-mode="Ignore" />
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
@@ -63,11 +64,17 @@
                 </ui:VisualElement>
                 <ui:VisualElement name="commandHoverDetails" class="command-hover-details is-hidden">
                     <ui:VisualElement class="theme-shadow" picking-mode="Ignore" />
+                    <dev:TextureElement class="texture texture-frame texture-dialog-frame" picking-mode="Ignore" />
                     <ui:Instance template="commandDetailsTemplate" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="windowResizePreview" class="resize-preview is-hidden" picking-mode="Ignore" />
+            <ui:VisualElement name="floatingMacroShortcuts" class="floating-macro-shortcuts is-hidden">
+                <ui:Button name="floatingMacroShortcut1" class="floating-macro-shortcut is-hidden" />
+                <ui:Button name="floatingMacroShortcut2" class="floating-macro-shortcut is-hidden" />
+            </ui:VisualElement>
             <ui:VisualElement name="floatingTool" class="floating-tool is-hidden">
+                <dev:TextureElement class="texture texture-floating-badge" picking-mode="Ignore" />
                 <ui:VisualElement class="floating-badge-frame" picking-mode="Ignore" />
                 <ui:VisualElement class="floating-badge-mark-a" picking-mode="Ignore" />
                 <ui:VisualElement class="floating-badge-mark-b" picking-mode="Ignore" />
@@ -95,6 +102,8 @@
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="floatingSettings" class="floating-settings is-hidden">
+                <dev:TextureElement class="texture texture-frame texture-dialog-frame" picking-mode="Ignore" />
+                <dev:TextureElement class="texture texture-surface" picking-mode="Ignore" />
                 <ui:Instance template="floatingSettingsTemplate" />
             </ui:VisualElement>
             <ui:Instance name="helpWindowHost" template="helpWindowTemplate" class="help-layer is-hidden" picking-mode="Ignore" />

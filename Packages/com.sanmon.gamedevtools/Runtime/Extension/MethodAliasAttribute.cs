@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace GameConsole.Extension
+namespace Sanmon.GameDevTools.Extension
 {
     /// <summary> 定义命令和参数在作弊面板中的显示别名. </summary>
     public class MethodAliasAttribute : Attribute

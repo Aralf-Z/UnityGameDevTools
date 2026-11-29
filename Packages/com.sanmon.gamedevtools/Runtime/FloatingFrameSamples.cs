@@ -1,6 +1,6 @@
 using System;
 
-namespace GameConsole
+namespace Sanmon.GameDevTools
 {
     [Flags]
     internal enum FloatingFrameMetrics

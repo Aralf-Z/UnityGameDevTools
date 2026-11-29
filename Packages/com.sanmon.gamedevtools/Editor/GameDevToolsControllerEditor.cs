@@ -6,7 +6,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GameConsole.Editor
+namespace Sanmon.GameDevTools.Editor
 {
     /// <summary> 直接编辑唯一 JSON 配置, 不向总控序列化第二份配置. </summary>
     [CustomEditor(typeof(GameDevToolsController))]

@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <ui:Style src="GameDevToolLayout.uss" />
-    <ui:Style src="ToolkitControls.uss" />
+    <ui:Style src="Controls.uss" />
     <ui:VisualElement name="optionContent" class="page options-page">
         <ui:ScrollView name="optionsScroll" class="settings-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden">
             <ui:VisualElement name="settingsContent" class="settings-content">
@@ -88,7 +88,6 @@
                         <ui:Label name="cheatSettingsTitle" text="@loc:ui.Options.cheatSettingsTitle.text" class="settings-section-title" />
                         <ui:Button name="helpCheatSettings" text="@loc:icon.help" tooltip="@loc:ui.Options.helpCheatSettings.tooltip" class="help-button" />
                     </ui:VisualElement>
-                    <ui:Label text="@loc:ui.Options.label32.text" class="settings-section-hint" />
                     <ui:VisualElement class="settings-section-rows">
                         <ui:SliderInt name="cheatPreviewLogLines" label="@loc:ui.Options.cheatPreviewLogLines.label" class="setting-row floating-setting-slider dev-horizontal-slider cheat-log-option" />
                         <ui:IntegerField name="cheatSearchHistoryCapacity" label="@loc:ui.Options.cheatSearchHistoryCapacity.label" is-delayed="true" tooltip="@loc:ui.Options.cheatSearchHistoryCapacity.tooltip" class="setting-row" />
@@ -106,7 +105,6 @@
                         <ui:Label name="floatingSettingsTitle" text="@loc:ui.Options.floatingSettingsTitle.text" class="settings-section-title" />
                         <ui:Button name="helpFloatingOptions" text="@loc:icon.help" tooltip="@loc:ui.Options.helpFloatingOptions.tooltip" class="help-button" />
                     </ui:VisualElement>
-                    <ui:Label text="@loc:ui.Options.label43.text" class="settings-section-hint" />
                     <ui:VisualElement class="settings-section-rows">
                         <ui:Toggle name="floatingShowLogs" label="@loc:ui.Options.floatingShowLogs.label" class="setting-row" />
                         <ui:SliderInt name="floatingLogLines" label="@loc:ui.Options.floatingLogLines.label" class="setting-row floating-setting-slider dev-horizontal-slider" />

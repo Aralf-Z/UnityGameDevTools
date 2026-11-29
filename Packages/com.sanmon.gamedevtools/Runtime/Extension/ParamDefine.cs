@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 
-namespace GameConsole.Extension
+namespace Sanmon.GameDevTools.Extension
 {
     /// <summary> 参数信息. </summary>
     public class ParamDefine

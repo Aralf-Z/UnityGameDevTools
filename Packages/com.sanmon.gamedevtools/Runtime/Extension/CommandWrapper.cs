@@ -5,7 +5,7 @@ using System.Reflection;
 using UnityEngine;
 using RedSaw.CommandLineInterface;
 
-namespace GameConsole.Extension
+namespace Sanmon.GameDevTools.Extension
 {
     /// <summary> 汇总命令的别名, 参数定义和作弊显示信息. </summary>
     public class CommandWrapper

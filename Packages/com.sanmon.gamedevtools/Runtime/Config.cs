@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using UnityEngine;
-using GameConsole.Extension;
+using Sanmon.GameDevTools.Extension;
 
-namespace GameConsole
+namespace Sanmon.GameDevTools
 {
     /// <summary> 开发工具设置及持久化数据的统一入口. </summary> 
     public static partial class Config
@@ -270,6 +270,7 @@ namespace GameConsole
         // 统一磁盘数据, Inspector 和运行时的边界.
         private static void Normalize(GameDevToolsConfig data)
         {
+            NormalizeMacroShortcuts(data);
             data.mainTagger = NormalizeMainTagger(data.mainTagger);
             data.keyCode = ToolShortcut.NormalizeKey(data.keyCode);
             data.keyModifier = ToolShortcut.NormalizeModifier(data.keyModifier);

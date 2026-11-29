@@ -1,12 +1,15 @@
 using System;
 using System.Text;
+using Sanmon.GameDevTools.GameUI;
 
-namespace GameConsole.Extension
+namespace Sanmon.GameDevTools.Extension
 {
     /// <summary> 宏的元数据与逐行正文. </summary>
     public sealed class Macro
     {
         public const int MAX_BODY_LINES = Config.MAX_MACRO_BODY_LINES;
+
+        internal const string BUILT_IN_ID_PREFIX = "attribute:";
 
         private static Action<Macro> _runner;
 
@@ -22,7 +25,7 @@ namespace GameConsole.Extension
 
         public Macro(string source)
         {
-            name = ToolkitLocalization.Get("ui.Macro.labels");
+            name = Localization.Get("ui.Macro.labels");
             desc = string.Empty;
             var body = new StringBuilder();
             var inBody = false;
@@ -70,6 +73,8 @@ namespace GameConsole.Extension
         public string ToSource() => Compose(name, desc, macro);
 
         public void Invoke() => _runner?.Invoke(this);
+
+        internal static bool IsBuiltInId(string id) => id?.StartsWith(BUILT_IN_ID_PREFIX, StringComparison.Ordinal) == true;
 
         /// <summary> 宏服务建立时登记通用入口, 返回仅释放该次登记的清理操作. </summary>
         internal static Action BindRunner(Action<Macro> runner)

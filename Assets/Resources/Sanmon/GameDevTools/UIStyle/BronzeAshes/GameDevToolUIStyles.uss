@@ -1,3 +1,4 @@
+@import url("UITextures.uss");
 :root {
     --dev-background: #102326;
     --dev-surface: #1b3538;
@@ -7,6 +8,8 @@
     --dev-muted: #adb9aa;
     --dev-accent: #285557;
     --theme-accent: #ddc47d;
+    --menu-hover-background: var(--theme-accent);
+    --menu-hover-text: var(--dev-background);
     --theme-screen: #0a191d;
     color: var(--dev-text);
 }
@@ -534,6 +537,7 @@ Button.help-button {
     border-left-color: var(--dev-opacity-border-left);
     border-radius: 0px;
 }
+
 
 .resize-handle {
     color: var(--theme-accent);
@@ -1148,32 +1152,6 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
     overflow: visible;
 }
 
-.theme-shadow {
-    display: flex;
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    --dev-opacity-background: transparent;
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-    background-image: url("WindowFrame.png");
-    -unity-background-scale-mode: stretch-to-fill;
-    -unity-slice-left: 24;
-    -unity-slice-right: 24;
-    -unity-slice-top: 24;
-    -unity-slice-bottom: 24;
-    -unity-slice-scale: 0.5px;
-}
-
-.dev-window > .theme-shadow {
-    left: -7px;
-    right: -7px;
-    top: -7px;
-    bottom: -7px;
-    -unity-slice-scale: 1px;
-}
 
 .search-history-popup > .theme-shadow {
     display: none;
@@ -1894,12 +1872,6 @@ Button:disabled .preset-name {
     background-color: var(--dev-opacity-background);
 }
 
-.cheat-splitter:hover, .cheat-splitter.dragging {
-    --dev-opacity-background: #b59a56;
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-}
-
 .command-hover-details {
     --dev-opacity-background: #173034;
     --dev-opacity-background-set: 1;
@@ -2266,7 +2238,7 @@ Button:disabled .preset-name {
     overflow: hidden;
 }
 
-.toolkit-dialog-header {
+.dialog-header {
     --dev-opacity-background: #193236;
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
@@ -2416,36 +2388,6 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
     border-radius: 0;
 }
 
-.floating-badge-frame {
-    left: 2px;
-    top: 0;
-    right: auto;
-    bottom: auto;
-    width: 56px;
-    height: 56px;
-    border-width: 0;
-    border-radius: 0;
-    rotate: 0deg;
-    background-image: url("FloatingBadge.png");
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-position: center center;
-    --dev-opacity-image-tint: #e7e1ca;
-    --dev-opacity-image-tint-set: 1;
-    -unity-background-image-tint-color: var(--dev-opacity-image-tint);
-}
-
-.floating-tool:hover .floating-badge-frame {
-    --dev-opacity-image-tint: #fff3d4;
-}
-
-.floating-tool.docked .floating-badge-frame {
-    --dev-opacity-image-tint: #f5e7b8;
-}
-
-.floating-badge-mark-a, .floating-badge-mark-b, .floating-badge-prefix, .floating-icon {
-    display: none;
-}
 
 .floating-tool > Button.floating-settings-button {
     right: 0;
@@ -2488,11 +2430,6 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
     padding: 7px;
 }
 
-.window-header-pattern {
-    --header-pattern-image: url("HeaderPattern.png");
-    --header-pattern-width: 160;
-    --header-pattern-height: 64;
-}
 
 #helpHeader {
     background-image: none;

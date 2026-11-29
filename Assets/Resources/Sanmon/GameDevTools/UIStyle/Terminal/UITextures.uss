@@ -1,0 +1,25 @@
+/* 仅配置公共纹理素材与参数. 槽位实现位于 Shared/Textures.uss. */
+:root {
+    --texture-surface-image: none;
+    --texture-surface-width: 128px;
+    --texture-surface-height: 128px;
+    --texture-surface-tint: white;
+    --texture-window-frame-image: none;
+    --texture-window-frame-border-size: 12;
+    --texture-window-frame-offset: 0px;
+    --texture-dialog-frame-border-size: 12;
+    --texture-dialog-frame-offset: 0px;
+    --texture-frame-tint: white;
+    --texture-header-pattern-image: none;
+    --texture-header-tile-width: 256;
+    --texture-header-tile-height: 64;
+    --texture-header-fade: 32;
+    --texture-header-decoration-image: none;
+    --texture-header-tint: white;
+    --texture-floating-badge-image: none;
+    --texture-floating-badge-tint: white;
+    --texture-floating-badge-hover-tint: white;
+    --texture-floating-badge-docked-tint: white;
+    --texture-window-resize-image: url("WindowResize.png");
+    --texture-window-resize-tint: white;
+}

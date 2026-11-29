@@ -1,0 +1,7 @@
+{
+  "name": "Sanmon.SurvivorDemo.PlayModeTests",
+  "rootNamespace": "Sanmon.SurvivorDemo.Tests",
+  "references": ["Sanmon.SurvivorDemo"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}

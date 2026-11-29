@@ -1,0 +1,38 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="CodexStyles.uss" />
+    <ui:VisualElement name="codexScreen" class="codex-screen" focusable="true">
+        <ui:VisualElement class="codex-window">
+            <ui:VisualElement class="codex-header">
+                <ui:VisualElement class="codex-heading">
+                    <ui:Label text="FIELD ARCHIVE / 战地档案" class="codex-eyebrow" />
+                    <ui:Label text="图鉴" class="codex-title" />
+                </ui:VisualElement>
+                <ui:Button name="closeCodex" text="返回 · ESC" class="codex-button codex-close" />
+            </ui:VisualElement>
+            <ui:ScrollView name="codexCategories" mode="Horizontal" class="codex-categories" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" />
+            <ui:VisualElement class="codex-navigation">
+                <ui:Button name="codexPrevious" text="‹" tooltip="上一个对象 / 左方向键" class="codex-button codex-arrow" />
+                <ui:ScrollView name="codexEntries" mode="Horizontal" class="codex-entries" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" />
+                <ui:Button name="codexNext" text="›" tooltip="下一个对象 / 右方向键" class="codex-button codex-arrow" />
+            </ui:VisualElement>
+            <ui:VisualElement name="codexContent" class="codex-content">
+                <ui:VisualElement class="codex-preview-panel">
+                    <ui:Label name="codexPreviewCaption" text="基础形态" class="codex-eyebrow codex-preview-caption" />
+                    <ui:Image name="codexPreview" class="codex-preview" />
+                    <ui:Label text="独立展台 · 自动旋转" class="codex-preview-hint" />
+                </ui:VisualElement>
+                <ui:ScrollView name="codexDetails" class="codex-details" horizontal-scroller-visibility="Hidden">
+                    <ui:Label name="codexId" class="codex-eyebrow" />
+                    <ui:Label name="codexTitle" class="codex-object-title" />
+                    <ui:Label name="codexDescription" class="codex-description" />
+                    <ui:Label text="基础数据" class="codex-section-title" />
+                    <ui:VisualElement name="codexValues" class="codex-values" />
+                </ui:ScrollView>
+            </ui:VisualElement>
+            <ui:VisualElement class="codex-footer">
+                <ui:Label text="滚轮 / 拖动浏览页签 · ← → 切换对象" class="codex-footer-hint" />
+                <ui:Label name="codexCounter" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

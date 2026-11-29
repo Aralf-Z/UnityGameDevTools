@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEngine;
-using GameConsole.Extension;
+using Sanmon.GameDevTools.Extension;
 using RedSaw.CommandLineInterface;
 
-namespace GameConsole
+namespace Sanmon.GameDevTools
 {
     public static partial class Config
     {
@@ -170,25 +170,27 @@ namespace GameConsole
 
         internal static IEnumerable<Macro> LoadMacros() => Document.macros.Select(entry => new Macro(entry.source) { Id = entry.id });
 
-        internal static bool TrySaveMacros(IEnumerable<Macro> macros, string deletedId, out bool pinsChanged, out string error)
+        internal static bool TrySaveMacros(IEnumerable<Macro> macros, string deletedId, out bool settingsChanged, out string error)
         {
             var entries = macros.Select(macro => new MacroEntry { id = macro.Id, source = macro.ToSource() })
                 .ToList();
             var settings = Data;
 
-            pinsChanged = deletedId != null && settings.cheatPinnedMacros.Contains(deletedId);
-            if (pinsChanged)
+            settingsChanged = deletedId != null && (settings.cheatPinnedMacros.Contains(deletedId) || settings.floatingMacroShortcuts.Contains(deletedId));
+            if (settingsChanged)
             {
                 settings = Snapshot();
                 settings.cheatPinnedMacros.Remove(deletedId);
+                RemoveUnavailableMacroShortcuts(settings, entries.Select(entry => entry.id));
             }
 
             if (!TryWrite(settings, entries, out error)) return false;
 
             _document.macros = entries;
-            if (pinsChanged)
+            if (settingsChanged)
             {
                 _document.settings.cheatPinnedMacros = settings.cheatPinnedMacros;
+                _document.settings.floatingMacroShortcuts = settings.floatingMacroShortcuts;
             }
 
             return true;
@@ -239,6 +241,7 @@ namespace GameConsole
 
                 return !macroFields.TryGetValue("source", out var source) || source.Value == "null" || !ids.Add(entry.id);
             });
+            RemoveUnavailableMacroShortcuts(loaded.settings, loaded.macros.Select(entry => entry.id));
             return loaded;
         }
 

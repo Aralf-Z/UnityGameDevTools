@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
-namespace GameConsole
+namespace Sanmon.GameDevTools
 {
     /// <summary> 检查 JsonUtility 会补默认值或转换类型的字段, 具体数据仍由 JsonUtility 读取. </summary>
     internal static class JsonShape

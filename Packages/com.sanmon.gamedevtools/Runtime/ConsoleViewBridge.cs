@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using GameConsole.UI;
+using Sanmon.GameDevTools.GameUI;
 using RedSaw.CommandLineInterface;
 
-namespace GameConsole
+namespace Sanmon.GameDevTools
 {
     /// <summary> 使用独立日志服务的缓存, 转发原控制器的渲染和输入调用. </summary>
     internal sealed class ConsoleViewBridge : IConsoleRenderer, IConsoleInput, IStructuredConsoleRenderer, IDisposable
@@ -94,7 +94,7 @@ namespace GameConsole
 
         public bool ShowOrHide => false;
 
-        private ToolkitView _view;
+        private View _view;
 
         private Action<string> _onSubmit;
 
@@ -102,7 +102,7 @@ namespace GameConsole
 
         private bool _disposed;
 
-        public void Attach(ToolkitView view)
+        public void Attach(View view)
         {
             _view = view;
             view.Renderer.BindOnSubmit(Submit);

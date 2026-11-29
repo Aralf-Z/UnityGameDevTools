@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:dev="Sanmon.GameDevTools.GameUI" editor-extension-mode="False">
+    <ui:Style src="GameDevToolLayout.uss" />
+    <ui:Style src="Controls.uss" />
+    <ui:VisualElement class="macro-shortcut-hint" picking-mode="Ignore">
+        <dev:TextureElement class="texture texture-surface" picking-mode="Ignore" />
+        <dev:TextureElement class="texture texture-frame texture-dialog-frame" picking-mode="Ignore" />
+        <ui:Label name="macroShortcutHintText" enable-rich-text="false" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

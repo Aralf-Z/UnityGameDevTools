@@ -1,3 +1,4 @@
+@import url("UITextures.uss");
 :root {
     --dev-background: #0a0e12;
     --dev-surface: #0d141b;
@@ -7,6 +8,8 @@
     --dev-muted: #83a68c;
     --dev-accent: #1b3824;
     --theme-accent: #8be9fd;
+    --menu-hover-background: var(--theme-accent);
+    --menu-hover-text: var(--dev-background);
     --theme-screen: #0a0e12;
     color: var(--dev-text);
 }
@@ -528,6 +531,7 @@ Button.help-button {
     border-left-color: var(--dev-opacity-border-left);
     border-radius: 0px;
 }
+
 
 .resize-handle {
     color: var(--theme-accent);

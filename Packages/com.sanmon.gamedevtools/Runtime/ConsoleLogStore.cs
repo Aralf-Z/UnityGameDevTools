@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using RedSaw.CommandLineInterface;
 
-namespace GameConsole
+namespace Sanmon.GameDevTools
 {
     /// <summary> 可组合的日志类型筛选, 全部关闭时不显示日志. </summary>
     [Flags]

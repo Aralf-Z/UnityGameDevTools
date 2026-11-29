@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <ui:Style src="GameDevToolLayout.uss" />
-    <ui:Style src="ToolkitControls.uss" />
-    <ui:Template name="macroGridTemplate" src="ToolkitMacroGrid.uxml" />
+    <ui:Style src="Controls.uss" />
+    <ui:Template name="macroGridTemplate" src="MacroGrid.uxml" />
     <ui:VisualElement name="cheatContent" class="page cheat-page">
         <ui:VisualElement name="commandTagToolbar" class="cheat-toolbar">
             <ui:VisualElement name="commandTags" class="command-tags" />
@@ -20,9 +20,7 @@
                 <ui:Button name="showMacros" text="@loc:ui.Cheat.showMacros.text" class="command-button fixed-macro-entry" />
                 <ui:ListView name="commandList" class="command-list" fixed-item-height="46" />
             </ui:VisualElement>
-            <ui:VisualElement name="cheatSplitter" class="cheat-splitter" tooltip="@loc:ui.Cheat.cheatSplitter.tooltip">
-                <ui:Label text="@loc:ui.Cheat.label8.text" picking-mode="Ignore" />
-            </ui:VisualElement>
+            <ui:VisualElement name="cheatSplitter" class="cheat-splitter" picking-mode="Ignore" />
             <ui:VisualElement class="details-column">
                 <ui:VisualElement class="help-heading">
                     <ui:Label name="commandDescription" text="" class="command-description" />

@@ -1,7 +1,11 @@
 {
   "name": "GameDevTools.Editor",
-  "rootNamespace": "GameConsole.Editor",
-  "references": ["GameDevTools.Runtime"],
-  "includePlatforms": ["Editor"],
+  "rootNamespace": "Sanmon.GameDevTools.Editor",
+  "references": [
+    "GameDevTools.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
   "autoReferenced": true
 }

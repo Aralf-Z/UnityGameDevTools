@@ -1,7 +1,7 @@
 using UnityEngine;
 using RedSaw.CommandLineInterface;
 
-namespace GameConsole
+namespace Sanmon.GameDevTools
 {
     /// <summary> 独立于总控和界面的主线程日志采集. </summary>
     internal static class DevelopmentLogSystem

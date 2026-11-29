@@ -1,3 +1,4 @@
+@import url("UITextures.uss");
 :root {
     --cel-ink: #1a1a2e;
     --cel-paper: #d4cfc5;
@@ -14,6 +15,8 @@
     --dev-text: #1a1a2e;
     --dev-muted: #4f5062;
     --dev-accent: #4ea8de;
+    --menu-hover-background: var(--cel-blue);
+    --menu-hover-text: var(--cel-ink);
     color: var(--cel-ink);
     -unity-font-style: bold;
 }
@@ -729,6 +732,7 @@ Button:disabled .preset-name {
     border-left-color: var(--dev-opacity-border-left);
     border-radius: 0;
 }
+
 
 .resize-handle {
     color: var(--cel-ink);

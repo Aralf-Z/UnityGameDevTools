@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <ui:Style src="GameDevToolLayout.uss" />
-    <ui:Style src="ToolkitControls.uss" />
+    <ui:Style src="Controls.uss" />
     <ui:VisualElement name="macroContent" class="page macro-page">
         <ui:ScrollView name="macroColumnsScroll" mode="Horizontal" vertical-scroller-visibility="Hidden" class="macro-layout-scroll">
             <ui:VisualElement name="macroColumns" class="macro-columns">

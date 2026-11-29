@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace GameConsole
+namespace Sanmon.GameDevTools
 {
     /// <summary> 工具开关键可选的单个前置修饰键, 不区分左右侧. </summary>
     public enum ShortcutModifier

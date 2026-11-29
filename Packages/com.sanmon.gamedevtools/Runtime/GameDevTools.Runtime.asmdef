@@ -1,6 +1,6 @@
 {
   "name": "GameDevTools.Runtime",
-  "rootNamespace": "GameConsole",
+  "rootNamespace": "Sanmon.GameDevTools",
   "references": [],
   "autoReferenced": true
 }

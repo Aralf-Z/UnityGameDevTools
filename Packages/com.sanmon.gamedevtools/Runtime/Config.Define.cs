@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GameConsole
+namespace Sanmon.GameDevTools
 {
     /// <summary> 配置默认值, 范围和工具运行时限制的统一定义. </summary>
     public static partial class Config

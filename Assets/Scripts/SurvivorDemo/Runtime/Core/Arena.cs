@@ -1,0 +1,272 @@
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using UnityEngine;
+
+namespace Sanmon.SurvivorDemo
+{
+    /// <summary> 纯代码、集中更新的俯视角生存试验场。无预制体或场景烘焙依赖。 </summary>
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "Sanmon.SurvivorDemo", null, "SurvivorArena")]
+    public sealed partial class Arena : MonoBehaviour
+    {
+        public static Arena Instance { get; private set; }
+        public const float ArenaRadius = 26;
+        public int EnemyLimit => _waves.enemyLimit;
+        public float RunDuration => _waves.runDuration;
+        public Stats Stats { get; private set; } = new();
+        public bool IsPaused { get; private set; }
+        public bool HasEnded { get; private set; }
+        public bool HasWon { get; private set; }
+        public int PendingModifications { get; private set; }
+        public int PendingSkills { get; private set; }
+        public bool IsChoosingReward => HasPendingReward && _rewardWindowOpen;
+        public bool IsChoosingSkill => IsChoosingReward && _rewardChoices[0].kind == RewardKind.Skill;
+        public SkillCatalog SkillCatalog => _skills;
+        public WaveCatalog WaveCatalog => _waves;
+        public EnemyCatalog EnemyCatalog => _enemyCatalog;
+        public LevelCatalog LevelCatalog => _levels;
+        public EnemySkillCatalog EnemySkillCatalog => _enemySkills;
+        public bool AutoSpawn { get; set; } = true;
+        public bool AutoAttack { get; set; } = true;
+        public int EnemyCount => _enemies.Count;
+        public int ProjectileCount => _projectiles.Count;
+        public int GemCount => _gems.Count;
+        public Vector3 PlayerPosition => _player != null ? _player.position : Vector3.zero;
+        public CancellationToken Lifetime => _lifetime.Token;
+        public float GameSpeed { get => _gameSpeed; set { _gameSpeed = FiniteClamp(value, 0.25f, 3); ApplyTimeScale(); } }
+        public float SfxVolume { get => _audio != null ? _audio.volume : 0; set { if (_audio != null) _audio.volume = FiniteClamp(value, 0, 1); } }
+
+        private readonly List<Enemy> _enemies = new();
+        private readonly Dictionary<string, Stack<Enemy>> _enemyPool = new(StringComparer.Ordinal);
+        private readonly List<Projectile> _projectiles = new();
+        private readonly Stack<Projectile> _projectilePool = new();
+        private readonly List<Gem> _gems = new();
+        private readonly Stack<Gem> _gemPool = new();
+        private readonly List<FrostZone> _frostZones = new();
+        private readonly int[] _skillLevels = new int[Skills.SKILL_COUNT];
+        private readonly int[] _skillModifications = new int[Skills.SKILL_COUNT];
+        private readonly float[] _readyAt = new float[Skills.SKILL_COUNT];
+        private readonly CancellationTokenSource _lifetime = new();
+        private System.Random _random;
+        private SkillCatalog _skills;
+        private WaveCatalog _waves;
+        private EnemyCatalog _enemyCatalog;
+        private LevelCatalog _levels;
+        private EnemySkillCatalog _enemySkills;
+        private bool _initialized;
+        private float _originalTimeScale;
+        private float _gameSpeed = 1;
+        private float _nextSpawn;
+        private bool _hasAutoSpawned;
+        private float _boltFollowUpAt = -1;
+        private bool _boltFollowUpBurst;
+        private Vector3 _boltFollowUpDirection;
+        private int _boltVolleysRemaining;
+        private float _invulnerableUntil;
+        private float _dashUntil;
+        private float _dashReadyAt;
+        private float _moveOverrideRemaining;
+        private Vector2 _moveOverride;
+        private Vector3 _facing = Vector3.forward;
+        private Vector3 _dashDirection;
+        private int _bestKills;
+        private Transform _world;
+        private Transform _player;
+        private Transform _playerBody;
+        private Transform[] _orbiters = Array.Empty<Transform>();
+
+        public void Initialize(Font font = null, Configuration configuration = null)
+        {
+            if (_initialized) return;
+            if (Instance != null && Instance != this) throw new InvalidOperationException("Only one Arena can run at a time.");
+            SetConfiguration(configuration ?? Configuration.Load());
+            _initialized = true;
+            Instance = this;
+            _originalTimeScale = Time.timeScale;
+            _bestKills = PlayerPrefs.GetInt("GameDevTools.Survivor.BestKills", 0);
+            BuildWorld();
+            BuildHud(font);
+            ResetRun(42);
+            ReturnToMainMenu();
+        }
+
+        public void RestartRun(int seed = 42)
+        {
+            if (!_initialized) throw new InvalidOperationException("Arena has not been initialized.");
+            if (!Configuration.UsesWebRequest) SetConfiguration(Configuration.Load());
+            IsInMainMenu = false;
+            _hasStartedRun = true;
+            _isSettingsOpen = false;
+            _codex?.Hide();
+            ResetRun(seed);
+        }
+
+        private void ResetRun(int seed)
+        {
+            _audio.Stop();
+            _audio.UnPause();
+            ClearEnemies(false);
+            foreach (var projectile in _projectiles) { projectile.root.gameObject.SetActive(false); _projectilePool.Push(projectile); }
+            _projectiles.Clear();
+            foreach (var gem in _gems) { gem.root.gameObject.SetActive(false); _gemPool.Push(gem); }
+            _gems.Clear();
+            ClearEffects();
+            _damageZones.Clear();
+            ClearEnemyProjectiles();
+            var initialHealth = _levels.MaxHealthAtLevel(1);
+            Stats = new Stats
+            {
+                Health = initialHealth,
+                MaxHealth = initialHealth,
+                HealthRegenerationPerSecond = _levels.HealthRegenerationAtLevel(1),
+                BaseDamage = _levels.BaseDamageAtLevel(1)
+            };
+            _random = new System.Random(seed);
+            _player.position = Vector3.zero;
+            _facing = Vector3.forward;
+            IsPaused = HasEnded = HasWon = false;
+            AutoSpawn = AutoAttack = true;
+            _gameSpeed = 1;
+            _nextSpawn = _waves.firstSpawnDelay;
+            _hasAutoSpawned = false;
+            _boltFollowUpAt = -1;
+            _boltVolleysRemaining = 0;
+            _invulnerableUntil = _dashUntil = _dashReadyAt = 0;
+            _moveOverrideRemaining = 0;
+            ResetProgression();
+            ConfigureOrbiters();
+            ApplyTimeScale();
+            SpawnGroups(_waves.initialSpawns);
+            SpawnGroups(_waves.waves[0].entrySpawns);
+            Toast("试验开始  /  SURVIVE " + TimeSpan.FromSeconds(RunDuration).ToString(@"mm\:ss"));
+            RefreshHud(true);
+        }
+
+        private void Update()
+        {
+            if (!_initialized) return;
+            if (Input.GetKeyDown(KeyCode.Escape)) HandleMenuEscape();
+            UpdateRewardPresentation();
+            _codex?.Tick(Time.unscaledDeltaTime);
+            var movement = Vector2.zero;
+            if (!IsInMainMenu && !IsPaused && !IsCodexOpen && !IsChoosingReward && !HasEnded)
+            {
+                movement = CameraRelativeMovement(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")));
+                if (Input.GetKeyDown(KeyCode.Space)) Dash();
+            }
+
+            TickSimulation(Mathf.Min(Time.deltaTime, 0.1f), movement);
+            RefreshHud(false);
+        }
+
+        public void TickSimulation(float deltaTime, Vector2 movement)
+        {
+            if (!_initialized || IsInMainMenu || IsPaused || IsCodexOpen || IsChoosingReward || HasEnded || deltaTime <= 0) return;
+            deltaTime = FiniteClamp(deltaTime, 0, 0.1f);
+            if (!IsFinite(movement.x) || !IsFinite(movement.y)) throw new ArgumentException("Movement must be finite.");
+            Stats.Elapsed += deltaTime;
+            if (Stats.Health > 0 && Stats.Health < Stats.MaxHealth && IsFinite(Stats.HealthRegenerationPerSecond) && Stats.HealthRegenerationPerSecond > 0)
+                Stats.Health = Mathf.Min(Stats.MaxHealth, Stats.Health + Stats.HealthRegenerationPerSecond * deltaTime);
+            if (_moveOverrideRemaining > 0) { movement = _moveOverride; _moveOverrideRemaining -= deltaTime; }
+            var direction = new Vector3(movement.x, 0, movement.y);
+            direction = Vector3.ClampMagnitude(direction, 1);
+            if (direction.sqrMagnitude > 0.001f) _facing = direction.normalized;
+            var dashing = Stats.Elapsed < _dashUntil;
+            var dashMultiplier = Parameters(SkillKind.Dash).dashSpeedMultiplier;
+            _player.position = Constrain(PlayerPosition + (dashing ? _dashDirection * dashMultiplier : direction) * (Stats.MoveSpeed * deltaTime), 0.5f);
+            _playerBody.localRotation = Quaternion.Slerp(_playerBody.localRotation, Quaternion.LookRotation(_facing), 1 - Mathf.Exp(-16 * deltaTime));
+            _playerBody.localPosition = new Vector3(0, 1.05f + Mathf.Sin(Stats.Elapsed * (direction.sqrMagnitude > 0 ? 14 : 3)) * 0.055f, 0);
+            _playerBody.localScale = new Vector3(0.85f, dashing ? 0.8f : 1, 0.85f);
+
+            var waveIndex = _waves.IndexAt(Stats.Elapsed);
+            var wave = waveIndex + 1;
+            if (wave != Stats.Wave)
+            {
+                Stats.Wave = wave;
+                SpawnGroups(_waves.waves[waveIndex].entrySpawns);
+                Toast("第 " + wave + " 波  /  " + _waves.waves[waveIndex].displayName);
+                Debug.Log("[Survivor] Wave " + wave);
+            }
+
+            if (AutoSpawn && Stats.Elapsed >= _nextSpawn)
+            {
+                var definition = _waves.waves[waveIndex];
+                _hasAutoSpawned = true;
+                _nextSpawn = Stats.Elapsed + definition.spawnInterval;
+                var id = definition.enemyPool[_random.Next(definition.enemyPool.Length)];
+                Spawn(id, definition.spawnCount);
+            }
+
+            TickBoltFollowUp();
+            if (AutoAttack)
+            {
+                for (var i = 0; i < Skills.COMBAT_SKILL_COUNT; i++)
+                    if ((SkillKind)i != SkillKind.Orbit) TryAutoCast((SkillKind)i, AutoCastRange((SkillKind)i));
+            }
+            TickFrostZones();
+            TickDamageZones();
+            TickBleeding();
+            TickEnemies(deltaTime);
+            if (HasEnded) return;
+            TickEnemyProjectiles(deltaTime);
+            if (HasEnded) return;
+            TickProjectiles(deltaTime);
+            TickGems(deltaTime);
+            if (IsChoosingReward) return;
+            TickOrbiters();
+            TickEffects(deltaTime);
+            if (Stats.Elapsed >= RunDuration) EndRun(true);
+        }
+
+        public void SetPaused(bool paused)
+        {
+            if (HasEnded || IsInMainMenu) return;
+            if (!paused) _codex?.Hide();
+            IsPaused = paused;
+            ApplyTimeScale();
+            RefreshHud(true);
+        }
+
+        public void EndRun(bool won)
+        {
+            if (HasEnded) return;
+            HasEnded = true;
+            PendingModifications = 0;
+            PendingSkills = 0;
+            _pendingRewards.Clear();
+            _rewardChoices.Clear();
+            HasWon = won;
+            IsPaused = false;
+            _audio.UnPause();
+            ApplyTimeScale();
+            _bestKills = Mathf.Max(_bestKills, Stats.Kills);
+            PlayerPrefs.SetInt("GameDevTools.Survivor.BestKills", _bestKills);
+            PlayerPrefs.Save();
+            PlayTone(won ? 2 : 1);
+            Debug.Log("[Survivor] " + (won ? "Victory" : "Defeated") + " kills=" + Stats.Kills);
+            RefreshHud(true);
+        }
+
+        private void ApplyTimeScale()
+        {
+            if (!_initialized) return;
+            Time.timeScale = IsInMainMenu || IsPaused || IsCodexOpen || IsChoosingReward || HasEnded ? 0 : _gameSpeed;
+            if (_audio == null) return;
+            if (IsInMainMenu || IsPaused || IsCodexOpen || IsChoosingReward) _audio.Pause(); else _audio.UnPause();
+        }
+        public static bool IsFinite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
+        public static float FiniteClamp(float value, float min, float max) => IsFinite(value) ? Mathf.Clamp(value, min, max) : throw new ArgumentOutOfRangeException(nameof(value), "Value must be finite.");
+
+        private void OnDestroy()
+        {
+            if (!_initialized) return;
+            _lifetime.Cancel();
+            _lifetime.Dispose();
+            _codex?.Dispose();
+            ReleaseHud();
+            ReleaseWorld();
+            if (Instance == this) { Instance = null; Time.timeScale = _originalTimeScale; }
+        }
+
+    }
+}

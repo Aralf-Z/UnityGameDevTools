@@ -5,20 +5,15 @@
 ## 开发
 
 1. 用 Unity Hub 添加并打开本仓库根目录，使用 **Unity 2022.3.62f3**。
-2. 打开 `Assets/Scenes/Development.unity`（也可使用菜单 `GameDevTools > Open Development Scene`）。
-3. 进入 Play Mode，按反引号键打开控制台，调试 Console、Cheat、Macro、Options。
+2. 打开 `Assets/Scenes/SurvivorDemo.unity`。
+3. 进入 Play Mode，按当前配置的快捷键打开开发工具，默认是反引号键，调试 Console、Cheat、Macro、Options。
 4. 在 `Packages/com.sanmon.gamedevtools` 中修改源码及资源，Unity 会直接编译本地嵌入式包。
 
-`Assets` 放开发场景和宿主脚本；通用功能与回归测试放在包内，避免复制源码导致重复编译。原有资源 GUID、程序集名称和命名空间保持不变。
+`Assets` 放开发场景和宿主脚本；可复用功能集中在包内，避免复制源码导致重复编译。资源 GUID 和程序集名称保持不变。除 CommandLine 外，包命名空间统一为 `Sanmon.GameDevTools` 及对应目录；GameUI 使用 `Sanmon.GameDevTools.GameUI`，类型、脚本和关联 UI 资源使用无旧前缀名称。
 
-## 测试
+## 验证
 
-`Window > General > Test Runner` 中运行 EditMode 和 PlayMode 测试，manifest 已通过 `testables` 启用包测试。命令行：
-
-```powershell
-unity test . --mode EditMode --output TestResults/editmode.xml
-unity test . --mode PlayMode --output TestResults/playmode.xml
-```
+当前仓库不包含自动化测试程序集。使用 SurvivorDemo 检查四页、四套默认风格、中英文本地化、窗口缩放和浮标设置，维护要求见 [UI 统一规范](Packages/com.sanmon.gamedevtools/DefaultResources/README.md)。隔离验证脚本和报告放在工作区临时目录，不加入正式 Assets 或分发包。
 
 缓存、IDE 文件和测试报告均由 `.gitignore` 排除。旧开发工程的本机缓存保留在忽略目录 `LegacyProjectCache~/DevelopmentProject`。
 
@@ -94,4 +89,4 @@ https://github.com/Aralf-Z/UnityGameDevTools.git?path=/Packages/com.sanmon.gamed
 
 此前不含 `?path=` 的地址仅适用于旧目录结构。使用方应在迁移发布后更新地址，由 Unity 重新解析锁文件。
 
-使用方法见 [包 README](Packages/com.sanmon.gamedevtools/README.md)，详细说明见 [开发与验证](Packages/com.sanmon.gamedevtools/Documentation~/development.md) 和 [编码规范](Packages/com.sanmon.gamedevtools/Documentation~/coding-standard.md)。许可：[MIT](LICENSE)。
+使用方法见 [包 README](Packages/com.sanmon.gamedevtools/README.md)，UI 维护与验证见 [统一规范](Packages/com.sanmon.gamedevtools/DefaultResources/README.md)。许可：[MIT](LICENSE)。

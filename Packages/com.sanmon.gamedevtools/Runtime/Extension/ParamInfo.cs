@@ -1,6 +1,6 @@
 using System;
 
-namespace GameConsole.Extension
+namespace Sanmon.GameDevTools.Extension
 {
     /// <summary> Param info. </summary>
     public class ParamInfo

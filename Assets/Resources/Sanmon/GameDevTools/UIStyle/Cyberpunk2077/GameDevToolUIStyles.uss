@@ -1,3 +1,4 @@
+@import url("UITextures.uss");
 :root {
     --cp-red: #ff5a6b;
     --cp-cyan: #69f2ed;
@@ -11,6 +12,8 @@
     --dev-muted: #a7808c;
     --dev-accent: #1d3038;
     --theme-accent: #69f2ed;
+    --menu-hover-background: var(--theme-accent);
+    --menu-hover-text: var(--dev-background);
     --theme-screen: #080c14;
     color: var(--dev-text);
 }
@@ -533,6 +536,7 @@ Button.help-button {
     border-radius: 0px;
 }
 
+
 .resize-handle {
     color: var(--theme-accent);
 }
@@ -1052,7 +1056,7 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
 
 .theme-dialog-surface {
     padding: 16px;
-    -unity-slice-scale: 0.75px;
+
 }
 
 
@@ -1143,12 +1147,8 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
     --dev-opacity-background: transparent;
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
-    background-image: url("PanelFrame.png");
-    -unity-background-scale-mode: stretch-to-fill;
-    -unity-slice-left: 16;
-    -unity-slice-top: 16;
-    -unity-slice-right: 16;
-    -unity-slice-bottom: 16;
+
+
     border-width: 1px;
     --dev-opacity-border-top: transparent;
     --dev-opacity-border-right: transparent;
@@ -1172,12 +1172,6 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
     -unity-font-style: bold;
 }
 
-.window-header-pattern {
-    --header-pattern-image: url("InterfacePattern.png");
-    --header-pattern-width: 256;
-    --header-pattern-height: 48;
-    --header-pattern-fade: 48;
-}
 
 .footer {
     --dev-opacity-background: transparent;
@@ -1186,7 +1180,7 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
     color: var(--cp-red);
 }
 
-.toolkit-version {
+.version {
     color: var(--cp-cyan);
 }
 

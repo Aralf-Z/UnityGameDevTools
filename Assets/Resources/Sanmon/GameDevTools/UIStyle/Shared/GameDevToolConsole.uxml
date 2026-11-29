@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <ui:Style src="GameDevToolLayout.uss" />
-    <ui:Style src="ToolkitControls.uss" />
+    <ui:Style src="Controls.uss" />
     <ui:VisualElement name="consoleContent" class="page console-page">
         <ui:VisualElement class="toolbar">
             <ui:Label name="consoleTitle" text="" class="section-title" />

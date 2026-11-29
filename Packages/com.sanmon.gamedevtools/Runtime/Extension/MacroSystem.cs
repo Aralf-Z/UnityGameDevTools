@@ -5,8 +5,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 using RedSaw.CommandLineInterface;
+using Sanmon.GameDevTools.GameUI;
 
-namespace GameConsole.Extension
+namespace Sanmon.GameDevTools.Extension
 {
     /// <summary> 当前开发工具拥有的宏注册, 保存及执行服务. </summary>
     public sealed class MacroSystem : IDisposable
@@ -28,12 +29,12 @@ namespace GameConsole.Extension
         {
             get
             {
-                if (_statusCache == null || _statusVersion != ToolkitLocalization.Version)
+                if (_statusCache == null || _statusVersion != Localization.Version)
                 {
                     _statusCache = _statusKey == null
                         ? _statusRaw
-                        : ToolkitLocalization.Format(_statusKey, _statusArguments);
-                    _statusVersion = ToolkitLocalization.Version;
+                        : Localization.Format(_statusKey, _statusArguments);
+                    _statusVersion = Localization.Version;
                 }
 
                 return _statusCache;
@@ -107,7 +108,7 @@ namespace GameConsole.Extension
                 }
                 catch (Exception exception)
                 {
-                    _output(ToolkitLocalization.Format("ui.MacroSystem.Tick", ("p0", (object)(command.name)), ("p1", (object)(exception.GetBaseException().Message))));
+                    _output(Localization.Format("ui.MacroSystem.Tick", ("p0", (object)(command.name)), ("p1", (object)(exception.GetBaseException().Message))));
                 }
             }
 
@@ -127,11 +128,11 @@ namespace GameConsole.Extension
             {
                 try
                 {
-                    AddBuiltIn("attribute:" + command.name + ":" + attribute.name, attribute.name, attribute.desc, MacroCompiler.BuildCommand(command, attribute.parameters));
+                    AddBuiltIn(Macro.BUILT_IN_ID_PREFIX + command.name + ":" + attribute.name, attribute.name, attribute.desc, MacroCompiler.BuildCommand(command, attribute.parameters));
                 }
                 catch (Exception exception)
                 {
-                    _output(ToolkitLocalization.Format("ui.MacroSystem.Register", ("p0", (object)(attribute.name)), ("p1", (object)(command.name)), ("p2", (object)(exception.GetBaseException().Message))));
+                    _output(Localization.Format("ui.MacroSystem.Register", ("p0", (object)(attribute.name)), ("p1", (object)(command.name)), ("p2", (object)(exception.GetBaseException().Message))));
                 }
             }
         }
@@ -170,9 +171,9 @@ namespace GameConsole.Extension
 
             var items = _macros.Where(macro => !macro.IsBuiltIn && macro.Id != value.Id);
 
-            if (!Config.TrySaveMacros(items, value.Id, out var pinsChanged, out error)) return false;
+            if (!Config.TrySaveMacros(items, value.Id, out var settingsChanged, out error)) return false;
             _macros.RemoveAll(macro => macro.Id == value.Id);
-            if (pinsChanged)
+            if (settingsChanged)
             {
                 Config.NotifySettingsChanged();
             }
@@ -235,7 +236,7 @@ namespace GameConsole.Extension
 
             if (errors.Count > 0)
             {
-                _output(ToolkitLocalization.Format("ui.MacroSystem.AddBuiltIn", ("p0", (object)(name)), ("p1", (object)(string.Join("; ", errors)))));
+                _output(Localization.Format("ui.MacroSystem.AddBuiltIn", ("p0", (object)(name)), ("p1", (object)(string.Join("; ", errors)))));
                 return;
             }
 
@@ -284,7 +285,7 @@ namespace GameConsole.Extension
                     else
                     {
                         var result = _commands.vm.ExecuteRoot(step.tree);
-                        var completion = MacroAwaiter.ObserveAsync(result, _owner, lifetime, message => _output(ToolkitLocalization.Format("ui.MacroSystem.ExecuteAsync.2", ("p0", (object)(name)), ("p1", (object)(step.line)), ("p2", (object)(message)))));
+                        var completion = MacroAwaiter.ObserveAsync(result, _owner, lifetime, message => _output(Localization.Format("ui.MacroSystem.ExecuteAsync.2", ("p0", (object)(name)), ("p1", (object)(step.line)), ("p2", (object)(message)))));
 
                         if (step.wait)
                         {

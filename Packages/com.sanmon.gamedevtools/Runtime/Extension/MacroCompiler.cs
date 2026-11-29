@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using RedSaw.CommandLineInterface;
+using Sanmon.GameDevTools.GameUI;
 
-namespace GameConsole.Extension
+namespace Sanmon.GameDevTools.Extension
 {
     /// <summary> 编辑器可定位的宏正文诊断, 行号从一开始. </summary>
     public sealed class MacroDiagnostic
@@ -21,7 +22,7 @@ namespace GameConsole.Extension
         }
 
         public override string ToString() => Line > 0
-            ? ToolkitLocalization.Format("ui.MacroCompiler.ToString", ("p0", (object)(Line)), ("p1", (object)(Message)))
+            ? Localization.Format("ui.MacroCompiler.ToString", ("p0", (object)(Line)), ("p1", (object)(Message)))
             : Message;
     }
 
@@ -46,7 +47,7 @@ namespace GameConsole.Extension
 
             if (string.IsNullOrWhiteSpace(macro.name))
             {
-                errors.Add(new MacroDiagnostic(0, ToolkitLocalization.Get("ui.MacroCompiler.Compile")));
+                errors.Add(new MacroDiagnostic(0, Localization.Get("ui.MacroCompiler.Compile")));
             }
 
             var loops = new Stack<int>();
@@ -55,7 +56,7 @@ namespace GameConsole.Extension
 
             if (lines.Length > Config.MAX_MACRO_BODY_LINES)
             {
-                errors.Add(new MacroDiagnostic(Config.MAX_MACRO_BODY_LINES + 1, ToolkitLocalization.Format("ui.MacroCompiler.Compile.2", ("p0", (object)(Config.MAX_MACRO_BODY_LINES)), ("p1", (object)(lines.Length)))));
+                errors.Add(new MacroDiagnostic(Config.MAX_MACRO_BODY_LINES + 1, Localization.Format("ui.MacroCompiler.Compile.2", ("p0", (object)(Config.MAX_MACRO_BODY_LINES)), ("p1", (object)(lines.Length)))));
                 return errors;
             }
 
@@ -81,14 +82,14 @@ namespace GameConsole.Extension
                     {
                         if (loops.Count > 0)
                         {
-                            errors.Add(new MacroDiagnostic(index + 1, ToolkitLocalization.Get("ui.MacroCompiler.Compile.3")));
+                            errors.Add(new MacroDiagnostic(index + 1, Localization.Get("ui.MacroCompiler.Compile.3")));
                         }
 
                         var args = tree.R.children;
 
                         if (args.Length != 1 || args[0].opcode != SyntaxTreeCode.FactorInt || !int.TryParse(args[0].data, NumberStyles.None, CultureInfo.InvariantCulture, out step.repeatCount) || step.repeatCount < Config.MIN_MACRO_REPEAT_COUNT || step.repeatCount > Config.MAX_MACRO_REPEAT_COUNT)
                         {
-                            errors.Add(new MacroDiagnostic(index + 1, ToolkitLocalization.Get("ui.MacroCompiler.Compile.4")));
+                            errors.Add(new MacroDiagnostic(index + 1, Localization.Get("ui.MacroCompiler.Compile.4")));
                         }
 
                         loops.Push(steps.Count);
@@ -97,13 +98,13 @@ namespace GameConsole.Extension
                     {
                         if (tree.R.children.Length != 0)
                         {
-                            errors.Add(new MacroDiagnostic(index + 1, ToolkitLocalization.Get("ui.MacroCompiler.Compile.5")));
+                            errors.Add(new MacroDiagnostic(index + 1, Localization.Get("ui.MacroCompiler.Compile.5")));
                         }
 
                         step.repeatEnd = true;
                         if (loops.Count == 0)
                         {
-                            errors.Add(new MacroDiagnostic(index + 1, ToolkitLocalization.Get("ui.MacroCompiler.Compile.6")));
+                            errors.Add(new MacroDiagnostic(index + 1, Localization.Get("ui.MacroCompiler.Compile.6")));
                         }
                         else
                         {
@@ -116,7 +117,7 @@ namespace GameConsole.Extension
 
                         if (args.Length > 1)
                         {
-                            throw new FormatException(ToolkitLocalization.Get("ui.MacroCompiler.Compile.7"));
+                            throw new FormatException(Localization.Get("ui.MacroCompiler.Compile.7"));
                         }
 
                         if (args.Length == 0)
@@ -134,13 +135,13 @@ namespace GameConsole.Extension
                         {
                             if (args[0].opcode != SyntaxTreeCode.FactorFloat && args[0].opcode != SyntaxTreeCode.FactorInt)
                             {
-                                throw new FormatException(ToolkitLocalization.Get("ui.MacroCompiler.Compile.9"));
+                                throw new FormatException(Localization.Get("ui.MacroCompiler.Compile.9"));
                             }
 
                             step.seconds = Convert.ToSingle(MacroText.ConvertLiteral(args[0].data, typeof(float)));
                             if (float.IsNaN(step.seconds) || float.IsInfinity(step.seconds) || step.seconds < 0)
                             {
-                                throw new FormatException(ToolkitLocalization.Get("ui.MacroCompiler.Compile.10"));
+                                throw new FormatException(Localization.Get("ui.MacroCompiler.Compile.10"));
                             }
 
                             step.delay = true;
@@ -161,12 +162,12 @@ namespace GameConsole.Extension
 
             foreach (var opening in loops)
             {
-                errors.Add(new MacroDiagnostic(steps[opening].line, ToolkitLocalization.Get("ui.MacroCompiler.Compile.11")));
+                errors.Add(new MacroDiagnostic(steps[opening].line, Localization.Get("ui.MacroCompiler.Compile.11")));
             }
 
             if (steps.Count == 0 && errors.Count == 0)
             {
-                errors.Add(new MacroDiagnostic(0, ToolkitLocalization.Get("ui.MacroCompiler.Compile.12")));
+                errors.Add(new MacroDiagnostic(0, Localization.Get("ui.MacroCompiler.Compile.12")));
             }
 
             return errors;
@@ -181,7 +182,7 @@ namespace GameConsole.Extension
 
             if (string.IsNullOrWhiteSpace(macro.name))
             {
-                errors.Add(new MacroDiagnostic(0, ToolkitLocalization.Get("ui.MacroCompiler.CompileBuiltIn")));
+                errors.Add(new MacroDiagnostic(0, Localization.Get("ui.MacroCompiler.CompileBuiltIn")));
             }
 
             try
@@ -191,7 +192,7 @@ namespace GameConsole.Extension
                 RequireCall(tree);
                 if (!_commands.TryGetValue(tree.L.data, out var command))
                 {
-                    throw new FormatException(ToolkitLocalization.Format("ui.MacroCompiler.CompileBuiltIn.2", ("p0", (object)(tree.L.data))));
+                    throw new FormatException(Localization.Format("ui.MacroCompiler.CompileBuiltIn.2", ("p0", (object)(tree.L.data))));
                 }
 
                 var infos = command.methodInfo.GetParameters();
@@ -199,14 +200,14 @@ namespace GameConsole.Extension
 
                 if (count > infos.Length)
                 {
-                    throw new FormatException(ToolkitLocalization.Format("ui.MacroCompiler.CompileBuiltIn.3", ("p0", (object)(command.name)), ("p1", (object)(infos.Length))));
+                    throw new FormatException(Localization.Format("ui.MacroCompiler.CompileBuiltIn.3", ("p0", (object)(command.name)), ("p1", (object)(infos.Length))));
                 }
 
                 for (var i = count; i < infos.Length; i++)
                 {
                     if (!infos[i].HasDefaultValue)
                     {
-                        throw new FormatException(ToolkitLocalization.Format("ui.MacroCompiler.CompileBuiltIn.4", ("p0", (object)(infos[i].Name))));
+                        throw new FormatException(Localization.Format("ui.MacroCompiler.CompileBuiltIn.4", ("p0", (object)(infos[i].Name))));
                     }
                 }
 
@@ -225,7 +226,7 @@ namespace GameConsole.Extension
         {
             if (tree.opcode != SyntaxTreeCode.Call || tree.children.Length != 2 || tree.L.opcode != SyntaxTreeCode.FactorInput)
             {
-                throw new FormatException(ToolkitLocalization.Get("ui.MacroCompiler.RequireCall"));
+                throw new FormatException(Localization.Get("ui.MacroCompiler.RequireCall"));
             }
         }
 
@@ -234,7 +235,7 @@ namespace GameConsole.Extension
             RequireCall(tree);
             if (tree.L.data == "Repeat" || tree.L.data == "EndRepeat" || tree.L.data == "WaitFor")
             {
-                throw new FormatException(ToolkitLocalization.Get("ui.MacroCompiler.ValidateCall"));
+                throw new FormatException(Localization.Get("ui.MacroCompiler.ValidateCall"));
             }
 
             if (!_commands.TryGetValue(tree.L.data, out var command))
@@ -242,7 +243,7 @@ namespace GameConsole.Extension
                 var suggestion = _commands.Keys.OrderBy(name => Distance(name.ToLowerInvariant(), tree.L.data.ToLowerInvariant()))
                     .FirstOrDefault();
 
-                throw new FormatException(ToolkitLocalization.Format("ui.MacroCompiler.ValidateCall.2", ("p0", (object)(tree.L.data))) + (suggestion == null ? string.Empty : ToolkitLocalization.Format("ui.MacroCompiler.ValidateCall.3", ("p0", (object)(suggestion)))));
+                throw new FormatException(Localization.Format("ui.MacroCompiler.ValidateCall.2", ("p0", (object)(tree.L.data))) + (suggestion == null ? string.Empty : Localization.Format("ui.MacroCompiler.ValidateCall.3", ("p0", (object)(suggestion)))));
             }
 
             var args = tree.R.children;
@@ -250,7 +251,7 @@ namespace GameConsole.Extension
 
             if (args.Length > infos.Length)
             {
-                throw new FormatException(ToolkitLocalization.Format("ui.MacroCompiler.ValidateCall.4", ("p0", (object)(command.name)), ("p1", (object)(infos.Length))));
+                throw new FormatException(Localization.Format("ui.MacroCompiler.ValidateCall.4", ("p0", (object)(command.name)), ("p1", (object)(infos.Length))));
             }
 
             for (var i = 0; i < infos.Length; i++)
@@ -259,7 +260,7 @@ namespace GameConsole.Extension
                 {
                     if (!infos[i].HasDefaultValue)
                     {
-                        throw new FormatException(ToolkitLocalization.Format("ui.MacroCompiler.ValidateCall.5", ("p0", (object)(infos[i].Name))));
+                        throw new FormatException(Localization.Format("ui.MacroCompiler.ValidateCall.5", ("p0", (object)(infos[i].Name))));
                     }
 
                     continue;
@@ -279,7 +280,7 @@ namespace GameConsole.Extension
                     }
                     catch (Exception)
                     {
-                        throw new FormatException(ToolkitLocalization.Format("ui.MacroCompiler.ValidateCall.6", ("p0", (object)(infos[i].Name)), ("p1", (object)(infos[i].ParameterType.Name)), ("p2", (object)(arg.data))));
+                        throw new FormatException(Localization.Format("ui.MacroCompiler.ValidateCall.6", ("p0", (object)(infos[i].Name)), ("p1", (object)(infos[i].ParameterType.Name)), ("p2", (object)(arg.data))));
                     }
                 }
             }

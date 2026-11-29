@@ -23,7 +23,7 @@ MonoBehaviour:
     path: UIStyle/CelShaded
   fonts:
   - name: MapleMono
-    path: Font/MapleMono-Light
+    path: MapleMono-NF-CN-Medium
   languages:
   - code: zh
     name: "\u7B80\u4F53\u4E2D\u6587"

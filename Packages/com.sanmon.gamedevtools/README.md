@@ -28,8 +28,10 @@ https://github.com/Aralf-Z/UnityGameDevTools.git?path=/Packages/com.sanmon.gamed
 
 ## 快速开始
 
+包的根命名空间为 `Sanmon.GameDevTools`，Runtime 根目录的类型直接放在根空间；子目录分别使用 `Sanmon.GameDevTools.GameUI`、`Sanmon.GameDevTools.Extension`，编辑器代码使用 `Sanmon.GameDevTools.Editor`。CommandLine 保留 `RedSaw.CommandLineInterface`。程序集名称仍为 `GameDevTools.Runtime` 和 `GameDevTools.Editor`。
+
 1. 使用 Unity `2022.3` 打开目标工程。`Active Input Handling` 设为 `Input Manager (Old)` 或 `Both`，当前快捷键使用 `UnityEngine.Input`。
-2. 在场景中新建 GameObject，添加 `GameConsole.GameDevToolsController` 组件。
+2. 在场景中新建 GameObject，添加 `Sanmon.GameDevTools.GameDevToolsController` 组件。
 3. 进入 Play Mode，按反引号键 `` ` `` 打开控制台；默认不需要修饰键。Inspector 或 Options 中可调整快捷键。
 4. 通过 Console、Cheat、Macro、Options 页使用命令、预设参数、宏和外观设置；界面首次打开时创建。
 
@@ -57,7 +59,13 @@ public static class GameCommands
 
 设置、宏和输入历史统一保存在 `Application.persistentDataPath/development_data.json`，不写入 UPM 包。Inspector 中显示实际路径并提供打开按钮。
 
-项目打开时，若 `Assets/Resources/Sanmon/GameDevTools/Style.asset` 不存在，初始化器将包内 `DefaultResources~` 的默认资源复制到该目录。模板保留用于初始化和参考，Unity 不导入模板源，Player 只使用项目副本；本地、Git 和 Registry 包采用相同流程。已有文件不会被覆盖，已有 Style 的 `uiStyles` 或 `languages` 列表为空时仅输出警告，不自动登记或补齐资源。
+项目打开时，若 `Assets/Resources/Sanmon/GameDevTools/Style.asset` 不存在，初始化器将包内可见的 `DefaultResources` 模板复制到该目录，并重映射副本 GUID。Markdown 规范仅保留在包内，不复制到项目 Resources；字体许可文本继续复制。运行时只使用项目副本，模板不作为运行时依赖；本地、Git 和 Registry 包采用相同流程。已有文件不会被覆盖，已有 Style 的 `uiStyles` 或 `languages` 列表为空时仅输出警告，不自动登记或补齐资源。
+
+UI 以游戏渲染区域的 1920×1080 为基准等比例缩放，不使用显示器 DPI。公共模板、控件规格、风格可变更范围、字体、本地化、Icon 图文混排与 UI 纹理统一见 [DefaultResources/README.md](DefaultResources/README.md)。
+
+六类可替换 UI 纹理由公共模板和 `Shared/Textures.uss` 实现，各风格只在自己的 `UITextures.uss` 配置同一组素材与显示参数。图片命名、导入设置、边框切片和替换规格均遵循上述规范。
+
+此次命名调整移除了 GameUI 类型、脚本、公共模板、样式选择器和纹理字段中的旧前缀，例如 `Factory`、`View`、`ResourceLoader`、`TextureElement` 和 `--texture-*`。更新包后，编辑器会原位迁移已有 UXML/USS 的命名和引用，保留资源 GUID、自定义样式与 Style 列表；不会用默认模板覆盖已有资源。调用方 C# 代码需要使用新命名空间与类型名。
 
 Style 的 `uiStyles`、`fonts`、`languages` 手动维护名称、顺序和相对工具资源根目录的路径，例如 `UIStyle/Terminal`、`Font/MapleMono-Light`、`Localization/zh`。首个可加载项作为默认；首次使用默认模板中的 MapleMono 字体，已有有效选择优先。完全无可用字体时使用 UI Toolkit 默认字体。运行时自定义字体通过控制器的 `RegisterFont` 注册；已保存的外部字体在稍后注册时恢复。
 
@@ -67,10 +75,8 @@ Style 的 `uiStyles`、`fonts`、`languages` 手动维护名称、顺序和相�
 package.json                  UPM 包清单
 Runtime/                      运行时代码
 Editor/                       Inspector 与 Style 初始化器
-DefaultResources~/            不导入的初始化参考模板，不进入 Player 构建
-Tests/Editor/                 Style 初始化、引用和资源隔离回归测试
-Tests/Runtime/                UI 创建、字体选择与切换回归测试
-Documentation~/               使用说明、开发指南、编码规范
+DefaultResources/             包内可见的初始化模板，运行时使用项目副本
+DefaultResources/README.md    UI 控件、风格、字体、本地化和图片统一规范
 
 CHANGELOG.md                  版本记录
 LICENSE                       项目 MIT 许可
@@ -79,4 +85,4 @@ Third Party Notices.md        第三方组件及字体许可说明
 
 上述目录相对于 `Packages/com.sanmon.gamedevtools/`。仓库根目录的 `Assets/`、`Packages/`、`ProjectSettings/` 组成开发工程，缓存和 IDE 生成文件不纳入版本管理。
 
-更多内容见 [使用说明](Documentation~/index.md)、[开发与验证](Documentation~/development.md) 和 [编码规范](Documentation~/coding-standard.md)。
+UI 维护与验证要求见 [统一规范](DefaultResources/README.md)。

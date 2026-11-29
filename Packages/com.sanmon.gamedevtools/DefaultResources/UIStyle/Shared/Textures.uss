@@ -1,0 +1,124 @@
+/* 公共纹理实现. 风格只在 UITextures.uss 中提供下列同名字段. */
+:root {
+    --texture-surface-image: none;
+    --texture-surface-width: 128px;
+    --texture-surface-height: 128px;
+    --texture-surface-tint: white;
+    --texture-window-frame-image: none;
+    --texture-window-frame-border-size: 12;
+    --texture-window-frame-offset: 0px;
+    --texture-dialog-frame-border-size: 12;
+    --texture-dialog-frame-offset: 0px;
+    --texture-frame-tint: white;
+    --texture-header-pattern-image: none;
+    --texture-header-tile-width: 256;
+    --texture-header-tile-height: 64;
+    --texture-header-fade: 32;
+    --texture-header-decoration-image: none;
+    --texture-header-tint: white;
+    --texture-floating-badge-image: none;
+    --texture-floating-badge-tint: white;
+    --texture-floating-badge-hover-tint: white;
+    --texture-floating-badge-docked-tint: white;
+    --texture-window-resize-image: url("WindowResize.png");
+    --texture-window-resize-tint: white;
+}
+
+.texture {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 100% 100%;
+    --image-border-size: 0;
+    --dev-opacity-image-tint-set: 1;
+    -unity-background-image-tint-color: var(--dev-opacity-image-tint);
+}
+
+.texture-surface {
+    --image: var(--texture-surface-image);
+    --dev-opacity-image-tint: var(--texture-surface-tint);
+    background-repeat: repeat;
+    background-position: left top;
+    background-size: var(--texture-surface-width) var(--texture-surface-height);
+}
+
+.texture-frame {
+    --image: var(--texture-window-frame-image);
+    --dev-opacity-image-tint: var(--texture-frame-tint);
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.texture-window-frame {
+    --image-border-size: var(--texture-window-frame-border-size);
+    left: var(--texture-window-frame-offset);
+    right: var(--texture-window-frame-offset);
+    top: var(--texture-window-frame-offset);
+    bottom: var(--texture-window-frame-offset);
+}
+
+.texture-dialog-frame {
+    --image-border-size: var(--texture-dialog-frame-border-size);
+    left: var(--texture-dialog-frame-offset);
+    right: var(--texture-dialog-frame-offset);
+    top: var(--texture-dialog-frame-offset);
+    bottom: var(--texture-dialog-frame-offset);
+}
+
+.window-header-pattern {
+    --header-pattern-image: var(--texture-header-pattern-image);
+    --header-decoration-image: var(--texture-header-decoration-image);
+    --header-tile-width: var(--texture-header-tile-width);
+    --header-tile-height: var(--texture-header-tile-height);
+    --header-fade: var(--texture-header-fade);
+    background-image: var(--texture-header-decoration-image);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center center;
+    --dev-opacity-image-tint: var(--texture-header-tint);
+    --dev-opacity-image-tint-set: 1;
+    -unity-background-image-tint-color: var(--dev-opacity-image-tint);
+}
+
+.texture-floating-badge {
+    left: 2px;
+    right: auto;
+    top: 0;
+    bottom: auto;
+    width: 56px;
+    height: 56px;
+    --image: var(--texture-floating-badge-image);
+    --dev-opacity-image-tint: var(--texture-floating-badge-tint);
+    background-size: contain;
+}
+
+.floating-tool:hover > .texture-floating-badge {
+    --dev-opacity-image-tint: var(--texture-floating-badge-hover-tint);
+}
+
+.floating-tool.docked > .texture-floating-badge {
+    --dev-opacity-image-tint: var(--texture-floating-badge-docked-tint);
+}
+
+.floating-tool.has-floating-badge-texture > .floating-badge-frame,
+.floating-tool.has-floating-badge-texture > .floating-badge-mark-a,
+.floating-tool.has-floating-badge-texture > .floating-badge-mark-b,
+.floating-tool.has-floating-badge-texture > .floating-badge-prefix,
+.floating-tool.has-floating-badge-texture > .floating-icon {
+    display: none;
+}
+
+.window-resize-image {
+    --image: var(--texture-window-resize-image);
+    --dev-opacity-image-tint: var(--texture-window-resize-tint);
+    width: 100%;
+    height: 100%;
+    flex-shrink: 0;
+}

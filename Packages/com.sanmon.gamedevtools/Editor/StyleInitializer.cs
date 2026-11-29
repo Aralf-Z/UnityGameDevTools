@@ -4,21 +4,21 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
-using GameConsole.UI;
+using Sanmon.GameDevTools.GameUI;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 
-namespace GameConsole.Editor
+namespace Sanmon.GameDevTools.Editor
 {
-    /// <summary> 仅在缺少 Style 时导入参考模板, 已有配置只检查必需列表是否为空. </summary>
+    /// <summary> 缺少 Style 时导入模板; 已有资源原位迁移命名并检查必需列表. </summary>
     [InitializeOnLoad]
     public sealed class StyleInitializer : AssetPostprocessor, IPreprocessBuildWithReport
     {
         internal const string AssetRoot = "Assets/Resources/Sanmon/GameDevTools";
 
-        private const string TemplateFolder = "DefaultResources~";
+        private const string TEMPLATE_FOLDER = "DefaultResources";
 
         private static readonly Regex _guid = new(@"\bguid:\s*([0-9a-fA-F]{32})\b", RegexOptions.Compiled);
 
@@ -64,7 +64,7 @@ namespace GameConsole.Editor
                 var package = UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(Style).Assembly);
                 if (package == null) throw new InvalidOperationException("Cannot locate the GameDevTools package.");
 
-                Initialize(Path.Combine(package.resolvedPath, TemplateFolder), AssetRoot);
+                Initialize(Path.Combine(package.resolvedPath, TEMPLATE_FOLDER), AssetRoot);
             }
             catch (Exception exception)
             {
@@ -75,6 +75,7 @@ namespace GameConsole.Editor
         // 允许测试使用独立的 Assets 目录, 不修改项目已有的工具资源.
         internal static Style Initialize(string templateRoot, string targetRoot)
         {
+            ResourceNames.Upgrade(targetRoot);
             var catalogPath = targetRoot + "/Style.asset";
             var catalog = AssetDatabase.LoadAssetAtPath<Style>(catalogPath);
             if (catalog == null)
@@ -107,7 +108,7 @@ namespace GameConsole.Editor
             }
 
             var files = Directory.GetFiles(templateRoot, "*", SearchOption.AllDirectories)
-                .Where(path => !path.EndsWith(".meta", StringComparison.OrdinalIgnoreCase))
+                .Where(path => !path.EndsWith(".meta", StringComparison.OrdinalIgnoreCase) && !path.EndsWith(".md", StringComparison.OrdinalIgnoreCase))
                 .OrderBy(path => path, StringComparer.Ordinal)
                 .ToArray();
             var guids = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);

@@ -1,6 +1,6 @@
 using System;
 
-namespace GameConsole.Extension
+namespace Sanmon.GameDevTools.Extension
 {
     /// <summary> 为当前注册命令定义内置宏, 参数原文交给现有命令系统解析. </summary>
     [AttributeUsage(AttributeTargets.Method, AllowMultiple = true, Inherited = false)]

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using GameConsole.Extension;
+using Sanmon.GameDevTools.Extension;
 
-namespace GameConsole
+namespace Sanmon.GameDevTools
 {
     /// <summary> 开发工具的持久化数据, 由构造函数提供默认值. </summary>
     [Serializable]
@@ -74,6 +74,9 @@ namespace GameConsole
 
         public List<string> cheatPinnedMacros;
 
+        /// <summary> 两个浮标快捷槽保存内置宏或已保存自定义宏的 ID, 空字符串表示未设置. </summary>
+        public List<string> floatingMacroShortcuts;
+
         public string macroWaitForColor;
 
         public string macroRepeatColor;
@@ -113,6 +116,7 @@ namespace GameConsole
             floatingLogTextOpacity = Config.DEFAULT_FLOATING_TEXT_OPACITY;
             cheatPinnedCommands = new List<string>();
             cheatPinnedMacros = new List<string>();
+            floatingMacroShortcuts = new List<string> { string.Empty, string.Empty };
             macroWaitForColor = MacroSyntaxColors.defaultWait;
             macroRepeatColor = MacroSyntaxColors.defaultRepeat;
             mainTagger = Config.defaultMainTagger;

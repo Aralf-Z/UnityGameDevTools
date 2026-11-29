@@ -2,8 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using Sanmon.GameDevTools.GameUI;
 
-namespace GameConsole.Extension
+namespace Sanmon.GameDevTools.Extension
 {
     /// <summary> 宏参数与文本的无副作用处理. </summary>
     internal static class MacroText
@@ -91,7 +92,7 @@ namespace GameConsole.Extension
                         ? '('
                         : '['))
                     {
-                        throw new FormatException(ToolkitLocalization.Get("ui.MacroText.Split"));
+                        throw new FormatException(Localization.Get("ui.MacroText.Split"));
                     }
                 }
 
@@ -104,12 +105,12 @@ namespace GameConsole.Extension
 
             if (quote != '\0')
             {
-                throw new FormatException(ToolkitLocalization.Get("ui.MacroText.Split.2"));
+                throw new FormatException(Localization.Get("ui.MacroText.Split.2"));
             }
 
             if (brackets.Count != 0)
             {
-                throw new FormatException(ToolkitLocalization.Get("ui.MacroText.Split.3"));
+                throw new FormatException(Localization.Get("ui.MacroText.Split.3"));
             }
 
             parts.Add(text.Substring(start).Trim());
@@ -125,7 +126,7 @@ namespace GameConsole.Extension
             {
                 if (!type.IsValueType || Nullable.GetUnderlyingType(type) != null) return null;
 
-                throw new FormatException(ToolkitLocalization.Format("ui.MacroText.ConvertLiteral", ("p0", (object)(type.Name))));
+                throw new FormatException(Localization.Format("ui.MacroText.ConvertLiteral", ("p0", (object)(type.Name))));
             }
 
             type = Nullable.GetUnderlyingType(type) ?? type;

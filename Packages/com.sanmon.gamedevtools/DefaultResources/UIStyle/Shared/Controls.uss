@@ -1,0 +1,656 @@
+/* 控件几何统一在本表维护, 主题只覆盖配色、圆角和装饰. */
+:root {
+    --control-height: 30px;
+    --toggle-size: 22px;
+    --icon-size: 24px;
+    --icon-button-width: 32px;
+    --scrollbar-size: 16px;
+    --menu-row-height: 32px;
+    --context-menu-min-width: 93.333px;
+    --body-font-size: 15px;
+}
+
+.dev-desktop {
+    font-size: var(--body-font-size);
+}
+
+.dev-desktop Button {
+    padding: 2px 8px;
+    border-width: 1px;
+}
+
+.dev-desktop .unity-base-field__label {
+    min-height: 0;
+    margin: 0;
+    padding: 0 8px 0 0;
+}
+
+.dev-desktop .unity-base-field__input {
+    border-width: 1px;
+    padding: 2px 8px;
+}
+
+.dev-desktop Toggle > .unity-toggle__input {
+    flex-basis: auto;
+    flex-shrink: 0;
+    min-width: var(--toggle-size);
+    min-height: var(--toggle-size);
+    padding: 0;
+    border-width: 0;
+}
+
+.dev-desktop Button.floating-macro-shortcut {
+    min-height: var(--control-height);
+    max-height: var(--control-height);
+    flex-shrink: 0;
+    margin: 0;
+    padding: 2px 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    -unity-text-align: middle-center;
+}
+
+.dev-desktop .unity-toggle__checkmark {
+    width: var(--toggle-size);
+    height: var(--toggle-size);
+    min-width: var(--toggle-size);
+    min-height: var(--toggle-size);
+    flex-shrink: 0;
+    border-width: 1px;
+}
+
+.floating-settings .setting-row.unity-toggle {
+    flex-direction: row;
+    align-items: center;
+}
+
+.floating-settings .setting-row.unity-toggle > .unity-base-field__label {
+    flex-grow: 1;
+    margin-bottom: 0;
+}
+
+.dev-desktop .unity-foldout__toggle {
+    min-height: var(--control-height);
+    margin: 0;
+    padding: 2px 4px;
+}
+
+.dev-desktop .unity-foldout__text {
+    margin: 0;
+    padding: 0;
+}
+
+.dev-desktop .unity-scroller .unity-base-slider__input,
+.dev-desktop .dev-horizontal-slider > .unity-base-slider__input {
+    min-height: 0;
+    padding: 0;
+    border-width: 0;
+}
+
+.dev-desktop .unity-scroller--vertical {
+    width: var(--scrollbar-size);
+    min-width: var(--scrollbar-size);
+    max-width: var(--scrollbar-size);
+}
+
+.dev-desktop .unity-scroller--horizontal {
+    height: var(--scrollbar-size);
+    min-height: var(--scrollbar-size);
+    max-height: var(--scrollbar-size);
+}
+
+.console-log-body, .console-log-type, .suggestion-list .list-item-text {
+    color: #e2e8f0;
+}
+
+.console-stack-text {
+    color: #e2e8f0;
+}
+
+.cheat-latest-log {
+    color: #e2e8f0;
+}
+
+.macro-native-text {
+    color: transparent;
+}
+
+.macro-diagnostics.macro-error {
+    color: #f27a5f;
+}
+
+.floating-log-line {
+    color: #e2e8f0;
+}
+
+.macro-source-scroll {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    min-height: 0;
+}
+
+.macro-source-scroll > .unity-scroll-view__content-and-vertical-scroll-container {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 0;
+}
+
+.macro-source-scroll > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport {
+    align-self: stretch;
+}
+
+.macro-source-scroll .macro-source {
+    flex-grow: 0;
+    flex-shrink: 0;
+    flex-basis: auto;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+}
+
+.macro-source-scroll .macro-source > .unity-base-field__input {
+    flex-grow: 1;
+    flex-basis: auto;
+    min-width: 0;
+    min-height: 0;
+    padding: 8px;
+    border-width: 0;
+    -unity-text-align: upper-left;
+    white-space: nowrap;
+}
+
+.macro-source .macro-inner-scroll {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    min-height: 0;
+}
+
+.macro-source .macro-inner-scroll > .unity-scroll-view__content-and-vertical-scroll-container {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 0;
+}
+
+.macro-initialization-error {
+    white-space: normal;
+    flex-shrink: 0;
+    margin: 12px;
+}
+
+#windowHeader {
+    background-image: none;
+}
+
+.dev-desktop .dialog-header {
+    background-image: none;
+}
+
+.dev-desktop .dialog-heading {
+    flex-grow: 0;
+    flex-basis: auto;
+    flex-shrink: 1;
+    min-width: 0;
+    margin-right: 8px;
+    padding-right: 4px;
+    overflow: hidden;
+}
+
+.dev-desktop .dialog-title {
+    margin: 0;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+}
+
+.dialog-header > .window-header-pattern {
+    flex-shrink: 1;
+}
+
+.help-pagination-status {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    color: var(--dev-muted);
+    -unity-text-align: middle-center;
+}
+
+.help-pager-loading > .unified-page-group {
+    visibility: hidden;
+}
+
+.help-pager-loading > .help-pagination-status {
+    display: flex;
+}
+
+.help-navigation .help-tree-branch > .unity-foldout__toggle, .help-navigation Button.help-tree-entry {
+    --dev-opacity-background: transparent;
+    --dev-opacity-background-set: 1;
+    background-color: var(--dev-opacity-background);
+    background-image: none;
+    border-width: 0;
+    border-radius: 6px;
+    color: var(--dev-text);
+}
+
+.help-navigation .help-tree-branch > .unity-foldout__toggle {
+    padding: 6px 4px;
+}
+
+.help-navigation .help-tree-branch > .unity-foldout__toggle .unity-toggle__input {
+    --dev-opacity-background: transparent;
+    --dev-opacity-background-set: 1;
+    background-color: var(--dev-opacity-background);
+    border-width: 0;
+}
+
+.help-navigation Button.help-tree-entry {
+    padding: 4px 8px;
+}
+
+.help-navigation .help-tree-branch > .unity-foldout__toggle:hover, .help-navigation .help-tree-branch > .unity-foldout__toggle:focus, .help-navigation Button.help-tree-entry:hover, .help-navigation Button.help-tree-entry:focus {
+    --dev-opacity-background: var(--help-hover-background);
+}
+
+.help-navigation Button.help-tree-entry.selected {
+    --dev-opacity-background: var(--help-selected-background);
+    color: var(--help-selected-text);
+    -unity-font-style: bold;
+}
+
+.floating-log-preview {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.floating-settings .setting-row.unity-toggle > .unity-toggle__input {
+    --dev-opacity-background: transparent;
+    --dev-opacity-background-set: 1;
+    background-color: var(--dev-opacity-background);
+    border-width: 0;
+}
+
+.window-header-pattern {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    min-height: var(--control-height);
+    align-self: stretch;
+}
+
+/* 紧凑控件的几何在风格之后应用, 通用 Button padding 不参与图标排版. */
+.dev-desktop Button.icon-control, .dev-desktop Toggle.icon-control {
+    width: var(--icon-button-width);
+    min-width: var(--icon-button-width);
+    max-width: var(--icon-button-width);
+    height: var(--control-height);
+    min-height: var(--control-height);
+    max-height: var(--control-height);
+    padding-left: 2px;
+    padding-right: 2px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    border-width: 1px;
+    flex-grow: 0;
+    flex-shrink: 0;
+    -unity-text-align: middle-center;
+}
+
+.dev-desktop Toggle.icon-control > .unity-toggle__input {
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    top: 2px;
+    bottom: 2px;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border-width: 0;
+    flex-grow: 1;
+    flex-shrink: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.dev-desktop Toggle.icon-control .unity-toggle__text, .dev-desktop .icon-indicator {
+    width: var(--icon-size);
+    min-width: var(--icon-size);
+    max-width: var(--icon-size);
+    height: var(--icon-size);
+    min-height: var(--icon-size);
+    max-height: var(--icon-size);
+    padding: 0;
+    border-width: 0;
+    flex-shrink: 0;
+}
+
+.dev-desktop Toggle.icon-control .unity-toggle__text {
+    margin: 0;
+}
+
+.dev-desktop .console-columns {
+    padding-right: 34px;
+}
+
+.dev-desktop .console-details-overlay {
+    right: 34px;
+}
+
+.dev-desktop .tag-filter-toolbar {
+    align-items: flex-end;
+    min-width: 0;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    border-top-width: 1px;
+    --dev-opacity-border-top: var(--dev-border);
+    --dev-opacity-border-top-set: 1;
+    border-top-color: var(--dev-opacity-border-top);
+    border-bottom-width: 1px;
+    --dev-opacity-border-bottom: var(--dev-border);
+    --dev-opacity-border-bottom-set: 1;
+    border-bottom-color: var(--dev-opacity-border-bottom);
+}
+
+.dev-desktop .search-field > .unity-base-text-field__input {
+    padding-left: 8px;
+}
+
+.dev-desktop .unified-pager {
+    position: relative;
+    flex-shrink: 0;
+    min-width: 0;
+    height: var(--control-height);
+    margin: 6px 0 0;
+    padding: 0;
+    border-width: 0;
+}
+
+.dev-desktop .unified-page-group {
+    position: absolute;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+}
+
+.dev-desktop Button.unified-page-button {
+    position: absolute;
+    width: var(--icon-button-width);
+    min-width: var(--icon-button-width);
+    max-width: var(--icon-button-width);
+    height: var(--control-height);
+    min-height: var(--control-height);
+    max-height: var(--control-height);
+    padding: 2px;
+    margin: 0;
+    border-width: 1px;
+    flex-grow: 0;
+    flex-shrink: 0;
+    overflow: hidden;
+    -unity-text-align: middle-center;
+}
+
+.dev-desktop .unified-page-info {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    min-width: 0;
+    font-size: 12px;
+    color: var(--dev-muted);
+    white-space: nowrap;
+    text-overflow: clip;
+    -unity-text-align: middle-center;
+}
+
+.dev-desktop TextField.unified-page-input {
+    position: absolute;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    font-size: 16px;
+    align-items: stretch;
+}
+
+.dev-desktop TextField.unified-page-input > .unity-base-field__input {
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    align-items: stretch;
+    margin: 0;
+    padding: 0 4px;
+    border-width: 1px;
+    -unity-text-align: middle-center;
+}
+
+.dev-desktop .unified-page-input .unity-text-element {
+    flex-grow: 1;
+    align-self: stretch;
+    height: 100%;
+    min-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    font-size: 16px;
+    -unity-text-align: middle-center;
+}
+
+.dev-desktop .tag-overflow-pager.unified-pager {
+    margin: 0;
+    padding: 4px;
+    border-top-width: 1px;
+    --dev-opacity-border-top: var(--dev-border);
+    --dev-opacity-border-top-set: 1;
+    border-top-color: var(--dev-opacity-border-top);
+}
+
+.context-menu-root .unity-base-dropdown__container-inner,
+.context-menu-root .unity-scroll-view__content-and-vertical-scroll-container,
+.context-menu-root .unity-scroll-view__content-viewport {
+    flex-grow: 0;
+    flex-shrink: 0;
+    max-height: none;
+}
+
+.context-menu-root .unity-scroller {
+    display: none;
+}
+
+.context-menu-root .unity-base-dropdown__item {
+    flex-shrink: 0;
+}
+
+/* 原生菜单只保留外层主题边框, 清除 ScrollView 自带的浅色内衬. */
+.context-menu-root .unity-base-dropdown__container-outer {
+    margin: 0;
+    padding: 4px;
+    overflow: hidden;
+}
+
+.context-menu-root .unity-base-dropdown__container-inner,
+.context-menu-root .unity-scroll-view__content-and-vertical-scroll-container,
+.context-menu-root .unity-scroll-view__content-viewport,
+.context-menu-root .unity-scroll-view__content-container {
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: transparent;
+}
+
+.context-menu-root .unity-base-dropdown__item {
+    min-height: var(--menu-row-height);
+    margin: 0;
+    padding: 4px 10px;
+    border-width: 0;
+    --dev-opacity-background: transparent;
+    --dev-opacity-background-set: 1;
+    background-color: var(--dev-opacity-background);
+}
+
+.context-menu-root .unity-base-dropdown__item:hover {
+    --dev-opacity-background: var(--menu-hover-background);
+    --dev-opacity-background-set: 1;
+    background-color: var(--dev-opacity-background);
+}
+
+.context-menu-root .unity-base-dropdown__item:hover .unity-base-dropdown__label,
+.context-menu-root .unity-base-dropdown__item:hover .mixed-text {
+    color: var(--menu-hover-text);
+}
+
+.context-menu-root .unity-base-dropdown__item-content {
+    flex-grow: 1;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+}
+
+.context-menu-root .unity-base-dropdown__label {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    -unity-text-align: middle-left;
+}
+
+.context-menu-root.context-action-menu .unity-base-dropdown__checkmark {
+    display: none;
+}
+
+.context-menu-root.context-action-menu .context-menu {
+    min-width: var(--context-menu-min-width);
+}
+
+.context-menu-root.context-action-menu .unity-base-dropdown__item {
+    padding-left: 6px;
+    padding-right: 6px;
+}
+
+/* 宏的工具区覆盖在卡片内侧, 保持拖动手柄与装饰标记互不挤占正文. */
+.dev-desktop .macro-cell {
+    overflow: hidden;
+}
+
+.dev-desktop .macro-cell > .macro-grid-button {
+    flex-basis: 0;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+}
+
+.dev-desktop .macro-grid-button > .preset-name {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.dev-desktop .macro-grid-item.is-pinned .macro-grid-button {
+    padding-top: 26px;
+    padding-bottom: 4px;
+}
+
+/* 最小尺寸改为左右留位, 单行高度仍能容纳名称与两个标记. */
+.dev-desktop .macro-grid-item.is-pinned.is-compact .macro-grid-button {
+    padding: 0 30px;
+}
+
+.dev-desktop .macro-cell-tools .pin-drag-handle,
+.dev-desktop .macro-cell-tools .macro-pin-marker {
+    width: var(--icon-size);
+    min-width: var(--icon-size);
+    max-width: var(--icon-size);
+    height: var(--icon-size);
+    min-height: var(--icon-size);
+    max-height: var(--icon-size);
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    flex-shrink: 0;
+    font-size: 14px;
+    -unity-text-align: middle-center;
+}
+
+.dev-desktop .macro-cell-tools .macro-pin-marker {
+    --dev-opacity-background: var(--dev-input);
+    --dev-opacity-background-set: 1;
+    background-color: var(--dev-opacity-background);
+    border-radius: 3px;
+}
+
+
+/* 选项选择器沿用统一的 30 面板单位高度, 子标签不再撑大按钮. */
+.dev-desktop .options-page Button.ui-style-picker {
+    height: var(--control-height);
+    min-height: var(--control-height);
+    max-height: var(--control-height);
+    padding: 0 8px;
+    margin-top: 0;
+    margin-bottom: 0;
+    flex-shrink: 0;
+}
+
+.dev-desktop .options-page .ui-style-picker > Label {
+    min-height: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.dev-desktop .options-page .shortcut-picker {
+    height: var(--control-height);
+    min-height: var(--control-height);
+    max-height: var(--control-height);
+    padding: 0;
+    border-width: 0;
+}
+
+/* 原生 ScrollerSlider 的默认横向尺寸为 24, 必须约束到当前轨道宽度. */
+.dev-desktop .unity-scroller--vertical > .unity-base-slider,
+.dev-desktop .unity-scroller--vertical .unity-base-slider__input,
+.dev-desktop .unity-scroller--vertical .unity-base-slider__drag-container {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.dev-desktop .unity-scroller--vertical .unity-base-slider__dragger {
+    left: 0;
+    right: 0;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.dev-desktop .unity-scroller--horizontal > .unity-base-slider,
+.dev-desktop .unity-scroller--horizontal .unity-base-slider__input,
+.dev-desktop .unity-scroller--horizontal .unity-base-slider__drag-container {
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+}
+
+.dev-desktop .unity-scroller--horizontal .unity-base-slider__dragger {
+    top: 0;
+    bottom: 0;
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+    margin-top: 0;
+    margin-bottom: 0;
+}

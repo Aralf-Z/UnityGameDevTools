@@ -1,10 +1,10 @@
 using System;
 using UnityEngine;
-using GameConsole.Extension;
-using GameConsole.UI;
+using Sanmon.GameDevTools.Extension;
+using Sanmon.GameDevTools.GameUI;
 using RedSaw.CommandLineInterface;
 
-namespace GameConsole
+namespace Sanmon.GameDevTools
 {
     /// <summary> 启动时初始化命令系统, 首次打开时按配置创建 UI. </summary>
     [DisallowMultipleComponent]
@@ -22,7 +22,7 @@ namespace GameConsole
 
         private ConsoleViewBridge _bridge; // 连接共享日志缓存, 转发输入和界面调用.
 
-        private ToolkitView _view;
+        private View _view;
 
         private bool _creatingView; // 防止创建重入, 失败后下次按键可以重试.
 
@@ -70,7 +70,7 @@ namespace GameConsole
             if (Instance != this || _changingModule || font == null || string.IsNullOrWhiteSpace(name)) return false;
 
             var key = Config.EXTERNAL_FONT_PREFIX + name.Trim();
-            if (!ToolkitFactory.TryRegisterFont(key, font)) return false;
+            if (!Factory.TryRegisterFont(key, font)) return false;
 
             _view?.RestoreRegisteredFont(key);
             return true;
@@ -233,7 +233,7 @@ namespace GameConsole
                     Config.ReleaseSnapshot();
                 }
 
-                ToolkitFactory.ReleaseViewResources(keepRegisteredFonts);
+                Factory.ReleaseViewResources(keepRegisteredFonts);
             }
         }
 
@@ -290,11 +290,11 @@ namespace GameConsole
 
             _creatingView = true;
             var stage = "界面资源与控件创建";
-            ToolkitView candidate = null;
+            View candidate = null;
 
             try
             {
-                candidate = ToolkitFactory.Create(transform);
+                candidate = Factory.Create(transform);
                 if (candidate == null)
                 {
                     throw new InvalidOperationException("工厂或必需资源不存在.");
