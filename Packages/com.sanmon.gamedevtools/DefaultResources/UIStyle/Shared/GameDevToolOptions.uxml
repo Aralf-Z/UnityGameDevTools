@@ -1,4 +1,4 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:dev="Sanmon.GameDevTools.GameUI" editor-extension-mode="False">
     <ui:Style src="GameDevToolLayout.uss" />
     <ui:Style src="Controls.uss" />
     <ui:VisualElement name="optionContent" class="page options-page">
@@ -89,7 +89,7 @@
                         <ui:Button name="helpCheatSettings" text="@loc:icon.help" tooltip="@loc:ui.Options.helpCheatSettings.tooltip" class="help-button" />
                     </ui:VisualElement>
                     <ui:VisualElement class="settings-section-rows">
-                        <ui:SliderInt name="cheatPreviewLogLines" label="@loc:ui.Options.cheatPreviewLogLines.label" class="setting-row floating-setting-slider dev-horizontal-slider cheat-log-option" />
+                        <dev:SnappingSliderInt name="cheatPreviewLogLines" label="@loc:ui.Options.cheatPreviewLogLines.label" class="setting-row floating-setting-slider dev-horizontal-slider cheat-log-option" />
                         <ui:IntegerField name="cheatSearchHistoryCapacity" label="@loc:ui.Options.cheatSearchHistoryCapacity.label" is-delayed="true" tooltip="@loc:ui.Options.cheatSearchHistoryCapacity.tooltip" class="setting-row" />
                         <ui:VisualElement class="setting-row unity-base-field">
                             <ui:Label name="searchHistoryActionsLabel" text="@loc:ui.searchHistory" class="unity-base-field__label" />
@@ -107,9 +107,9 @@
                     </ui:VisualElement>
                     <ui:VisualElement class="settings-section-rows">
                         <ui:Toggle name="floatingShowLogs" label="@loc:ui.Options.floatingShowLogs.label" class="setting-row" />
-                        <ui:SliderInt name="floatingLogLines" label="@loc:ui.Options.floatingLogLines.label" class="setting-row floating-setting-slider dev-horizontal-slider" />
-                        <ui:SliderInt name="floatingBackgroundOpacity" label="@loc:ui.Options.floatingBackgroundOpacity.label" class="setting-row floating-setting-slider dev-horizontal-slider" />
-                        <ui:SliderInt name="floatingTextOpacity" label="@loc:ui.Options.floatingTextOpacity.label" class="setting-row floating-setting-slider dev-horizontal-slider" />
+                        <dev:SnappingSliderInt name="floatingLogLines" label="@loc:ui.Options.floatingLogLines.label" class="setting-row floating-setting-slider dev-horizontal-slider" />
+                        <dev:SnappingSliderInt name="floatingBackgroundOpacity" label="@loc:ui.Options.floatingBackgroundOpacity.label" class="setting-row floating-setting-slider dev-horizontal-slider" />
+                        <dev:SnappingSliderInt name="floatingTextOpacity" label="@loc:ui.Options.floatingTextOpacity.label" class="setting-row floating-setting-slider dev-horizontal-slider" />
                         <ui:VisualElement class="setting-row unity-base-field">
                             <ui:Label name="floatingShortcutActionsLabel" text="@loc:macro.shortcut.settings" class="unity-base-field__label" />
                             <ui:VisualElement class="history-actions macro-shortcut-actions" picking-mode="Ignore">
@@ -121,8 +121,8 @@
                         <ui:Toggle name="floatingAverageFps" label="@loc:floating.frameMonitor.average" class="setting-row" />
                         <ui:Toggle name="floatingLowFps" label="@loc:floating.frameMonitor.low" class="setting-row" />
                         <ui:Toggle name="floatingFrameTimeGraphToggle" label="@loc:floating.frameMonitor.graph" class="setting-row" />
-                        <ui:SliderInt name="floatingFrameTimeBaseline" label="@loc:floating.frameMonitor.baseline" tooltip="@loc:floating.frameMonitor.baseline.tooltip" class="setting-row floating-setting-slider dev-horizontal-slider" />
-                        <ui:SliderInt name="floatingMonitorBackgroundOpacity" label="@loc:floating.frameMonitor.backgroundOpacity" class="setting-row floating-setting-slider dev-horizontal-slider" />
+                        <dev:SnappingSliderInt name="floatingFrameTimeBaseline" label="@loc:floating.frameMonitor.baseline" tooltip="@loc:floating.frameMonitor.baseline.tooltip" class="setting-row floating-setting-slider dev-horizontal-slider" />
+                        <dev:SnappingSliderInt name="floatingMonitorBackgroundOpacity" label="@loc:floating.frameMonitor.backgroundOpacity" class="setting-row floating-setting-slider dev-horizontal-slider" />
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>

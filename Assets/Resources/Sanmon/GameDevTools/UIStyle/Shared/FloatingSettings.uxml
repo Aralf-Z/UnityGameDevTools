@@ -1,4 +1,4 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:dev="Sanmon.GameDevTools.GameUI" editor-extension-mode="False">
     <ui:Style src="GameDevToolLayout.uss" />
     <ui:Style src="Controls.uss" />
     <ui:Template name="floatingMonitorSettingsTemplate" src="FloatingMonitorSettings.uxml" />
@@ -11,9 +11,9 @@
         </ui:VisualElement>
         <ui:VisualElement class="floating-settings-form">
             <ui:Toggle name="floatingPopupShowLogs" label="@loc:ui.FloatingSettings.floatingPopupShowLogs.label" class="setting-row" />
-            <ui:SliderInt name="floatingPopupLogLines" label="@loc:ui.FloatingSettings.floatingPopupLogLines.label" class="setting-row floating-setting-slider dev-horizontal-slider" />
-            <ui:SliderInt name="floatingPopupBackgroundOpacity" label="@loc:ui.FloatingSettings.floatingPopupBackgroundOpacity.label" class="setting-row floating-setting-slider dev-horizontal-slider" />
-            <ui:SliderInt name="floatingPopupTextOpacity" label="@loc:ui.FloatingSettings.floatingPopupTextOpacity.label" class="setting-row floating-setting-slider dev-horizontal-slider" />
+            <dev:SnappingSliderInt name="floatingPopupLogLines" label="@loc:ui.FloatingSettings.floatingPopupLogLines.label" class="setting-row floating-setting-slider dev-horizontal-slider" />
+            <dev:SnappingSliderInt name="floatingPopupBackgroundOpacity" label="@loc:ui.FloatingSettings.floatingPopupBackgroundOpacity.label" class="setting-row floating-setting-slider dev-horizontal-slider" />
+            <dev:SnappingSliderInt name="floatingPopupTextOpacity" label="@loc:ui.FloatingSettings.floatingPopupTextOpacity.label" class="setting-row floating-setting-slider dev-horizontal-slider" />
             <ui:VisualElement class="setting-row unity-base-field floating-shortcut-setting">
                 <ui:Label name="floatingPopupShortcutActionsLabel" text="@loc:macro.shortcut.settings.compact" class="unity-base-field__label" />
                 <ui:VisualElement class="history-actions macro-shortcut-actions" picking-mode="Ignore">

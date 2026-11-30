@@ -118,7 +118,7 @@ UXML name 使用 camelCase, class 使用 kebab-case. 必需节点由 View.Requir
 | TextField / IntegerField / 动态参数输入 | 单行输入区最小高度 30, padding 2 / 8, 边框 1; 标签与输入区分开布局 |
 | Toggle | 整行最小高度 30, 勾选标记 22 x 22; 纯 Icon Toggle 使用上面的图标控件角色 |
 | Foldout | 标题命中行最小高度 30, 文字和箭头保持同行, 内容按原层级展开 |
-| Slider / SliderInt | 使用 dev-horizontal-slider; 内部交互区域 24 高、轨道 4 高、滑块 16 x 16, 轨道和滑块中心对齐 |
+| Slider / SnappingSliderInt | 使用 dev-horizontal-slider; 内部交互区域 24 高、轨道 4 高、滑块 16 x 16, 轨道和滑块中心对齐; 整数和预设索引统一使用 SnappingSliderInt, 点击后吸附到最近刻度, 同一刻度内重复点击也保持对齐 |
 | ScrollView / ListView | 视口有界, 滚动内容 min-width / min-height 为 0; 垂直轨道宽 16, 水平轨道高 16 |
 | 分页 | 统一 Pager, 按钮 32 x 30, 直接输入与按钮同行; 分页与滚动不互相替代 |
 | 选项下拉选择器 | 统一 30 高, 子 Label 不用自己的 margin / padding 撑高按钮 |

@@ -5,6 +5,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Sanmon.GameDevTools.GameUI;
 
 namespace Sanmon.GameDevTools.Editor
 {
@@ -158,7 +159,7 @@ namespace Sanmon.GameDevTools.Editor
         // 浮标条数与运行时入口使用相同的滑动范围.
         private void AddLogCountSlider(VisualElement root)
         {
-            var field = new SliderInt("浮标日志条数", Config.MIN_FLOATING_LOG_COUNT, Config.MAX_FLOATING_LOG_COUNT)
+            var field = new SnappingSliderInt("浮标日志条数", Config.MIN_FLOATING_LOG_COUNT, Config.MAX_FLOATING_LOG_COUNT)
             { showInputField = true };
 
             field.RegisterValueChangedCallback(evt => Config.Edit(data => data.floatingLogLineCount = evt.newValue));
@@ -169,7 +170,7 @@ namespace Sanmon.GameDevTools.Editor
         // 显示透明度百分比, JSON 保存归一化透明度.
         private void AddPercentage(VisualElement root, string label, Func<GameDevToolsConfig, float> getter, Action<GameDevToolsConfig, float> setter)
         {
-            var field = new SliderInt(label, Config.MIN_PERCENTAGE, Config.MAX_PERCENTAGE)
+            var field = new SnappingSliderInt(label, Config.MIN_PERCENTAGE, Config.MAX_PERCENTAGE)
             { showInputField = true };
 
             field.RegisterValueChangedCallback(evt => Config.Edit(data => setter(data, Mathf.Clamp(evt.newValue, Config.MIN_PERCENTAGE, Config.MAX_PERCENTAGE) / (float)Config.MAX_PERCENTAGE)));
