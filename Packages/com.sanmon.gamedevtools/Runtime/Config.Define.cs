@@ -12,7 +12,7 @@ namespace Sanmon.GameDevTools
         public const int MAX_FLOATING_LOG_COUNT = 10;
 
         /// <summary> 浮标日志显示下限. </summary>
-        public const int MIN_FLOATING_LOG_COUNT = 0;
+        public const int MIN_FLOATING_LOG_COUNT = 1;
 
         public const int DEFAULT_FLOATING_LOG_COUNT = 5;
 

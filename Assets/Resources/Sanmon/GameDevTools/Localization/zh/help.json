@@ -101,7 +101,7 @@
     { "key": "help.FloatingSettings.feature3.title", "value": "帧率监控" },
     { "key": "help.FloatingSettings.feature3.body", "value": "在浮标设置中分别勾选实时 FPS、平均 FPS、1% Low 和帧耗时曲线。前三项默认开启，曲线默认关闭。\n\n实时 FPS 取最近一帧。平均 FPS、1% Low 和曲线使用最近 10 秒的有效帧间隔。1% Low 将最慢的 1% 帧求平均耗时后换算为 FPS。曲线使用毫秒，峰值越高表示该帧越慢。\n\n失焦时停止采样，重新获得焦点后开始一段新的采样。恢复主窗口或关闭全部指标会清空这段数据。" },
     { "key": "help.FloatingSettings.feature2.title", "value": "透明度与保存" },
-    { "key": "help.FloatingSettings.feature2.body", "value": "背景与文字透明度分别调整. {Config_MAX_PERCENTAGE}% 表示全显示, {Config_MIN_PERCENTAGE}% 表示全透明.\n\n设置即时生效并自动保存, 与 {ui.options} 中的{ui.floating}设置同步.\n\n点击关闭按钮或帮助窗口外部可回到当前设置面板." },
+    { "key": "help.FloatingSettings.feature2.body", "value": "背景与文字透明度分别调整. {Config_MAX_PERCENTAGE}% 表示全显示, {Config_MIN_PERCENTAGE}% 表示全透明.\n\n设置即时生效并自动保存, 与 {ui.options} 中的{ui.floating}设置同步.\n\n日志文字透明度下方提供“清空快捷1”和“清空快捷2”, 点击后立即移除对应宏绑定并保存; 空槽按钮禁用.\n\n点击关闭按钮或帮助窗口外部可回到当前设置面板." },
     { "key": "help.group.overview", "value": "总览" },
     { "key": "help.group.console", "value": "{ui.console}" },
     { "key": "help.group.cheat", "value": "{ui.cheat}" },

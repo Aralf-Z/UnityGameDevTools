@@ -110,6 +110,13 @@
                         <ui:SliderInt name="floatingLogLines" label="@loc:ui.Options.floatingLogLines.label" class="setting-row floating-setting-slider dev-horizontal-slider" />
                         <ui:SliderInt name="floatingBackgroundOpacity" label="@loc:ui.Options.floatingBackgroundOpacity.label" class="setting-row floating-setting-slider dev-horizontal-slider" />
                         <ui:SliderInt name="floatingTextOpacity" label="@loc:ui.Options.floatingTextOpacity.label" class="setting-row floating-setting-slider dev-horizontal-slider" />
+                        <ui:VisualElement class="setting-row unity-base-field">
+                            <ui:Label name="floatingShortcutActionsLabel" text="@loc:macro.shortcut.settings" class="unity-base-field__label" />
+                            <ui:VisualElement class="history-actions macro-shortcut-actions" picking-mode="Ignore">
+                                <ui:Button name="floatingClearShortcut1" text="@loc:macro.shortcut.clear1" tooltip="@loc:macro.shortcut.clear1.tooltip" />
+                                <ui:Button name="floatingClearShortcut2" text="@loc:macro.shortcut.clear2" tooltip="@loc:macro.shortcut.clear2.tooltip" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
                         <ui:Toggle name="floatingRealtimeFps" label="@loc:floating.frameMonitor.realtime" class="setting-row" />
                         <ui:Toggle name="floatingAverageFps" label="@loc:floating.frameMonitor.average" class="setting-row" />
                         <ui:Toggle name="floatingLowFps" label="@loc:floating.frameMonitor.low" class="setting-row" />

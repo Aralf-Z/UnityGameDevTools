@@ -9,8 +9,6 @@ namespace Sanmon.GameDevTools.GameUI
     {
         private const float HINT_GAP = 8f;
 
-        private const float HINT_INSET = 20f; // 两侧 padding 与边框的总逻辑尺寸.
-
         private TemplateContainer _shortcutHint;
 
         private Label _shortcutHintText;
@@ -18,6 +16,8 @@ namespace Sanmon.GameDevTools.GameUI
         private VisualElement _shortcutHintAnchor;
 
         private Vector2 _shortcutHintSize;
+
+        private Vector2 _shortcutHintInset; // 框体样式延迟解析或变化时重新测量.
 
         private int _shortcutHintFontKey;
 
@@ -99,16 +99,21 @@ namespace Sanmon.GameDevTools.GameUI
         {
             var fontKey = FontMetrics.GetKey(_shortcutHintText);
             var viewportWidth = _menuRoot.contentRect.width;
+            var frame = _shortcutHintText.parent.resolvedStyle;
+            var horizontalInset = frame.paddingLeft + frame.paddingRight + frame.borderLeftWidth + frame.borderRightWidth;
+            var verticalInset = frame.paddingTop + frame.paddingBottom + frame.borderTopWidth + frame.borderBottomWidth;
+            var inset = new Vector2(horizontalInset, verticalInset);
 
-            if (_shortcutHintSize.x > 0f && _shortcutHintFontKey == fontKey && _shortcutHintViewportWidth == viewportWidth) return _shortcutHintSize;
+            if (_shortcutHintSize.x > 0f && _shortcutHintFontKey == fontKey && _shortcutHintViewportWidth == viewportWidth && _shortcutHintInset == inset) return _shortcutHintSize;
 
             var natural = _shortcutHintText.MeasureTextSize(_shortcutHintText.text, 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined);
-            var width = Mathf.Min(viewportWidth, Mathf.Clamp(natural.x + HINT_INSET, 140f, 280f));
-            var wrapped = _shortcutHintText.MeasureTextSize(_shortcutHintText.text, Mathf.Max(0f, width - HINT_INSET), VisualElement.MeasureMode.Exactly, 0, VisualElement.MeasureMode.Undefined);
+            var width = Mathf.Min(viewportWidth, Mathf.Clamp(natural.x + horizontalInset, 140f, 280f));
+            var wrapped = _shortcutHintText.MeasureTextSize(_shortcutHintText.text, Mathf.Max(0f, width - horizontalInset), VisualElement.MeasureMode.Exactly, 0, VisualElement.MeasureMode.Undefined);
 
             _shortcutHintFontKey = fontKey;
             _shortcutHintViewportWidth = viewportWidth;
-            _shortcutHintSize = new Vector2(width, wrapped.y + HINT_INSET);
+            _shortcutHintInset = inset;
+            _shortcutHintSize = new Vector2(width, wrapped.y + verticalInset);
             return _shortcutHintSize;
         }
 

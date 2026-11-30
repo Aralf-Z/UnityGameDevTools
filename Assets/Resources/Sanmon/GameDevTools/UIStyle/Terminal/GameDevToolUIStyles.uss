@@ -972,7 +972,8 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
     color: var(--dev-text);
 }
 
-.context-menu-root .unity-base-dropdown__container-outer {
+.context-menu-root .unity-base-dropdown__container-outer,
+.context-menu-root .context-menu-frame {
     --dev-opacity-background: var(--dev-surface);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);

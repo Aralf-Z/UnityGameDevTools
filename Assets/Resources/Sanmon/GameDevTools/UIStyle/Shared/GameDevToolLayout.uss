@@ -1960,6 +1960,10 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
 
 .context-menu-root .unity-base-dropdown__container-outer {
     position: absolute;
+}
+
+.context-menu-root .unity-base-dropdown__container-outer,
+.context-menu-root .context-menu-frame {
     border-width: 1px;
     --dev-opacity-border-top: var(--dev-border);
     --dev-opacity-border-top-set: 1;
@@ -3195,23 +3199,6 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
 
 .macro-shortcut-hint {
     flex-grow: 1;
-    padding: 9px;
-    border-width: 1px;
-    --dev-opacity-background: var(--dev-surface);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-    --dev-opacity-border-top: var(--dev-border);
-    --dev-opacity-border-top-set: 1;
-    border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: var(--dev-border);
-    --dev-opacity-border-right-set: 1;
-    border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: var(--dev-border);
-    --dev-opacity-border-bottom-set: 1;
-    border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: var(--dev-border);
-    --dev-opacity-border-left-set: 1;
-    border-left-color: var(--dev-opacity-border-left);
 }
 
 .macro-shortcut-hint > Label {

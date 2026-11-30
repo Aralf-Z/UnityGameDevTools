@@ -1464,7 +1464,8 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
     color: var(--cel-ink);
 }
 
-.context-menu-root .unity-base-dropdown__container-outer {
+.context-menu-root .unity-base-dropdown__container-outer,
+.context-menu-root .context-menu-frame {
     --dev-opacity-background: var(--cel-paper);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);

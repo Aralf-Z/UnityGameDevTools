@@ -976,7 +976,8 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
     color: var(--dev-text);
 }
 
-.context-menu-root .unity-base-dropdown__container-outer {
+.context-menu-root .unity-base-dropdown__container-outer,
+.context-menu-root .context-menu-frame {
     --dev-opacity-background: var(--dev-surface);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
@@ -1311,7 +1312,8 @@ Button:active, Button.selected, Button.selected:hover, Button.command-button-sel
     --help-selected-text: #69f2ed;
 }
 
-.context-menu-root .unity-base-dropdown__container-outer, .search-history-popup, .tag-overflow-popup {
+.context-menu-root .unity-base-dropdown__container-outer,
+.context-menu-root .context-menu-frame, .search-history-popup, .tag-overflow-popup {
     --dev-opacity-border-top: var(--cp-red);
     --dev-opacity-border-right: var(--cp-red);
     --dev-opacity-border-bottom: var(--cp-red);

@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 
 namespace Sanmon.GameDevTools.GameUI
 {
-    /// <summary> Options 与浮标弹窗共用的滑动条绑定, 即时预览并合并保存. </summary>
+    /// <summary> Options 与浮标弹窗共用的日志, 监控和快捷槽设置绑定. </summary>
     public sealed class FloatingSettingsControls : IDisposable
     {
         private readonly WindowSettings _settings;
@@ -22,6 +22,8 @@ namespace Sanmon.GameDevTools.GameUI
         private readonly SliderInt _monitorBackground;
 
         private readonly SliderInt _frameTimeBaseline;
+
+        private readonly Button[] _btnClearShortcuts = new Button[Config.FLOATING_MACRO_SHORTCUT_COUNT];
 
         private readonly string _countTitle; // 保留 UXML 中可编辑的滑动条标题.
 
@@ -87,6 +89,7 @@ namespace Sanmon.GameDevTools.GameUI
                 BindInteger(_frameTimeBaseline, index => _settings.FrameTimeBaselineFps = Config.FloatingFrameTimeBaselineOptions[index]);
             }
 
+            BindShortcutActions(root, prefix);
             BindInteger(_count, value => _settings.LogLineCount = value);
             BindInteger(_background, value => _settings.BackgroundOpacity = Mathf.Clamp(value, Config.MIN_PERCENTAGE, Config.MAX_PERCENTAGE) / (float)Config.MAX_PERCENTAGE);
             BindInteger(_text, value => _settings.TextOpacity = Mathf.Clamp(value, Config.MIN_PERCENTAGE, Config.MAX_PERCENTAGE) / (float)Config.MAX_PERCENTAGE);
@@ -158,6 +161,34 @@ namespace Sanmon.GameDevTools.GameUI
         private static string Title(string key, string fallback) => key == null
             ? fallback
             : SettingTitle(Localization.Get(key));
+
+        // 两处入口复用同一清空逻辑, Config 保存后同步浮标按钮和空槽状态.
+        private void BindShortcutActions(VisualElement root, string prefix)
+        {
+            _labels.Track(View.Require<Label>(root, prefix + "ShortcutActionsLabel"));
+            for (var index = 0; index < _btnClearShortcuts.Length; index++)
+            {
+                var slot = index;
+                var btnClearShortcut = View.Require<Button>(root, prefix + "ClearShortcut" + (slot + 1));
+                Action clear = () => Config.SetFloatingMacroShortcut(slot, string.Empty);
+
+                _btnClearShortcuts[index] = btnClearShortcut;
+                btnClearShortcut.clicked += clear;
+                _unbind.Add(() => btnClearShortcut.clicked -= clear);
+            }
+
+            Config.e_onChanged += RefreshShortcuts;
+            _unbind.Add(() => Config.e_onChanged -= RefreshShortcuts);
+            RefreshShortcuts();
+        }
+
+        private void RefreshShortcuts()
+        {
+            for (var index = 0; index < _btnClearShortcuts.Length; index++)
+            {
+                _btnClearShortcuts[index].SetEnabled(!string.IsNullOrEmpty(Config.GetFloatingMacroShortcutId(index)));
+            }
+        }
 
         private void BindFrameMetric(Toggle toggle, FloatingFrameMetrics metric)
         {
