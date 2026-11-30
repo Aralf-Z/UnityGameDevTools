@@ -1,8 +1,8 @@
 {
   "name": "com.sanmon.gamedevtools",
-  "version": "1.0.0-alpha1",
+  "version": "1.0.0",
   "displayName": "Game Dev Tools",
-  "description": "Game Dev Tools v1.0.0.alpha1 正式测试版。基于 UI Toolkit 的 Unity 运行时开发工具，包含命令补全、日志与堆栈、参数预设、宏编辑、浮标快捷宏、帧率监控、主题及中英文本地化。",
+  "description": "游戏开发工具，支持控制台、作弊器、自定义宏编辑等常用开发工具",
   "unity": "2022.3",
   "license": "MIT",
   "author": { "name": "Aralf", "url": "https://github.com/Aralf-Z" },

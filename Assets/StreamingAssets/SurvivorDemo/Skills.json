@@ -7,40 +7,44 @@
       "displayName": "能量弹",
       "description": "自动瞄准射程内最近的敌人，发射能量弹。",
       "baseStats": {
-        "cooldown": 0.7200000286102295,
+        "cooldown": 0.72,
         "radius": 18.0,
+        "damageMultiplier": 2.1,
         "projectileCount": 1,
         "volleyCount": 1,
         "orbiterCount": 3,
-        "volleyInterval": 0.11999999731779099,
+        "volleyInterval": 0.12,
         "projectileSpeed": 18.0,
-        "projectileLifetime": 1.600000023841858,
+        "projectileLifetime": 1.6,
         "projectileSpread": 11.0,
-        "orbitSpeed": 2.700000047683716,
+        "orbitSpeed": 2.7,
         "bladeRotationSpeed": 140.0,
-        "orbitHeight": 0.8500000238418579,
-        "hitInterval": 0.4000000059604645,
+        "orbitHeight": 0.85,
+        "hitInterval": 0.4,
         "duration": 2.0,
         "tickInterval": 0.5,
         "knockback": 0.0,
         "knockbackDecay": 6.0,
-        "heavyKnockbackMultiplier": 0.550000011920929,
+        "heavyKnockbackMultiplier": 0.55,
+        "dashSpeedMultiplier": 3.8,
+        "invulnerabilityDuration": 0.24,
+        "healing": 0.0,
+        "targetRange": 18.0,
         "effectColor": "#E9CC7B",
-        "debuffs": [],
-        "damageMultiplier": 2.1
+        "debuffs": []
       },
       "modifications": [
         {
           "id": "bolt_multishot",
           "enabled": true,
           "displayName": "散射弹头",
-          "additionalDescription": "每轮额外发射 2 枚能量弹。",
+          "additionalDescription": "每轮额外发射 4 枚能量弹。",
           "effectColor": "",
           "overrides": [
             {
               "parameter": "ProjectileCount",
               "operation": "Add",
-              "value": 2.0
+              "value": 4.0
             }
           ],
           "debuffOverrides": []
@@ -48,7 +52,7 @@
         {
           "id": "bolt_volley",
           "enabled": true,
-          "displayName": "连续射击",
+          "displayName": "双发扳机",
           "additionalDescription": "每次释放额外增加一轮射击。",
           "effectColor": "",
           "overrides": [
@@ -64,13 +68,13 @@
           "id": "bolt_power",
           "enabled": true,
           "displayName": "高能充填",
-          "additionalDescription": "能量弹伤害提高 40%。",
+          "additionalDescription": "能量弹伤害提高 100 %。",
           "effectColor": "",
           "overrides": [
             {
               "parameter": "DamageMultiplier",
               "operation": "Multiply",
-              "value": 1.4
+              "value": 2.0
             }
           ],
           "debuffOverrides": []
@@ -79,7 +83,7 @@
           "id": "bolt_reload",
           "enabled": true,
           "displayName": "快速充能",
-          "additionalDescription": "冷却缩短 20%。",
+          "additionalDescription": "冷却缩短 50%。",
           "effectColor": "",
           "overrides": [
             {
@@ -93,8 +97,8 @@
         {
           "id": "bolt_accelerator",
           "enabled": true,
-          "displayName": "弹道加速",
-          "additionalDescription": "弹速提高 35%, 存活时间提高 25%。",
+          "displayName": "减速弹",
+          "additionalDescription": "被击中的敌人会被施加2秒减速，减速20%",
           "effectColor": "",
           "overrides": [
             {
@@ -108,7 +112,16 @@
               "value": 1.25
             }
           ],
-          "debuffOverrides": []
+          "debuffOverrides": [
+            {
+              "type": "Slow",
+              "enabled": true,
+              "duration": 2.0,
+              "tickInterval": 1.0,
+              "currentHealthPercent": 0.05,
+              "moveSpeedMultiplier": 0.8
+            }
+          ]
         }
       ]
     },
@@ -118,40 +131,44 @@
       "displayName": "环形刃",
       "description": "匕首持续环绕角色，对接触到的敌人造成伤害。",
       "baseStats": {
-        "cooldown": 0.4000000059604645,
-        "radius": 2.5999999046325684,
+        "cooldown": 0.4,
+        "radius": 2.6,
+        "damageMultiplier": 1.4,
         "projectileCount": 1,
         "volleyCount": 1,
         "orbiterCount": 3,
-        "volleyInterval": 0.11999999731779099,
+        "volleyInterval": 0.12,
         "projectileSpeed": 18.0,
-        "projectileLifetime": 1.600000023841858,
+        "projectileLifetime": 1.6,
         "projectileSpread": 11.0,
-        "orbitSpeed": 2.700000047683716,
+        "orbitSpeed": 2.7,
         "bladeRotationSpeed": 140.0,
-        "orbitHeight": 0.8500000238418579,
-        "hitInterval": 0.4000000059604645,
+        "orbitHeight": 0.85,
+        "hitInterval": 0.4,
         "duration": 2.0,
         "tickInterval": 0.5,
         "knockback": 0.0,
         "knockbackDecay": 6.0,
-        "heavyKnockbackMultiplier": 0.550000011920929,
+        "heavyKnockbackMultiplier": 0.55,
+        "dashSpeedMultiplier": 3.8,
+        "invulnerabilityDuration": 0.24,
+        "healing": 0.0,
+        "targetRange": 18.0,
         "effectColor": "#B4A5EB",
-        "debuffs": [],
-        "damageMultiplier": 1.4
+        "debuffs": []
       },
       "modifications": [
         {
           "id": "orbit_blades",
           "enabled": true,
-          "displayName": "双刃增援",
-          "additionalDescription": "增加 2 把环绕匕首。",
+          "displayName": "匕首云",
+          "additionalDescription": "增加 4 把环绕匕首。",
           "effectColor": "",
           "overrides": [
             {
               "parameter": "OrbiterCount",
               "operation": "Add",
-              "value": 2.0
+              "value": 4.0
             }
           ],
           "debuffOverrides": []
@@ -159,14 +176,14 @@
         {
           "id": "orbit_range",
           "enabled": true,
-          "displayName": "延长轨道",
-          "additionalDescription": "环绕半径提高 30%。",
+          "displayName": "飞刀",
+          "additionalDescription": "环绕半径提高 100 %。",
           "effectColor": "",
           "overrides": [
             {
               "parameter": "Radius",
               "operation": "Multiply",
-              "value": 1.3
+              "value": 2.0
             }
           ],
           "debuffOverrides": []
@@ -175,13 +192,13 @@
           "id": "orbit_edge",
           "enabled": true,
           "displayName": "锋利刀刃",
-          "additionalDescription": "伤害提高 40%。",
+          "additionalDescription": "伤害提高 80%。",
           "effectColor": "",
           "overrides": [
             {
               "parameter": "DamageMultiplier",
               "operation": "Multiply",
-              "value": 1.4
+              "value": 1.8
             }
           ],
           "debuffOverrides": []
@@ -189,29 +206,32 @@
         {
           "id": "orbit_frequency",
           "enabled": true,
-          "displayName": "密集切割",
-          "additionalDescription": "同一敌人的命中间隔缩短 25%。",
+          "displayName": "施加伤口",
+          "additionalDescription": "命中施加3秒流血，每秒扣除当前生命值5%",
           "effectColor": "",
-          "overrides": [
+          "overrides": [],
+          "debuffOverrides": [
             {
-              "parameter": "HitInterval",
-              "operation": "Multiply",
-              "value": 0.75
+              "type": "Bleed",
+              "enabled": true,
+              "duration": 3.0,
+              "tickInterval": 1.0,
+              "currentHealthPercent": 0.05,
+              "moveSpeedMultiplier": 0.25
             }
-          ],
-          "debuffOverrides": []
+          ]
         },
         {
           "id": "orbit_speed",
           "enabled": true,
-          "displayName": "高速环绕",
-          "additionalDescription": "环绕速度提高 40%。",
+          "displayName": "暗器",
+          "additionalDescription": "环绕速度提高 80%。",
           "effectColor": "",
           "overrides": [
             {
               "parameter": "OrbitSpeed",
               "operation": "Multiply",
-              "value": 1.4
+              "value": 1.8
             }
           ],
           "debuffOverrides": []
@@ -225,39 +245,43 @@
       "description": "释放土黄色冲击波，造成范围伤害并击退敌人。",
       "baseStats": {
         "cooldown": 5.0,
-        "radius": 5.900000095367432,
+        "radius": 5.9,
+        "damageMultiplier": 3.5,
         "projectileCount": 1,
         "volleyCount": 1,
         "orbiterCount": 3,
-        "volleyInterval": 0.11999999731779099,
+        "volleyInterval": 0.12,
         "projectileSpeed": 18.0,
-        "projectileLifetime": 1.600000023841858,
+        "projectileLifetime": 1.6,
         "projectileSpread": 11.0,
-        "orbitSpeed": 2.700000047683716,
+        "orbitSpeed": 2.7,
         "bladeRotationSpeed": 140.0,
-        "orbitHeight": 0.8500000238418579,
-        "hitInterval": 0.4000000059604645,
+        "orbitHeight": 0.85,
+        "hitInterval": 0.4,
         "duration": 2.0,
         "tickInterval": 0.5,
-        "knockback": 14.800000190734863,
+        "knockback": 14.8,
         "knockbackDecay": 6.0,
-        "heavyKnockbackMultiplier": 0.550000011920929,
+        "heavyKnockbackMultiplier": 0.55,
+        "dashSpeedMultiplier": 3.8,
+        "invulnerabilityDuration": 0.24,
+        "healing": 0.0,
+        "targetRange": 18.0,
         "effectColor": "#C7A05A",
-        "debuffs": [],
-        "damageMultiplier": 3.5
+        "debuffs": []
       },
       "modifications": [
         {
           "id": "nova_radius",
           "enabled": true,
-          "displayName": "扩散波纹",
-          "additionalDescription": "范围提高 30%。",
+          "displayName": "地震",
+          "additionalDescription": "范围提高 100%。",
           "effectColor": "",
           "overrides": [
             {
               "parameter": "Radius",
               "operation": "Multiply",
-              "value": 1.3
+              "value": 2.0
             }
           ],
           "debuffOverrides": []
@@ -319,7 +343,7 @@
               "type": "Bleed",
               "enabled": true,
               "duration": 4.0,
-              "tickInterval": 1,
+              "tickInterval": 1.0,
               "currentHealthPercent": 0.03,
               "moveSpeedMultiplier": 0.5
             }
@@ -335,34 +359,38 @@
       "baseStats": {
         "cooldown": 8.0,
         "radius": 3.625,
+        "damageMultiplier": 0.2,
         "projectileCount": 1,
         "volleyCount": 1,
         "orbiterCount": 3,
-        "volleyInterval": 0.11999999731779099,
+        "volleyInterval": 0.12,
         "projectileSpeed": 18.0,
-        "projectileLifetime": 1.600000023841858,
+        "projectileLifetime": 1.6,
         "projectileSpread": 11.0,
-        "orbitSpeed": 2.700000047683716,
+        "orbitSpeed": 2.7,
         "bladeRotationSpeed": 140.0,
-        "orbitHeight": 0.8500000238418579,
-        "hitInterval": 0.4000000059604645,
+        "orbitHeight": 0.85,
+        "hitInterval": 0.4,
         "duration": 2.0,
         "tickInterval": 0.5,
         "knockback": 0.0,
         "knockbackDecay": 6.0,
-        "heavyKnockbackMultiplier": 0.550000011920929,
+        "heavyKnockbackMultiplier": 0.55,
+        "dashSpeedMultiplier": 3.8,
+        "invulnerabilityDuration": 0.24,
+        "healing": 0.0,
+        "targetRange": 18.0,
         "effectColor": "#FFFFFF",
         "debuffs": [
           {
             "type": "Freeze",
             "enabled": true,
-            "duration": 0.15000000596046448,
+            "duration": 0.15,
             "tickInterval": 1.0,
-            "currentHealthPercent": 0.05000000074505806,
+            "currentHealthPercent": 0.05,
             "moveSpeedMultiplier": 0.25
           }
-        ],
-        "damageMultiplier": 0.2
+        ]
       },
       "modifications": [
         {
@@ -437,7 +465,7 @@
               "type": "Freeze",
               "enabled": true,
               "duration": 5.0,
-              "tickInterval": 1,
+              "tickInterval": 1.0,
               "currentHealthPercent": 0.02,
               "moveSpeedMultiplier": 0.5
             }
@@ -453,29 +481,29 @@
       "baseStats": {
         "cooldown": 1.8,
         "radius": 14.0,
+        "damageMultiplier": 2.8,
         "projectileCount": 3,
         "volleyCount": 1,
         "orbiterCount": 3,
         "volleyInterval": 0.12,
-        "projectileSpeed": 18,
+        "projectileSpeed": 18.0,
         "projectileLifetime": 1.6,
-        "projectileSpread": 11,
+        "projectileSpread": 11.0,
         "orbitSpeed": 2.7,
-        "bladeRotationSpeed": 140,
+        "bladeRotationSpeed": 140.0,
         "orbitHeight": 0.85,
         "hitInterval": 0.4,
-        "duration": 4,
+        "duration": 4.0,
         "tickInterval": 0.5,
-        "knockback": 0,
-        "knockbackDecay": 6,
+        "knockback": 0.0,
+        "knockbackDecay": 6.0,
         "heavyKnockbackMultiplier": 0.55,
         "dashSpeedMultiplier": 3.8,
         "invulnerabilityDuration": 0.24,
-        "healing": 0,
-        "targetRange": 18,
+        "healing": 0.0,
+        "targetRange": 18.0,
         "effectColor": "#B4A5EB",
-        "debuffs": [],
-        "damageMultiplier": 2.8
+        "debuffs": []
       },
       "modifications": [
         {
@@ -550,7 +578,7 @@
               "type": "Slow",
               "enabled": true,
               "duration": 3.0,
-              "tickInterval": 1,
+              "tickInterval": 1.0,
               "currentHealthPercent": 0.02,
               "moveSpeedMultiplier": 0.5
             }
@@ -566,29 +594,29 @@
       "baseStats": {
         "cooldown": 5.0,
         "radius": 3.2,
+        "damageMultiplier": 1.0,
         "projectileCount": 1,
         "volleyCount": 1,
         "orbiterCount": 3,
         "volleyInterval": 0.12,
-        "projectileSpeed": 18,
+        "projectileSpeed": 18.0,
         "projectileLifetime": 1.6,
-        "projectileSpread": 11,
+        "projectileSpread": 11.0,
         "orbitSpeed": 2.7,
-        "bladeRotationSpeed": 140,
+        "bladeRotationSpeed": 140.0,
         "orbitHeight": 0.85,
         "hitInterval": 0.4,
-        "duration": 4,
+        "duration": 4.0,
         "tickInterval": 0.5,
-        "knockback": 0,
-        "knockbackDecay": 6,
+        "knockback": 0.0,
+        "knockbackDecay": 6.0,
         "heavyKnockbackMultiplier": 0.55,
         "dashSpeedMultiplier": 3.8,
         "invulnerabilityDuration": 0.24,
-        "healing": 0,
-        "targetRange": 18,
+        "healing": 0.0,
+        "targetRange": 18.0,
         "effectColor": "#FF9F54",
-        "debuffs": [],
-        "damageMultiplier": 1.0
+        "debuffs": []
       },
       "modifications": [
         {
@@ -663,7 +691,7 @@
               "type": "Bleed",
               "enabled": true,
               "duration": 4.0,
-              "tickInterval": 1,
+              "tickInterval": 1.0,
               "currentHealthPercent": 0.04,
               "moveSpeedMultiplier": 0.5
             }
@@ -679,29 +707,29 @@
       "baseStats": {
         "cooldown": 2.8,
         "radius": 2.4,
+        "damageMultiplier": 4.5,
         "projectileCount": 1,
         "volleyCount": 1,
         "orbiterCount": 3,
         "volleyInterval": 0.12,
-        "projectileSpeed": 11,
-        "projectileLifetime": 4,
-        "projectileSpread": 11,
+        "projectileSpeed": 11.0,
+        "projectileLifetime": 4.0,
+        "projectileSpread": 11.0,
         "orbitSpeed": 2.7,
-        "bladeRotationSpeed": 140,
+        "bladeRotationSpeed": 140.0,
         "orbitHeight": 0.85,
         "hitInterval": 0.4,
-        "duration": 4,
+        "duration": 4.0,
         "tickInterval": 0.5,
-        "knockback": 0,
-        "knockbackDecay": 6,
+        "knockback": 0.0,
+        "knockbackDecay": 6.0,
         "heavyKnockbackMultiplier": 0.55,
         "dashSpeedMultiplier": 3.8,
         "invulnerabilityDuration": 0.24,
-        "healing": 0,
-        "targetRange": 22,
+        "healing": 0.0,
+        "targetRange": 22.0,
         "effectColor": "#FFD96B",
-        "debuffs": [],
-        "damageMultiplier": 4.5
+        "debuffs": []
       },
       "modifications": [
         {
@@ -794,33 +822,34 @@
       "baseStats": {
         "cooldown": 4.5,
         "radius": 3.5,
+        "damageMultiplier": 0.6,
         "projectileCount": 1,
         "volleyCount": 1,
         "orbiterCount": 3,
         "volleyInterval": 0.12,
-        "projectileSpeed": 18,
+        "projectileSpeed": 18.0,
         "projectileLifetime": 1.6,
-        "projectileSpread": 11,
+        "projectileSpread": 11.0,
         "orbitSpeed": 2.7,
-        "bladeRotationSpeed": 140,
+        "bladeRotationSpeed": 140.0,
         "orbitHeight": 0.85,
         "hitInterval": 0.4,
-        "duration": 5,
+        "duration": 5.0,
         "tickInterval": 0.8,
-        "knockback": 0,
-        "knockbackDecay": 6,
+        "knockback": 0.0,
+        "knockbackDecay": 6.0,
         "heavyKnockbackMultiplier": 0.55,
         "dashSpeedMultiplier": 3.8,
         "invulnerabilityDuration": 0.24,
-        "healing": 0,
-        "targetRange": 16,
+        "healing": 0.0,
+        "targetRange": 16.0,
         "effectColor": "#8DD97B",
         "debuffs": [
           {
             "type": "Bleed",
             "enabled": true,
             "duration": 3.0,
-            "tickInterval": 1,
+            "tickInterval": 1.0,
             "currentHealthPercent": 0.02,
             "moveSpeedMultiplier": 0.5
           },
@@ -828,12 +857,11 @@
             "type": "Slow",
             "enabled": true,
             "duration": 2.0,
-            "tickInterval": 1,
+            "tickInterval": 1.0,
             "currentHealthPercent": 0.02,
             "moveSpeedMultiplier": 0.65
           }
-        ],
-        "damageMultiplier": 0.6
+        ]
       },
       "modifications": [
         {
@@ -908,7 +936,7 @@
               "type": "Bleed",
               "enabled": true,
               "duration": 5.0,
-              "tickInterval": 1,
+              "tickInterval": 1.0,
               "currentHealthPercent": 0.04,
               "moveSpeedMultiplier": 0.5
             }
@@ -925,29 +953,29 @@
     "baseStats": {
       "cooldown": 3.0,
       "radius": 1.8,
+      "damageMultiplier": 0.0,
       "projectileCount": 1,
       "volleyCount": 1,
       "orbiterCount": 3,
       "volleyInterval": 0.12,
-      "projectileSpeed": 18,
+      "projectileSpeed": 18.0,
       "projectileLifetime": 1.6,
-      "projectileSpread": 11,
+      "projectileSpread": 11.0,
       "orbitSpeed": 2.7,
-      "bladeRotationSpeed": 140,
+      "bladeRotationSpeed": 140.0,
       "orbitHeight": 0.85,
       "hitInterval": 0.4,
       "duration": 0.24,
       "tickInterval": 0.5,
-      "knockback": 0,
-      "knockbackDecay": 6,
+      "knockback": 0.0,
+      "knockbackDecay": 6.0,
       "heavyKnockbackMultiplier": 0.55,
       "dashSpeedMultiplier": 3.8,
       "invulnerabilityDuration": 0.24,
-      "healing": 0,
-      "targetRange": 18,
+      "healing": 0.0,
+      "targetRange": 18.0,
       "effectColor": "#65DDD3",
-      "debuffs": [],
-      "damageMultiplier": 0.0
+      "debuffs": []
     },
     "modifications": [
       {

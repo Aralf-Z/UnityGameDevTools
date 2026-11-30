@@ -13,12 +13,10 @@ MonoBehaviour:
   m_Name: Style
   m_EditorClassIdentifier: 
   uiStyles:
-  - name: "\u9752\u94DC\u7070\u70EC"
-    path: UIStyle/BronzeAshes
   - name: "\u7EC8\u7AEF"
     path: UIStyle/Terminal
-  - name: "\u8D5B\u535A\u670B\u514B2077"
-    path: UIStyle/Cyberpunk2077
+  - name: "\u8D5B\u535A\u670B\u514B"
+    path: UIStyle/Cyberpunk
   - name: "\u8D5B\u7490\u7490"
     path: UIStyle/CelShaded
   fonts:

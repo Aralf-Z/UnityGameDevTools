@@ -356,6 +356,7 @@
     { "key": "log.type.Assert", "value": "Assert" },
     { "key": "log.type.Dev", "value": "Dev" },
     { "key": "floating.badgePrefix", "value": ">" },
+    { "key": "style.unavailable", "value": "[GameDevTools] Style 加载失败, 请确认 Resources/Sanmon/GameDevTools/Style.asset 存在且为有效的 Style 资源." },
     { "key": "style.uiStyles.unavailable", "value": "[GameDevTools] Style 的风格列表没有可加载的风格, 请配置有效资源路径." },
     { "key": "style.fonts.unavailable", "value": "[GameDevTools] Style 的字体列表没有可加载的字体, 请配置有效资源路径." },
     { "key": "style.languages.unavailable", "value": "[GameDevTools] Style 的语言列表没有可加载的语言包, 请配置有效资源路径." },

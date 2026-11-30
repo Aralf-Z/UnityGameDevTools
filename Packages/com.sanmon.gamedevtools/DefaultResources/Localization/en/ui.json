@@ -356,6 +356,7 @@
     { "key": "log.type.Assert", "value": "Assert" },
     { "key": "log.type.Dev", "value": "Dev" },
     { "key": "floating.badgePrefix", "value": ">" },
+    { "key": "style.unavailable", "value": "[GameDevTools] Failed to load Style. Ensure Resources/Sanmon/GameDevTools/Style.asset exists and is a valid Style asset." },
     { "key": "style.uiStyles.unavailable", "value": "[GameDevTools] Style has no loadable style. Configure a valid style resource path." },
     { "key": "style.fonts.unavailable", "value": "[GameDevTools] Style has no loadable font. Configure a valid font resource path." },
     { "key": "style.languages.unavailable", "value": "[GameDevTools] Style has no loadable language pack. Configure a valid language resource path." },

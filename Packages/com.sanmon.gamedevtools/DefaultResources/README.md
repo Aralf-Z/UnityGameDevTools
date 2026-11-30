@@ -1,6 +1,6 @@
 # GameDevTools UI 统一规范
 
-当前版本为 v1.0.0.alpha1. 安装、功能用法与终端样式截图见 [使用文档](../Documentation~/Document.md).
+当前版本为 v1.0.0. 安装、功能用法与终端样式截图见 [使用文档](../Documentation~/Document.md).
 
 本文是控件、模板、风格、字体、本地化、Icon 图文混排和 UI 纹理的统一维护入口. 适用于 Unity 2022.3 和本包的四个工具页面, 不包含独立 GM. 原 UIStyle/UISTYLE_GUIDE.md 和 Icon/README.md 的约定整合到这里, 不在资源子目录维护第二份规范.
 
@@ -13,18 +13,16 @@ DefaultResources/
   Font/                             字体与其许可文件
   Icon/
     Shared/                         公共内联图标
-    BronzeAshes/                    同名风格图标覆盖
     Terminal/
-    Cyberpunk2077/
+    Cyberpunk/
     CelShaded/
   Localization/
     zh/                             ui.json、macro.json、help.json
     en/
   UIStyle/
     Shared/                         全部公共 UXML、布局、控件 USS、PanelSettings 和 TSS
-    BronzeAshes/                    风格 USS 和可选 UI 纹理
     Terminal/
-    Cyberpunk2077/
+    Cyberpunk/
     CelShaded/
 ```
 
@@ -134,9 +132,9 @@ UXML name 使用 camelCase, class 使用 kebab-case. 必需节点由 View.Requir
 | 窗口缩放握柄 | 24 x 24 命中区, 子纹理忽略指针; 拖动先预览, 松手提交 |
 | 浮标宏快捷按钮 | 宽度随浮标命中区 76 对齐, 每行 30 高、字号 12、间隔 4; 位于浮标上方, 空槽不显示 |
 
-浮标设置和选项页的实时 FPS、平均 FPS、1% Low、帧耗时曲线共用 FloatingMonitorSettings.uxml 中的原生 Toggle. 勾选输入区与标记均保留 22 x 22 的最小逻辑尺寸, 不参与收缩; 输入区使用 auto flex-basis, 防止被原生字段布局压为零宽或零高. 浮标“显示最新日志”也使用同一角色, 标签与勾选框同行; 滑块继续使用上下排列的标签和输入区. 四套风格只配置勾选框颜色和圆角, 纯 Icon Toggle 保留独立的 32 x 30 图标角色. 所有尺寸按游戏窗口缩放, 不按显示器 DPI 计算.
+浮标设置和选项页的实时 FPS、平均 FPS、1% Low、帧耗时曲线共用 FloatingMonitorSettings.uxml 中的原生 Toggle. 勾选输入区与标记均保留 22 x 22 的最小逻辑尺寸, 不参与收缩; 输入区使用 auto flex-basis, 防止被原生字段布局压为零宽或零高. 浮标“显示最新日志”也使用同一角色, 标签与勾选框同行; 滑块继续使用上下排列的标签和输入区. 各套风格只配置勾选框颜色和圆角, 纯 Icon Toggle 保留独立的 32 x 30 图标角色. 所有尺寸按游戏窗口缩放, 不按显示器 DPI 计算.
 
-右键操作菜单使用 context-action-menu 角色: 内容最小宽度为 93.333, 即原 140 的 2/3; 每行最小高度 32, 左右 padding 各 6, 外层 padding 4 并保留主题边框. 取消置顶等较长译文可按实测内容略微扩宽, 不截掉图标或文字. 选项选择菜单保留原来的宽度与勾选栏. 所有原生菜单的 Hover 使用公共 Controls.uss 规则, 通过 --menu-hover-background / --menu-hover-text 配置整行背景与文字, 同时接入 --dev-opacity-* 透明度标记. 四套默认风格只提供这两个状态颜色, 不复制菜单结构和交互.
+右键操作菜单使用 context-action-menu 角色: 内容最小宽度为 93.333, 即原 140 的 2/3; 每行最小高度 32, 左右 padding 各 6, 外层 padding 4 并保留主题边框. 取消置顶等较长译文可按实测内容略微扩宽, 不截掉图标或文字. 选项选择菜单保留原来的宽度与勾选栏. 所有原生菜单的 Hover 使用公共 Controls.uss 规则, 通过 --menu-hover-background / --menu-hover-text 配置整行背景与文字, 同时接入 --dev-opacity-* 透明度标记. 各套默认风格只提供这两个状态颜色, 不复制菜单结构和交互.
 
 Normal、Hover、Focus、Active、Selected、Checked、Disabled 和错误状态只改变视觉反馈, 不改变控件尺寸或推动相邻内容. 保留键盘焦点、鼠标命中、文本选择和禁用语义. 不通过额外透明控件截获输入.
 
@@ -150,7 +148,7 @@ Cheat 宏卡片和宏编辑列表中, 内置宏与已保存自定义宏的右键
 
 settings.floatingMacroShortcuts 固定保存两个宏 ID, 空字符串表示未设置. 内置宏沿用稳定的 attribute:命令名:宏名 ID, 不复制正文到自定义宏存档; 载入时保留 ID, 待命令注册完成后从 MacroSystem 的完整宏库解析名称与执行内容. 分配即时保存, 自定义宏改名继续绑定同一 ID; 删除自定义宏与清空其槽位在同一次存档写入中完成, 不影响内置宏槽位, 旧存档缺失字段时补为空槽. 最小化时在浮标上方显示已设置宏的名称按钮, 长名称按公共 TextDisplay 省略并在 tooltip 中保留完整名称. 点击通过同一 MacroSystem 执行宏, 保持浮标模式; 已有宏运行时禁用快捷按钮. 上沿停靠为按钮预留空间, 日志上移时避开整个快捷区.
 
-以上尺寸均为 1080p 逻辑单位, 随游戏窗口统一缩放. 四套风格使用同一组节点、Controls / Layout 规则和纹理字段, 不增加风格分支. macro.shortcut.slot、macro.shortcut.overwrite、macro.shortcut.run 在 zh/en 中同步维护, 宏名保持原数据. 扩展公共节点或新增模板时需同时合并到项目运行资源, 不只更新 C# 或覆盖用户的 Style 列表.
+以上尺寸均为 1080p 逻辑单位, 随游戏窗口统一缩放. 各套风格使用同一组节点、Controls / Layout 规则和纹理字段, 不增加风格分支. macro.shortcut.slot、macro.shortcut.overwrite、macro.shortcut.run 在 zh/en 中同步维护, 宏名保持原数据. 扩展公共节点或新增模板时需同时合并到项目运行资源, 不只更新 C# 或覆盖用户的 Style 列表.
 
 Options 标签和设置内容按 40% / 60% 分配. Cheat 左右栏固定 1:3, 分界线仅作视觉分隔. Macro 狭窄时使用已有抽屉和横向滚动策略. 不给风格添加独立的布局算法.
 
@@ -168,7 +166,7 @@ Options 标签和设置内容按 40% / 60% 分配. Cheat 左右栏固定 1:3, �
 
 风格文件不覆盖 --control-height 等控件几何变量, 不设置独立 PanelSettings、DPI 或字体资源, 不改变页面比例、滚动策略、控件排序和数据绑定. 纹理仅配置规范开放的 --texture-* 参数. 不使用 Unity 2022.3 不支持的网页 CSS 属性, 如 gap、z-index、伪元素、渐变和阴影. 标题花纹渐隐由公共 HeaderPattern 绘制.
 
-新增风格在 Style.asset.uiStyles 手动登记 name 和完整路径, 如 UIStyle/Cyberpunk2077. RequestUIStyle 接收路径, 不接收主题短名. 验证时读取 Factory.ActiveUIStyle, 不把请求参数当作实际生效值. 有效保存选择优先, 否则依配置顺序选择可加载项, 不硬编码默认主题.
+新增风格在 Style.asset.uiStyles 手动登记 name 和完整路径, 如 UIStyle/Cyberpunk. RequestUIStyle 接收路径, 不接收主题短名. 验证时读取 Factory.ActiveUIStyle, 不把请求参数当作实际生效值. 有效保存选择优先, 否则依配置顺序选择可加载项, 不硬编码默认主题.
 
 ## 字体
 
@@ -233,7 +231,7 @@ Icon 源图统一为 64 x 64 透明 PNG, Sprite (2D and UI), Single; 关闭 Mipm
 
 ### 可替换素材与统一规格
 
-以下是全部可替换 UI 纹理. 同一槽位在四套默认风格及新增风格中遵守同一规格, 不按风格设置例外. 源图规格使用图片像素; 1080p 逻辑显示尺寸使用面板单位, 随上文的整体缩放系数换算为渲染像素. 源图分辨率不参与控件布局, 无需为了匹配不同屏幕而放大原图或生成重复资源.
+以下是全部可替换 UI 纹理. 同一槽位在各套默认风格及新增风格中遵守同一规格, 不按风格设置例外. 源图规格使用图片像素; 1080p 逻辑显示尺寸使用面板单位, 随上文的整体缩放系数换算为渲染像素. 源图分辨率不参与控件布局, 无需为了匹配不同屏幕而放大原图或生成重复资源.
 
 | 文件名 | 源图规格 | 1080p 逻辑显示尺寸 | 比例适配规则 |
 | --- | --- | --- | --- |
@@ -244,7 +242,7 @@ Icon 源图统一为 64 x 64 透明 PNG, Sprite (2D and UI), Single; 关闭 Mipm
 | FloatingBadge.png | 正方形, 每边 64-2048px; 透明背景, 轮廓不超出源图画布 | 固定 56 x 56 显示区, 整个浮标命中区为 76 x 56 | 保持源图比例居中 contain; 显示区、命中区和右侧设置按钮分别维护 |
 | WindowResize.png | 固定 64 x 64px, 透明背景, 四周至少 4px 安全区 | 固定 24 x 24 握柄区域 | 填满正方形握柄区域, 不平铺; 纹理不改变命中区、不增加三角底板、不承担 Icon 图文混排功能 |
 
-表中默认值来自 Shared/Textures.uss. 风格可在 UITextures.uss 修改已开放的逻辑参数, 例如青铜默认窗口边框厚度 24、标题单块 160 x 64, 赛博默认标题单块 256 x 48; 这些仍是 1080p 逻辑尺寸, 与源图像素宽高无关. 比例适配规则由公共实现固定, 不因风格改变.
+表中默认值来自 Shared/Textures.uss. 风格可在 UITextures.uss 修改已开放的逻辑参数, 例如赛博默认标题单块 256 x 48; 这些仍是 1080p 逻辑尺寸, 与源图像素宽高无关. 比例适配规则由公共实现固定, 不因风格改变.
 
 WindowFrame 的四角绘制在四个 25% x 25% 角区; 中间 50% x 50% 可透明或使用可拉伸底色, 不放固定比例的文字、徽记和细节. 四边条带只绘制可延展线条. source slice = 导入后边长 / 4, slice scale = border-size / source slice; 64px 与 96px 边框使用同一规则, 不需要风格声明源图像素切片值.
 
@@ -268,7 +266,7 @@ Editor/TextureAssetImporter 对工具项目资源和包内默认模板下的上�
 
 源图尺寸允许范围不等于必须使用最大尺寸, 也不会自动放大小图. 现有默认素材保留原画与 Alpha, 统一文件名、导入参数和显示规则. 替换时保留已有 meta/GUID; 新增可选素材由 Unity 生成新 GUID.
 
-### 四套风格共用字段
+### 各套风格共用字段
 
 所有字段均以 --texture- 开头, 下表省略此前缀. image 字段只能使用规范文件名的相对 url 或 none; 其他字段为美术显示参数, 不更改布局与命中区.
 
@@ -321,7 +319,7 @@ Editor/TextureAssetImporter 对工具项目资源和包内默认模板下的上�
 1. 先判断变更属于公共结构、控件几何、视觉主题、字体、语言、Icon 或 UI 纹理, 修改对应唯一入口.
 2. 公共模板和运行资源同时维护包内 DefaultResources 与开发工程项目副本; 保留各自 meta. 已初始化的其他工程不会被自动覆盖.
 3. 统一规范只保留在本目录, 不再复制 Markdown 到项目 Resources. 更新包 README 和相关路径, 避免旧目录引用.
-4. 核对四个页面和四套主题, 包含滚动、菜单、字体与语言切换、混排、宏编辑、窄窗口、置顶和窗口缩放; 源图另行核对尺寸、RGBA 格式、透明安全区和平铺接缝, 不只确认文件名与宽高.
+4. 核对四个页面和各套主题, 包含滚动、菜单、字体与语言切换、混排、宏编辑、窄窗口、置顶和窗口缩放; 源图另行核对尺寸、RGBA 格式、透明安全区和平铺接缝, 不只确认文件名与宽高.
 5. 使用 720p、1080p、1440p、4K 和非 16:9 渲染区域检查比例. 同为 16:9 时逻辑尺寸一致, 1080p 不因显示器 DPI 改变尺寸.
 6. 验证实际生效的字体、语言和 ActiveUIStyle, 检查控件边框、文本内容和指针命中, 不只看配置值.
 7. 可在独立项目副本中用 Unity 批处理和目标 RenderTexture 验证, 避免占用用户正在工作的编辑器和其他显示器. 需要人工界面检查时使用主显示器. 临时验证脚本和捕获文件放在 Temp, 不留在运行时代码中.

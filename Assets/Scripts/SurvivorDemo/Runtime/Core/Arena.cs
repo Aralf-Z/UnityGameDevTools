@@ -185,7 +185,6 @@ namespace Sanmon.SurvivorDemo
                 Stats.Wave = wave;
                 SpawnGroups(_waves.waves[waveIndex].entrySpawns);
                 Toast("第 " + wave + " 波  /  " + _waves.waves[waveIndex].displayName);
-                Debug.Log("[Survivor] Wave " + wave);
             }
 
             if (AutoSpawn && Stats.Elapsed >= _nextSpawn)

@@ -1,6 +1,6 @@
 # Game Dev Tools 使用文档
 
-适用于 **v1.0.0.alpha1 正式测试版**（UPM：`1.0.0-alpha1`）。Unity 基线为 2022.3，开发工程使用 2022.3.62f3。
+适用于 **v1.0.0**（UPM：`1.0.0`）。Unity 基线为 2022.3，开发工程使用 2022.3.62f3。
 
 ## 目录
 
@@ -64,7 +64,7 @@ public static class ToolExamples
         return new List<ParamDefine>
         {
             new ParamDefine("\"Hello, Game Dev Tools!\"", "问候", "输出一条普通日志", "基础"),
-            new ParamDefine("\"Alpha 1 ready\"", "版本消息", "输出一条版本测试消息", "基础")
+            new ParamDefine("\"v1.0.0\"", "版本消息", "输出一条版本消息", "基础")
         };
     }
 
@@ -145,7 +145,7 @@ WaitFor(0.2)
 EndRepeat()
 
 WaitFor(LoadPreviewAsync())
-Hello("Alpha 1 ready")
+Hello("v1.0.0")
 ```
 
 | 语法 | 作用与限制 |
@@ -186,7 +186,7 @@ Hello("Alpha 1 ready")
 
 ![终端样式的 Options](Images/options-terminal.png)
 
-默认提供青铜灰烬、终端、赛博朋克 2077、赛璐璐四套样式，首项为青铜灰烬。本文截图统一选择终端与简体中文。默认字体为 Maple Mono NF CN Medium，内置中英文本地化。
+可使用终端、赛博朋克、赛璐璐等样式，可用样式与默认顺序以 Style.asset 配置为准。本文截图统一选择终端与简体中文。默认字体为 Maple Mono NF CN Medium，内置中英文本地化。
 
 主题、字体和语言通过 Style.asset 登记，切换时先准备再提交，保留当前窗口、输入、草稿及滚动状态。失败时回退或保留当前界面。整体透明度、浮标日志透明度和滚轮灵敏度分别设置。
 
@@ -226,7 +226,7 @@ Style.asset 路径相对于 `Assets/Resources/Sanmon/GameDevTools/`：
 | fonts | Font/MapleMono-NF-CN-Medium | 字体路径，也可通过宿主接口注册 |
 | languages | Localization/zh | 代码、原生名称和目录，含 ui、help、macro 三个 JSON |
 
-公共 UXML、USS、六类纹理槽位、字体、本地化和 Icon 图文混排见 [UI 资源维护规范](../DefaultResources/README.md)。四套样式共用布局模板，差异通过各自样式和 UITextures.uss 配置。UI 按游戏渲染区域的 1920×1080 基准缩放，不读取显示器 DPI。
+公共 UXML、USS、六类纹理槽位、字体、本地化和 Icon 图文混排见 [UI 资源维护规范](../DefaultResources/README.md)。各套样式共用布局模板，差异通过各自样式和 UITextures.uss 配置。UI 按游戏渲染区域的 1920×1080 基准缩放，不读取显示器 DPI。
 
 设置、保存的宏、置顶、快捷宏、搜索与命令历史统一存入：
 
@@ -238,7 +238,7 @@ Inspector 显示实际路径并提供打开入口。序列化使用 Newtonsoft J
 
 ## 开发工程与排查
 
-仓库根目录是标准 Unity 工程，包位于 Packages/com.sanmon.gamedevtools，演示场景为 Assets/Scenes/SurvivorDemo.unity。演示游戏的 F1 等绑定由宿主设置，独立安装工具包的默认键仍是反引号。游戏说明见 [SurvivorDemo](SurvivorDemo.md)。
+仓库根目录是标准 Unity 工程，包位于 Packages/com.sanmon.gamedevtools，演示场景为 Assets/Scenes/SurvivorDemo.unity。演示游戏的 F1 等绑定由宿主设置，独立安装工具包的默认键仍是反引号。
 
 | 现象 | 检查项 |
 | --- | --- |
@@ -249,6 +249,6 @@ Inspector 显示实际路径并提供打开入口。序列化使用 Newtonsoft J
 | 异步命令提前结束 | 使用 WaitFor(命令调用)，普通调用只启动任务 |
 | 包资源修改未生效 | 运行时使用项目 Resources 副本，需维护已有副本 |
 
-发布时同步版本常量、package.json、开发工程版本和文档。`v1.0.0.alpha1` 是显示名称，`1.0.0-alpha1` 是 UPM SemVer 写法。完整功能见 [CHANGELOG](../CHANGELOG.md)，依赖与许可见 [第三方声明](../Third%20Party%20Notices.md)。
+发布时同步版本常量、package.json、开发工程版本和文档。`v1.0.0` 是显示名称，`1.0.0` 是 UPM SemVer 写法。完整功能见 [CHANGELOG](../CHANGELOG.md)，依赖与许可见 [第三方声明](../Third%20Party%20Notices.md)。
 
 本文截图由隔离后台 Editor 渲染实际 UI Toolkit 面板生成，采用终端样式和上述 Hello 示例。验证脚本与报告保留在工作区临时验证目录，不加入发布包。

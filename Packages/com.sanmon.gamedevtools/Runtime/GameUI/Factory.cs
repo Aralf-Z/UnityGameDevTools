@@ -61,10 +61,19 @@ namespace Sanmon.GameDevTools.GameUI
             if (!Application.isPlaying || owner == null) return null;
 
             var catalog = ResourceLoader.Load<Style>(_catalogPath);
+            if (catalog == null)
+            {
+                const string fallback = "[GameDevTools] Failed to load Style. Ensure Resources/Sanmon/GameDevTools/Style.asset exists and is a valid Style asset.";
 
-            _uiStyles = BuildUIStyles(catalog?.uiStyles);
-            _fonts = BuildFonts(catalog?.fonts);
-            Localization.Initialize(catalog?.languages, Config.UILanguage);
+                // 首次创建时语言服务尚未初始化, 直接使用回退文本, 避免误报语言包缺失.
+                throw new InvalidOperationException(string.IsNullOrEmpty(Localization.ActiveLanguage)
+                    ? fallback
+                    : Localization.Get("style.unavailable", fallback));
+            }
+
+            _uiStyles = BuildUIStyles(catalog.uiStyles);
+            _fonts = BuildFonts(catalog.fonts);
+            Localization.Initialize(catalog.languages, Config.UILanguage);
             if (string.IsNullOrEmpty(Localization.ActiveLanguage))
             {
                 throw new InvalidOperationException(Localization.Get("style.languages.unavailable", "Style.languages has no loadable language package."));
