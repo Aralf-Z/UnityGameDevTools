@@ -1,3 +1,4 @@
+using Newtonsoft.Json;
 using System;
 using UnityEngine;
 
@@ -26,6 +27,7 @@ namespace Sanmon.SurvivorDemo
         public float baseDamage = 10;
         public LevelDefinition[] levels;
 
+        [JsonIgnore]
         public int MaxLevel => levels.Length;
         public LevelDefinition Get(int level) => levels[Mathf.Clamp(level, 1, MaxLevel) - 1];
 
@@ -91,7 +93,7 @@ namespace Sanmon.SurvivorDemo
 
         public static LevelCatalog Parse(string json)
         {
-            var catalog = JsonUtility.FromJson<LevelCatalog>(json);
+            var catalog = JsonConvert.DeserializeObject<LevelCatalog>(json);
             if (catalog == null) throw new ArgumentException("Level JSON 不能为空。");
             catalog.Rebuild();
             return catalog;

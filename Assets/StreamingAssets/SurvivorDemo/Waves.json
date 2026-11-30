@@ -112,7 +112,7 @@
       "entrySpawns": [
         {
           "enemy": "Colossus",
-          "count": 1.0
+          "count": 1
         }
       ]
     },
@@ -138,7 +138,7 @@
       "entrySpawns": [
         {
           "enemy": "Warlord",
-          "count": 1.0
+          "count": 1
         }
       ]
     },
@@ -164,7 +164,7 @@
       "entrySpawns": [
         {
           "enemy": "ShadowDancer",
-          "count": 1.0
+          "count": 1
         }
       ]
     },
@@ -190,7 +190,7 @@
       "entrySpawns": [
         {
           "enemy": "Artillery",
-          "count": 2.0
+          "count": 2
         }
       ]
     },
@@ -216,7 +216,7 @@
       "entrySpawns": [
         {
           "enemy": "Colossus",
-          "count": 2.0
+          "count": 2
         }
       ]
     },
@@ -242,7 +242,7 @@
       "entrySpawns": [
         {
           "enemy": "Warlord",
-          "count": 2.0
+          "count": 2
         }
       ]
     }

@@ -1,3 +1,4 @@
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -149,7 +150,7 @@ namespace Sanmon.SurvivorDemo
         }
         public static SkillCatalog Parse(string json)
         {
-            var catalog = JsonUtility.FromJson<SkillCatalog>(json);
+            var catalog = JsonConvert.DeserializeObject<SkillCatalog>(json);
             if (catalog == null) throw new ArgumentException("技能 JSON 不能为空。");
             catalog.Rebuild();
             return catalog;

@@ -1,3 +1,4 @@
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -21,7 +22,9 @@ namespace Sanmon.SurvivorDemo
         public float radius = 0.45f;
         public string bodyColor = "#F28673";
         public string shape = "Capsule";
+        [JsonConverter(typeof(Vector3JsonConverter))]
         public Vector3 scaleMin = new(0.64f, 0.73f, 0.64f);
+        [JsonConverter(typeof(Vector3JsonConverter))]
         public Vector3 scaleMax = new(0.76f, 0.87f, 0.76f);
         public bool heavy;
         public float preferredDistance;
@@ -31,6 +34,15 @@ namespace Sanmon.SurvivorDemo
         [NonSerialized] public PrimitiveType primitive;
 
         public float HealthAtWave(int wave) => health * (1 + (Mathf.Max(1, wave) - 1) * healthGrowthPerWave);
+    }
+
+    internal sealed class Vector3JsonConverter : JsonConverter<Vector3>
+    {
+        public override Vector3 ReadJson(JsonReader reader, Type objectType, Vector3 existingValue, bool hasExistingValue, JsonSerializer serializer)
+            => serializer.Deserialize<Vector3>(reader);
+
+        public override void WriteJson(JsonWriter writer, Vector3 value, JsonSerializer serializer)
+            => serializer.Serialize(writer, new { value.x, value.y, value.z });
     }
 
     [Serializable]
@@ -118,7 +130,7 @@ namespace Sanmon.SurvivorDemo
 
         public static EnemyCatalog Parse(string json)
         {
-            var catalog = JsonUtility.FromJson<EnemyCatalog>(json);
+            var catalog = JsonConvert.DeserializeObject<EnemyCatalog>(json);
             if (catalog == null) throw new ArgumentException("敌人 JSON 不能为空。");
             catalog.Rebuild();
             return catalog;

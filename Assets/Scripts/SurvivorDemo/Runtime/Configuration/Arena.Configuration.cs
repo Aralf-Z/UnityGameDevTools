@@ -1,3 +1,4 @@
+using Newtonsoft.Json;
 using System;
 using UnityEngine;
 
@@ -17,11 +18,11 @@ namespace Sanmon.SurvivorDemo
             _enemyCatalog = configuration.enemies;
             _levels = configuration.levels;
             _enemySkills = configuration.enemySkills;
-            _skillConfigurationJson = JsonUtility.ToJson(_skills);
-            _waveConfigurationJson = JsonUtility.ToJson(_waves);
-            _enemyConfigurationJson = JsonUtility.ToJson(_enemyCatalog);
-            _levelConfigurationJson = JsonUtility.ToJson(_levels);
-            _enemySkillConfigurationJson = JsonUtility.ToJson(_enemySkills);
+            _skillConfigurationJson = JsonConvert.SerializeObject(_skills);
+            _waveConfigurationJson = JsonConvert.SerializeObject(_waves);
+            _enemyConfigurationJson = JsonConvert.SerializeObject(_enemyCatalog);
+            _levelConfigurationJson = JsonConvert.SerializeObject(_levels);
+            _enemySkillConfigurationJson = JsonConvert.SerializeObject(_enemySkills);
         }
 
         private void SpawnGroups(SpawnGroup[] groups)

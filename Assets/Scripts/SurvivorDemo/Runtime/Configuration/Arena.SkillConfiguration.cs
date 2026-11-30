@@ -1,3 +1,4 @@
+using Newtonsoft.Json;
 using System;
 using UnityEngine;
 
@@ -9,7 +10,7 @@ namespace Sanmon.SurvivorDemo
         {
             if (!_initialized) return false;
             var next = Skills.Parse(json);
-            var canonicalJson = JsonUtility.ToJson(next);
+            var canonicalJson = JsonConvert.SerializeObject(next);
             if (canonicalJson == _skillConfigurationJson) return false;
             var previousStats = SnapshotSkillStats();
             for (var i = 0; i < Skills.SKILL_COUNT; i++)
@@ -41,7 +42,7 @@ namespace Sanmon.SurvivorDemo
         {
             if (!_initialized) return false;
             var next = Levels.Parse(json);
-            var canonicalJson = JsonUtility.ToJson(next);
+            var canonicalJson = JsonConvert.SerializeObject(next);
             if (canonicalJson == _levelConfigurationJson) return false;
             _levels = next;
             Stats.MaxHealth = next.MaxHealthAtLevel(_highestRewardLevel);

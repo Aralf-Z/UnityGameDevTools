@@ -1,3 +1,4 @@
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -106,7 +107,7 @@ namespace Sanmon.SurvivorDemo
 
         public static EnemySkillCatalog Parse(string json)
         {
-            var catalog = JsonUtility.FromJson<EnemySkillCatalog>(json);
+            var catalog = JsonConvert.DeserializeObject<EnemySkillCatalog>(json);
             if (catalog == null) throw new ArgumentException("怪物技能 JSON 不能为空。");
             catalog.Rebuild();
             return catalog;

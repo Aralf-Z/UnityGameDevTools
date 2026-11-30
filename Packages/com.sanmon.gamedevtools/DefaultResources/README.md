@@ -1,5 +1,7 @@
 # GameDevTools UI 统一规范
 
+当前版本为 v1.0.0.alpha1. 安装、功能用法与终端样式截图见 [使用文档](../Documentation~/Document.md).
+
 本文是控件、模板、风格、字体、本地化、Icon 图文混排和 UI 纹理的统一维护入口. 适用于 Unity 2022.3 和本包的四个工具页面, 不包含独立 GM. 原 UIStyle/UISTYLE_GUIDE.md 和 Icon/README.md 的约定整合到这里, 不在资源子目录维护第二份规范.
 
 ## 资源目录与分发
@@ -170,7 +172,7 @@ Options 标签和设置内容按 40% / 60% 分配. Cheat 左右栏固定 1:3, �
 
 ## 字体
 
-- Style.fonts 记录展示名称与相对工具资源根目录的路径, 例如 Font/MapleMono-Light. 展示名称不参与本地化.
+- Style.fonts 记录展示名称与相对工具资源根目录的路径, 例如 Font/MapleMono-NF-CN-Medium. 展示名称不参与本地化.
 - 字体由 Factory 统一加载和应用, 主题、菜单、浮层和图文测量使用同一份已提交字体. 切换字体不重建窗口、模板或池项.
 - 初次使用列表中首个可用字体, 有效保存选择优先; 全部不可用时使用 UI Toolkit 默认字体. 不为某个主题指定另一个强制字体.
 - 宿主通过 GameDevToolsController.RegisterFont(name, font) 注册外部字体, 配置以 external: 键保存. 已保存字体稍后注册时可以恢复, 不覆盖用户当前的其他有效选择.

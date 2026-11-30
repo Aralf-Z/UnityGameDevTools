@@ -1,3 +1,4 @@
+using Newtonsoft.Json;
 using System;
 using System.IO;
 using System.Linq;
@@ -220,7 +221,7 @@ namespace Sanmon.SurvivorDemo.Editor
                 try
                 {
                     ValidateCatalog(i);
-                    json[i] = JsonUtility.ToJson(Catalog(i), true) + "\n";
+                    json[i] = JsonConvert.SerializeObject(Catalog(i), Formatting.Indented) + "\n";
                 }
                 catch (Exception exception)
                 {

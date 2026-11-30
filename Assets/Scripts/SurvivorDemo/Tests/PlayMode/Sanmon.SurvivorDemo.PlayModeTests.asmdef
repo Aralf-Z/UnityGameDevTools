@@ -2,6 +2,7 @@
   "name": "Sanmon.SurvivorDemo.PlayModeTests",
   "rootNamespace": "Sanmon.SurvivorDemo.Tests",
   "references": ["Sanmon.SurvivorDemo"],
+  "precompiledReferences": ["Newtonsoft.Json.dll"],
   "optionalUnityReferences": ["TestAssemblies"],
   "autoReferenced": false
 }

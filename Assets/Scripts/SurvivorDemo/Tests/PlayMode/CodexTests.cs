@@ -1,3 +1,4 @@
+using Newtonsoft.Json;
 using System.Collections;
 using System.IO;
 using System.Reflection;
@@ -125,11 +126,11 @@ namespace Sanmon.SurvivorDemo.Tests
             _arena.SetPaused(true);
             _arena.GiveSkill(SkillKind.Bolt);
             _arena.Stats.BaseDamage = 999;
-            var before = JsonUtility.ToJson(_arena.SkillCatalog);
+            var before = JsonConvert.SerializeObject(_arena.SkillCatalog);
             var entries = CodexCatalog.Build(_arena, CodexCategory.Skill);
             Assert.That(entries.Count, Is.EqualTo(Skills.SKILL_COUNT));
             Assert.That(entries[0].skillStats.damageMultiplier, Is.EqualTo(_arena.SkillCatalog.Resolve(SkillKind.Bolt, 0).damageMultiplier));
-            Assert.That(JsonUtility.ToJson(_arena.SkillCatalog), Is.EqualTo(before));
+            Assert.That(JsonConvert.SerializeObject(_arena.SkillCatalog), Is.EqualTo(before));
             _arena.OpenCodex();
             yield return null;
             var sceneCount = SceneManager.sceneCount;

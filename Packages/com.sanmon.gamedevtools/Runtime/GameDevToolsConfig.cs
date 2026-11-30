@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Newtonsoft.Json;
 using UnityEngine;
 using Sanmon.GameDevTools.Extension;
 
@@ -75,6 +76,7 @@ namespace Sanmon.GameDevTools
         public List<string> cheatPinnedMacros;
 
         /// <summary> 两个浮标快捷槽保存内置宏或已保存自定义宏的 ID, 空字符串表示未设置. </summary>
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
         public List<string> floatingMacroShortcuts;
 
         public string macroWaitForColor;

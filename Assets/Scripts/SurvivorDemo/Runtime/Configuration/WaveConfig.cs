@@ -1,3 +1,4 @@
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -100,7 +101,7 @@ namespace Sanmon.SurvivorDemo
 
         public static WaveCatalog Parse(string json)
         {
-            var catalog = JsonUtility.FromJson<WaveCatalog>(json);
+            var catalog = JsonConvert.DeserializeObject<WaveCatalog>(json);
             if (catalog == null) throw new ArgumentException("波次 JSON 不能为空。");
             catalog.Rebuild();
             return catalog;

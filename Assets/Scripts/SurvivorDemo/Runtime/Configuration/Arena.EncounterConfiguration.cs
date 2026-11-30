@@ -1,3 +1,4 @@
+using Newtonsoft.Json;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,7 +16,7 @@ namespace Sanmon.SurvivorDemo
             waves.ValidateEnemies(enemies);
             enemies.ValidateSkills(skills);
             var previous = _enemySkills;
-            var skillJson = JsonUtility.ToJson(skills);
+            var skillJson = JsonConvert.SerializeObject(skills);
             var skillsChanged = skillJson != _enemySkillConfigurationJson;
             _enemySkills = skills;
             var changed = ApplyWaveCatalog(waves);
@@ -49,7 +50,7 @@ namespace Sanmon.SurvivorDemo
             if (!_initialized) return false;
             var next = EnemySkills.Parse(json);
             _enemyCatalog.ValidateSkills(next);
-            var canonicalJson = JsonUtility.ToJson(next);
+            var canonicalJson = JsonConvert.SerializeObject(next);
             if (canonicalJson == _enemySkillConfigurationJson) return false;
             var previous = _enemySkills;
             _enemySkills = next;
@@ -66,7 +67,7 @@ namespace Sanmon.SurvivorDemo
 
         private bool ApplyWaveCatalog(WaveCatalog next)
         {
-            var canonicalJson = JsonUtility.ToJson(next);
+            var canonicalJson = JsonConvert.SerializeObject(next);
             if (canonicalJson == _waveConfigurationJson) return false;
             var oldInterval = _waves.waves[_waves.IndexAt(Stats.Elapsed)].spawnInterval;
             _waves = next;
@@ -80,7 +81,7 @@ namespace Sanmon.SurvivorDemo
 
         private bool ApplyEnemyCatalog(EnemyCatalog next)
         {
-            var canonicalJson = JsonUtility.ToJson(next);
+            var canonicalJson = JsonConvert.SerializeObject(next);
             if (canonicalJson == _enemyConfigurationJson) return false;
             for (var i = _enemies.Count - 1; i >= 0; i--)
             {

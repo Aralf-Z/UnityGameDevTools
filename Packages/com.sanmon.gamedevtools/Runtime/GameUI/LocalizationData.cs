@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
-using UnityEngine;
+using Newtonsoft.Json;
 
 namespace Sanmon.GameDevTools.GameUI
 {
@@ -18,18 +18,9 @@ namespace Sanmon.GameDevTools.GameUI
         {
             try
             {
-                var module = JsonUtility.FromJson<LanguageModule>(json);
-                var fields = JsonShape.ReadFields(json);
-                var entries = JsonShape.Require(fields, "entries", '[');
+                var module = JsonConvert.DeserializeObject<LanguageModule>(json)
+                    ?? throw new JsonSerializationException("Localization module cannot be null.");
                 var result = new Dictionary<string, string>(module.entries.Length, StringComparer.Ordinal);
-
-                foreach (var item in JsonShape.ReadItems(entries))
-                {
-                    var entryFields = JsonShape.ReadFields(item);
-
-                    JsonShape.Require(entryFields, "key", '"');
-                    JsonShape.Require(entryFields, "value", '"');
-                }
 
                 foreach (var entry in module.entries)
                 {
@@ -149,14 +140,17 @@ namespace Sanmon.GameDevTools.GameUI
         [Serializable]
         private sealed class LanguageModule
         {
+            [JsonProperty(Required = Required.Always)]
             public LanguageEntry[] entries;
         }
 
         [Serializable]
         private sealed class LanguageEntry
         {
+            [JsonProperty(Required = Required.Always)]
             public string key;
 
+            [JsonProperty(Required = Required.Always)]
             public string value;
         }
     }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Newtonsoft.Json;
 using UnityEngine;
 using Sanmon.GameDevTools.Extension;
 using RedSaw.CommandLineInterface;
@@ -78,12 +79,7 @@ namespace Sanmon.GameDevTools
         }
 
         /// <summary> 为 Inspector 提供独立的设置副本. </summary>
-        public static GameDevToolsConfig Snapshot()
-        {
-            var json = JsonUtility.ToJson(Data);
-
-            return JsonUtility.FromJson<GameDevToolsConfig>(json);
-        }
+        public static GameDevToolsConfig Snapshot() => JsonConvert.DeserializeObject<GameDevToolsConfig>(JsonConvert.SerializeObject(Data));
 
         public static void Reset()
         {
@@ -212,35 +208,12 @@ namespace Sanmon.GameDevTools
                 return null;
             }
 
-            var loaded = new PersistentData();
-
-            JsonUtility.FromJsonOverwrite(json, loaded);
-            var fields = JsonShape.ReadFields(json);
-
-            JsonShape.Require(fields, "settings", '{');
-            var macros = JsonShape.Require(fields, "macros", '[');
-
-            JsonShape.Require(fields, "inputHistory", '[');
+            var loaded = JsonConvert.DeserializeObject<PersistentData>(json)
+                ?? throw new JsonSerializationException("持久化数据不能为空.");
             Normalize(loaded.settings);
-            var macroItems = JsonShape.ReadItems(macros).ToArray();
             var ids = new HashSet<string>(StringComparer.Ordinal);
-            var position = 0;
 
-            if (macroItems.Length != loaded.macros.Count)
-            {
-                throw new FormatException("宏数据与存档条目数不一致.");
-            }
-
-            loaded.macros.RemoveAll(entry =>
-            {
-                var item = macroItems[position++];
-
-                if (entry == null || string.IsNullOrEmpty(entry.id) || entry.source == null || !JsonShape.IsKind(item, '{')) return true;
-
-                var macroFields = JsonShape.ReadFields(item);
-
-                return !macroFields.TryGetValue("source", out var source) || source.Value == "null" || !ids.Add(entry.id);
-            });
+            loaded.macros.RemoveAll(entry => entry == null || string.IsNullOrEmpty(entry.id) || !ids.Add(entry.id));
             RemoveUnavailableMacroShortcuts(loaded.settings, loaded.macros.Select(entry => entry.id));
             return loaded;
         }
@@ -281,7 +254,7 @@ namespace Sanmon.GameDevTools
                 var temporary = path + ".tmp";
 
                 Directory.CreateDirectory(Path.GetDirectoryName(path));
-                File.WriteAllText(temporary, JsonUtility.ToJson(snapshot, true));
+                File.WriteAllText(temporary, JsonConvert.SerializeObject(snapshot, Formatting.Indented));
                 if (File.Exists(path))
                 {
                     var backup = _backupUnreadableFile ? $"{path}.{Guid.NewGuid():N}.corrupt" : null;
@@ -314,18 +287,23 @@ namespace Sanmon.GameDevTools
         [Serializable]
         private sealed class PersistentData
         {
+            [JsonProperty(Required = Required.Always)]
             public GameDevToolsConfig settings = new();
 
+            [JsonProperty(Required = Required.Always)]
             public List<MacroEntry> macros = new();
 
+            [JsonProperty(Required = Required.Always)]
             public List<string> inputHistory = new();
         }
 
         [Serializable]
         private sealed class MacroEntry
         {
+            [JsonProperty(Required = Required.Always)]
             public string id;
 
+            [JsonProperty(Required = Required.Always)]
             public string source;
         }
     }
