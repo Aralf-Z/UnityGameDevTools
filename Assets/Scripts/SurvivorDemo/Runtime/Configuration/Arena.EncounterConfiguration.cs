@@ -69,11 +69,11 @@ namespace Sanmon.SurvivorDemo
         {
             var canonicalJson = JsonConvert.SerializeObject(next);
             if (canonicalJson == _waveConfigurationJson) return false;
-            var oldInterval = _waves.waves[_waves.IndexAt(Stats.Elapsed)].spawnInterval;
+            var oldInterval = _waves.SpawnIntervalAt(Stats.Elapsed);
             _waves = next;
-            Stats.Wave = next.IndexAt(Stats.Elapsed) + 1;
+            Stats.Wave = next.WaveAt(Stats.Elapsed);
             if (!_hasAutoSpawned) _nextSpawn = next.firstSpawnDelay;
-            else _nextSpawn = RescaleDeadline(_nextSpawn, oldInterval, next.waves[Stats.Wave - 1].spawnInterval);
+            else _nextSpawn = RescaleDeadline(_nextSpawn, oldInterval, next.SpawnIntervalAt(Stats.Elapsed));
             _waveConfigurationJson = canonicalJson;
             RefreshHud(true);
             return true;

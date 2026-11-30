@@ -110,6 +110,7 @@ namespace Sanmon.SurvivorDemo
                 projectile.life = stats.projectileLifetime - (Stats.Elapsed - projectile.createdAt);
                 if (!HasSkill(projectile.source) || projectile.life <= 0)
                 {
+                    ReleaseProjectileVisuals(projectile);
                     projectile.root.gameObject.SetActive(false);
                     _projectilePool.Push(projectile);
                     _projectiles.RemoveAt(i);
@@ -120,6 +121,8 @@ namespace Sanmon.SurvivorDemo
                 projectile.debuffs = stats.debuffs;
                 projectile.explosionRadius = projectile.source == SkillKind.Missile ? stats.radius : 0;
                 projectile.body.sharedMaterial = MaterialFor(stats.color);
+                if (projectile.visual != null) TintMissileVisual(projectile.visual, stats.color);
+                if (projectile.boltVisual != null) TintBoltVisual(projectile.boltVisual, stats.color);
             }
         }
 
@@ -133,6 +136,7 @@ namespace Sanmon.SurvivorDemo
                 if (!HasSkill(zone.source) || zone.expiresAt <= Stats.Elapsed)
                 {
                     RecycleRing(zone.ring);
+                    ReleaseZoneVisual(zone);
                     _damageZones.RemoveAt(i);
                     continue;
                 }

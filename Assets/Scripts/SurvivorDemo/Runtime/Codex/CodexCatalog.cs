@@ -67,6 +67,7 @@ namespace Sanmon.SurvivorDemo
             entry.Add("接触伤害", Number(definition.contactDamage));
             entry.Add("接触间隔", Number(definition.contactInterval) + " 秒");
             entry.Add("经验掉落", definition.experience.ToString());
+            entry.Add("击杀积分", definition.score.ToString());
             entry.Add("碰撞半径", Number(definition.radius) + " 米");
             entry.Add("技能伤害倍率", "× " + Number(definition.skillDamageMultiplier));
             if (definition.preferredDistance > 0) entry.Add("作战距离", Number(definition.preferredDistance) + " 米");

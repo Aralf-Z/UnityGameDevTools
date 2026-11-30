@@ -12,7 +12,7 @@ namespace Sanmon.SurvivorDemo
         /// <summary> 仅从主菜单或暂停/结算菜单进入图鉴. </summary>
         public void OpenCodex()
         {
-            if (!_initialized || IsCodexOpen || _isSettingsOpen || (!IsInMainMenu && !IsPaused && !HasEnded)) return;
+            if (!_initialized || IsCodexOpen || IsLeaderboardOpen || _isSettingsOpen || (!IsInMainMenu && !IsPaused && !HasEnded)) return;
             _codex.Open();
             ApplyTimeScale();
             RefreshHud(true);

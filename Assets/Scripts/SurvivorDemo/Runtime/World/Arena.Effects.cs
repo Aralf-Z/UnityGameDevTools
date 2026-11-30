@@ -122,6 +122,7 @@ namespace Sanmon.SurvivorDemo
 
         private void TickEffects(float dt)
         {
+            TickSkillVisuals();
             for (var i = _effects.Count - 1; i >= 0; i--)
             {
                 var effect = _effects[i];
@@ -151,6 +152,7 @@ namespace Sanmon.SurvivorDemo
 
         private void ClearEffects()
         {
+            ClearSkillVisuals();
             foreach (var effect in _effects) { effect.line.gameObject.SetActive(false); _effectPool.Push(effect); }
             _effects.Clear();
             foreach (var effect in _particleEffects)

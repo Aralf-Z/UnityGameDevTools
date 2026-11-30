@@ -11,7 +11,7 @@ namespace Sanmon.SurvivorDemo
         private GameObject _hudObject;
         private PanelSettings _hudPanel;
         private FontAsset _hudFont;
-        private Label _healthText, _levelText, _experienceText, _statusText, _timeText, _toastText;
+        private Label _healthText, _levelText, _experienceText, _statusText, _timeText, _scoreText, _toastText;
         private VisualElement _healthFill, _experienceFill, _gameHud, _lowHealthWarning;
         private readonly VisualElement[] _skillCards = new VisualElement[Skills.SKILL_COUNT];
         private readonly VisualElement[] _skillCooldownMasks = new VisualElement[Skills.SKILL_COUNT];
@@ -63,9 +63,15 @@ namespace Sanmon.SurvivorDemo
             _gameHud = new VisualElement { name = "gameHud", pickingMode = PickingMode.Ignore };
             _gameHud.style.flexGrow = 1;
             root.Add(_gameHud);
+            BuildCombatText(_gameHud);
             BuildLowHealthWarning(_gameHud);
+            BuildMinimap(_gameHud);
             var stats = Card(_gameHud, 22, 20, 360);
-            _timeText = Text(stats, "03:00", 34, Palette.Text);
+            Text(stats, "无限生存", 14, Palette.Muted);
+            _timeText = Text(stats, "00:00", 34, Palette.Text);
+            _timeText.name = "survivalTime";
+            _scoreText = Text(stats, "积分 0", 24, Palette.Gold);
+            _scoreText.name = "survivalScore";
             BuildExperienceBar(stats);
             _statusText = Text(stats, "波次 1   击杀 0", 16, Palette.Muted);
             _statusText.style.marginTop = 12;
@@ -262,9 +268,9 @@ namespace Sanmon.SurvivorDemo
             _experienceText.text = isMaxLevel
                 ? "0 / 0"
                 : levelExperience + " / " + required;
-            var remaining = Mathf.Max(0, Mathf.CeilToInt(RunDuration - Stats.Elapsed));
-            _timeText.text = (remaining / 60).ToString("00") + ":" + (remaining % 60).ToString("00");
-            _statusText.text = "波次 " + Stats.Wave + "   击杀 " + Stats.Kills;
+            _timeText.text = LeaderboardScreen.FormatDuration(Stats.Elapsed);
+            _scoreText.text = "积分 " + Stats.Score.ToString("N0");
+            _statusText.text = "第 " + Stats.Wave + " 波 · " + (_waves.IsLargeWave(Stats.Wave) ? "大波" : "小波") + "   击杀 " + Stats.Kills;
             for (var i = 0; i < Skills.SKILL_COUNT; i++)
             {
                 RefreshSkillCard((SkillKind)i);
@@ -360,7 +366,18 @@ namespace Sanmon.SurvivorDemo
 
         private void ReleaseHud()
         {
-            if (_hudObject != null) Destroy(_hudObject);
+            if (_hudObject != null)
+            {
+                // 先解除面板和文字节点, 避免本帧的 UI 更新继续访问即将释放的字体图集.
+                var document = _hudObject.GetComponent<UIDocument>();
+                if (document != null)
+                {
+                    document.rootVisualElement?.Clear();
+                    document.panelSettings = null;
+                }
+                _hudObject.SetActive(false);
+                Destroy(_hudObject);
+            }
             if (_hudPanel != null) Destroy(_hudPanel);
             if (_hudFont == null) return;
             foreach (var texture in _hudFont.atlasTextures) if (texture != null) Destroy(texture);

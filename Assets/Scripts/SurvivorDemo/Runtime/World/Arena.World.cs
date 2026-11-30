@@ -44,23 +44,8 @@ namespace Sanmon.SurvivorDemo
             if (_surfacePrototype == null) throw new System.InvalidOperationException("Missing SurvivorDemo/Surface material resource.");
             _world = new GameObject("Survivor Runtime World").transform;
             _world.SetParent(transform, false);
-            Shape("Surround", PrimitiveType.Cube, _world, new Vector3(0, -0.35f, 0), new Vector3(130, 0.3f, 130), Palette.Shadow);
-            Shape("Arena Floor", PrimitiveType.Cube, _world, new Vector3(0, -0.1f, 0), new Vector3(58, 0.2f, 58), Palette.Floor);
-            for (var coordinate = -24; coordinate <= 24; coordinate += 4)
-            {
-                Shape("Grid X", PrimitiveType.Cube, _world, new Vector3(coordinate, 0.006f, 0), new Vector3(0.035f, 0.012f, 56), Palette.Grid);
-                Shape("Grid Z", PrimitiveType.Cube, _world, new Vector3(0, 0.006f, coordinate), new Vector3(56, 0.012f, 0.035f), Palette.Grid);
-            }
-            for (var axis = -1; axis <= 1; axis += 2)
-            {
-                Shape("Arena Edge", PrimitiveType.Cube, _world, new Vector3(axis * 28, 0.35f, 0), new Vector3(0.5f, 0.7f, 56), Palette.Stone);
-                Shape("Arena Edge", PrimitiveType.Cube, _world, new Vector3(0, 0.35f, axis * 28), new Vector3(56, 0.7f, 0.5f), Palette.Stone);
-            }
-            foreach (var point in new[] { new Vector3(-9, 0, -8), new Vector3(10, 0, -8), new Vector3(-10, 0, 10), new Vector3(10, 0, 10) })
-            {
-                _obstacles.Add(point);
-                Shape("Obstacle", PrimitiveType.Cylinder, _world, point + Vector3.up * 0.7f, new Vector3(2, 0.7f, 2), Palette.Stone);
-            }
+            Shape("Surround", PrimitiveType.Cube, _world, new Vector3(0, -0.6f, 0), new Vector3(180, 0.3f, 180), Palette.Shadow);
+            BuildTerrain();
             _player = new GameObject("Player Capsule").transform;
             _player.SetParent(_world, false);
             _playerBody = Shape("Player", PrimitiveType.Capsule, _player, Vector3.up * 1.05f, new Vector3(0.85f, 1, 0.85f), Palette.Player).transform;
@@ -183,12 +168,12 @@ namespace Sanmon.SurvivorDemo
             {
                 System.Array.Resize(ref _orbiters, stats.orbiterCount);
                 for (var i = previousCount; i < _orbiters.Length; i++)
-                    _orbiters[i] = Shape("Orbit Blade", PrimitiveType.Cube, _world, Vector3.zero, new Vector3(0.25f, 0.18f, 0.65f), stats.color).transform;
+                    _orbiters[i] = CreateOrbitBlade(stats.color);
             }
             for (var i = 0; i < _orbiters.Length; i++)
             {
-                _orbiters[i].GetComponent<Renderer>().sharedMaterial = MaterialFor(stats.color);
-                _orbiters[i].gameObject.SetActive(AutoAttack && SkillLevel(SkillKind.Orbit) > 0 && i < stats.orbiterCount);
+                TintOrbitBlade(i, stats.color);
+                SetOrbitBladeVisible(i, AutoAttack && SkillLevel(SkillKind.Orbit) > 0 && i < stats.orbiterCount);
                 if (i < stats.orbiterCount)
                 {
                     var angle = Stats.Elapsed * stats.orbitSpeed + i * Mathf.PI * 2 / stats.orbiterCount;
@@ -211,9 +196,7 @@ namespace Sanmon.SurvivorDemo
 
         private Vector3 Constrain(Vector3 position, float radius)
         {
-            position.x = Mathf.Clamp(position.x, -ArenaRadius + radius, ArenaRadius - radius);
-            position.z = Mathf.Clamp(position.z, -ArenaRadius + radius, ArenaRadius - radius);
-            position.y = 0;
+            position = Map.Clamp(position, radius);
             foreach (var obstacle in _obstacles)
             {
                 var delta = position - obstacle;
@@ -221,7 +204,7 @@ namespace Sanmon.SurvivorDemo
                 if (delta.sqrMagnitude >= distance * distance) continue;
                 position = obstacle + (delta.sqrMagnitude < 0.0001f ? Vector3.right : delta.normalized) * distance;
             }
-            return position;
+            return Map.Clamp(position, radius);
         }
 
         private Vector2 CameraRelativeMovement(Vector2 input)
@@ -254,6 +237,12 @@ namespace Sanmon.SurvivorDemo
             _shake = Mathf.MoveTowards(_shake, 0, Time.unscaledDeltaTime);
             var offset = new Vector3(Mathf.Sin(Time.unscaledTime * 83), 0, Mathf.Cos(Time.unscaledTime * 71)) * _shake;
             ApplyCameraPosition(offset);
+            TickCombatText(Time.deltaTime);
+            if (_minimap != null && Time.unscaledTime >= _nextMinimapUpdate && !IsInMainMenu)
+            {
+                _nextMinimapUpdate = Time.unscaledTime + 0.1f;
+                _minimap.MarkDirtyRepaint();
+            }
             // 对齐屏幕平面，暂停或调整镜头时也保持血条水平。
             var rotation = _camera.transform.rotation;
             foreach (var enemy in _enemies)
@@ -303,6 +292,9 @@ namespace Sanmon.SurvivorDemo
 
         private void ReleaseWorld()
         {
+            ReleaseSkillVisuals();
+            if (_floorMesh != null) Destroy(_floorMesh);
+            if (_gridMesh != null) Destroy(_gridMesh);
             ReleaseMenuBackdrop();
             if (_addedListener != null) Destroy(_addedListener);
             if (_camera != null && !_ownsCamera) _cameraState.Restore(_camera);

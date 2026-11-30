@@ -1,20 +1,28 @@
 {
-  "version": 1,
-  "runDuration": 180,
+  "version": 2,
+  "waveDuration": 20.0,
+  "phases": [
+    { "startWave": 1, "smallWaves": 2, "largeWaves": 1 },
+    { "startWave": 10, "smallWaves": 1, "largeWaves": 1 },
+    { "startWave": 16, "smallWaves": 0, "largeWaves": 1 }
+  ],
+  "largeWaveCountMultiplier": 2.0,
+  "largeWaveIntervalMultiplier": 0.7,
+  "largeWaveEntrySpawns": [{ "enemy": "Colossus", "count": 1 }],
   "enemyLimit": 180,
-  "firstSpawnDelay": 5,
-  "spawnDistanceMin": 12,
-  "spawnDistanceMax": 19,
+  "firstSpawnDelay": 5.0,
+  "spawnDistanceMin": 12.0,
+  "spawnDistanceMax": 19.0,
   "initialSpawns": [
     {
-      "count": 12,
-      "enemy": "Grunt"
+      "enemy": "Grunt",
+      "count": 12
     }
   ],
   "waves": [
     {
       "displayName": "敌人正在增强 1",
-      "startTime": 0,
+      "startWave": 1,
       "spawnInterval": 2.26,
       "spawnCount": 3,
       "enemyPool": [
@@ -26,7 +34,7 @@
     },
     {
       "displayName": "敌人正在增强 2",
-      "startTime": 20,
+      "startWave": 2,
       "spawnInterval": 2.12,
       "spawnCount": 4,
       "enemyPool": [
@@ -44,7 +52,7 @@
     },
     {
       "displayName": "敌人正在增强 3",
-      "startTime": 40,
+      "startWave": 3,
       "spawnInterval": 1.98,
       "spawnCount": 5,
       "enemyPool": [
@@ -65,7 +73,7 @@
     },
     {
       "displayName": "敌人正在增强 4",
-      "startTime": 60,
+      "startWave": 4,
       "spawnInterval": 1.84,
       "spawnCount": 6,
       "enemyPool": [
@@ -92,7 +100,7 @@
     },
     {
       "displayName": "敌人正在增强 5",
-      "startTime": 80,
+      "startWave": 5,
       "spawnInterval": 1.7,
       "spawnCount": 7,
       "enemyPool": [
@@ -118,7 +126,7 @@
     },
     {
       "displayName": "敌人正在增强 6",
-      "startTime": 100,
+      "startWave": 6,
       "spawnInterval": 1.56,
       "spawnCount": 8,
       "enemyPool": [
@@ -144,7 +152,7 @@
     },
     {
       "displayName": "敌人正在增强 7",
-      "startTime": 120,
+      "startWave": 7,
       "spawnInterval": 1.42,
       "spawnCount": 9,
       "enemyPool": [
@@ -170,7 +178,7 @@
     },
     {
       "displayName": "敌人正在增强 8",
-      "startTime": 140,
+      "startWave": 8,
       "spawnInterval": 1.28,
       "spawnCount": 10,
       "enemyPool": [
@@ -196,7 +204,7 @@
     },
     {
       "displayName": "敌人正在增强 9",
-      "startTime": 160,
+      "startWave": 9,
       "spawnInterval": 1.14,
       "spawnCount": 11,
       "enemyPool": [
@@ -222,7 +230,7 @@
     },
     {
       "displayName": "敌人正在增强 10",
-      "startTime": 180,
+      "startWave": 10,
       "spawnInterval": 1.0,
       "spawnCount": 12,
       "enemyPool": [

@@ -10,9 +10,8 @@ namespace Sanmon.SurvivorDemo
     public sealed partial class Arena : MonoBehaviour
     {
         public static Arena Instance { get; private set; }
-        public const float ArenaRadius = 26;
+        public const float ArenaRadius = 44;
         public int EnemyLimit => _waves.enemyLimit;
-        public float RunDuration => _waves.runDuration;
         public Stats Stats { get; private set; } = new();
         public bool IsPaused { get; private set; }
         public bool HasEnded { get; private set; }
@@ -69,7 +68,6 @@ namespace Sanmon.SurvivorDemo
         private Vector2 _moveOverride;
         private Vector3 _facing = Vector3.forward;
         private Vector3 _dashDirection;
-        private int _bestKills;
         private Transform _world;
         private Transform _player;
         private Transform _playerBody;
@@ -83,7 +81,7 @@ namespace Sanmon.SurvivorDemo
             _initialized = true;
             Instance = this;
             _originalTimeScale = Time.timeScale;
-            _bestKills = PlayerPrefs.GetInt("GameDevTools.Survivor.BestKills", 0);
+            _leaderboard = new LeaderboardStore(System.IO.Path.Combine(Application.persistentDataPath, "survivor_leaderboard.json"));
             BuildWorld();
             BuildHud(font);
             ResetRun(42);
@@ -94,10 +92,12 @@ namespace Sanmon.SurvivorDemo
         {
             if (!_initialized) throw new InvalidOperationException("Arena has not been initialized.");
             if (!Configuration.UsesWebRequest) SetConfiguration(Configuration.Load());
+            RecordCurrentRun();
             IsInMainMenu = false;
             _hasStartedRun = true;
             _isSettingsOpen = false;
             _codex?.Hide();
+            _leaderboardScreen?.Hide();
             ResetRun(seed);
         }
 
@@ -106,11 +106,12 @@ namespace Sanmon.SurvivorDemo
             _audio.Stop();
             _audio.UnPause();
             ClearEnemies(false);
-            foreach (var projectile in _projectiles) { projectile.root.gameObject.SetActive(false); _projectilePool.Push(projectile); }
+            foreach (var projectile in _projectiles) { ReleaseProjectileVisuals(projectile); projectile.root.gameObject.SetActive(false); _projectilePool.Push(projectile); }
             _projectiles.Clear();
             foreach (var gem in _gems) { gem.root.gameObject.SetActive(false); _gemPool.Push(gem); }
             _gems.Clear();
             ClearEffects();
+            ClearCombatText();
             _damageZones.Clear();
             ClearEnemyProjectiles();
             var initialHealth = _levels.MaxHealthAtLevel(1);
@@ -121,6 +122,7 @@ namespace Sanmon.SurvivorDemo
                 HealthRegenerationPerSecond = _levels.HealthRegenerationAtLevel(1),
                 BaseDamage = _levels.BaseDamageAtLevel(1)
             };
+            _runRecorded = false;
             _random = new System.Random(seed);
             _player.position = Vector3.zero;
             _facing = Vector3.forward;
@@ -138,7 +140,7 @@ namespace Sanmon.SurvivorDemo
             ApplyTimeScale();
             SpawnGroups(_waves.initialSpawns);
             SpawnGroups(_waves.waves[0].entrySpawns);
-            Toast("试验开始  /  SURVIVE " + TimeSpan.FromSeconds(RunDuration).ToString(@"mm\:ss"));
+            Toast("无限生存开始");
             RefreshHud(true);
         }
 
@@ -149,7 +151,7 @@ namespace Sanmon.SurvivorDemo
             UpdateRewardPresentation();
             _codex?.Tick(Time.unscaledDeltaTime);
             var movement = Vector2.zero;
-            if (!IsInMainMenu && !IsPaused && !IsCodexOpen && !IsChoosingReward && !HasEnded)
+            if (!IsInMainMenu && !IsPaused && !IsCodexOpen && !IsLeaderboardOpen && !IsChoosingReward && !HasEnded)
             {
                 movement = CameraRelativeMovement(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")));
                 if (Input.GetKeyDown(KeyCode.Space)) Dash();
@@ -161,7 +163,7 @@ namespace Sanmon.SurvivorDemo
 
         public void TickSimulation(float deltaTime, Vector2 movement)
         {
-            if (!_initialized || IsInMainMenu || IsPaused || IsCodexOpen || IsChoosingReward || HasEnded || deltaTime <= 0) return;
+            if (!_initialized || IsInMainMenu || IsPaused || IsCodexOpen || IsLeaderboardOpen || IsChoosingReward || HasEnded || deltaTime <= 0) return;
             deltaTime = FiniteClamp(deltaTime, 0, 0.1f);
             if (!IsFinite(movement.x) || !IsFinite(movement.y)) throw new ArgumentException("Movement must be finite.");
             Stats.Elapsed += deltaTime;
@@ -179,21 +181,27 @@ namespace Sanmon.SurvivorDemo
             _playerBody.localScale = new Vector3(0.85f, dashing ? 0.8f : 1, 0.85f);
 
             var waveIndex = _waves.IndexAt(Stats.Elapsed);
-            var wave = waveIndex + 1;
+            var wave = _waves.WaveAt(Stats.Elapsed);
             if (wave != Stats.Wave)
             {
+                var previousInterval = _waves.SpawnIntervalForWave(Stats.Wave);
                 Stats.Wave = wave;
-                SpawnGroups(_waves.waves[waveIndex].entrySpawns);
-                Toast("第 " + wave + " 波  /  " + _waves.waves[waveIndex].displayName);
+                _nextSpawn = RescaleDeadline(_nextSpawn, previousInterval, _waves.SpawnIntervalAt(Stats.Elapsed));
+                if (AutoSpawn)
+                {
+                    SpawnGroups(_waves.waves[waveIndex].entrySpawns);
+                    if (_waves.IsLargeWave(wave)) SpawnGroups(_waves.largeWaveEntrySpawns);
+                }
+                Toast("第 " + wave + " 波 · " + (_waves.IsLargeWave(wave) ? "大波来袭" : "小波") + " / " + _waves.waves[waveIndex].displayName);
             }
 
             if (AutoSpawn && Stats.Elapsed >= _nextSpawn)
             {
                 var definition = _waves.waves[waveIndex];
                 _hasAutoSpawned = true;
-                _nextSpawn = Stats.Elapsed + definition.spawnInterval;
+                _nextSpawn = Stats.Elapsed + _waves.SpawnIntervalAt(Stats.Elapsed);
                 var id = definition.enemyPool[_random.Next(definition.enemyPool.Length)];
-                Spawn(id, definition.spawnCount);
+                Spawn(id, _waves.SpawnCountAt(Stats.Elapsed));
             }
 
             TickBoltFollowUp();
@@ -214,13 +222,12 @@ namespace Sanmon.SurvivorDemo
             if (IsChoosingReward) return;
             TickOrbiters();
             TickEffects(deltaTime);
-            if (Stats.Elapsed >= RunDuration) EndRun(true);
         }
 
         public void SetPaused(bool paused)
         {
             if (HasEnded || IsInMainMenu) return;
-            if (!paused) _codex?.Hide();
+            if (!paused) { _codex?.Hide(); _leaderboardScreen?.Hide(); }
             IsPaused = paused;
             ApplyTimeScale();
             RefreshHud(true);
@@ -238,9 +245,7 @@ namespace Sanmon.SurvivorDemo
             IsPaused = false;
             _audio.UnPause();
             ApplyTimeScale();
-            _bestKills = Mathf.Max(_bestKills, Stats.Kills);
-            PlayerPrefs.SetInt("GameDevTools.Survivor.BestKills", _bestKills);
-            PlayerPrefs.Save();
+            RecordCurrentRun();
             PlayTone(won ? 2 : 1);
             Debug.Log("[Survivor] " + (won ? "Victory" : "Defeated") + " kills=" + Stats.Kills);
             RefreshHud(true);
@@ -249,9 +254,9 @@ namespace Sanmon.SurvivorDemo
         private void ApplyTimeScale()
         {
             if (!_initialized) return;
-            Time.timeScale = IsInMainMenu || IsPaused || IsCodexOpen || IsChoosingReward || HasEnded ? 0 : _gameSpeed;
+            Time.timeScale = IsInMainMenu || IsPaused || IsCodexOpen || IsLeaderboardOpen || IsChoosingReward || HasEnded ? 0 : _gameSpeed;
             if (_audio == null) return;
-            if (IsInMainMenu || IsPaused || IsCodexOpen || IsChoosingReward) _audio.Pause(); else _audio.UnPause();
+            if (IsInMainMenu || IsPaused || IsCodexOpen || IsLeaderboardOpen || IsChoosingReward) _audio.Pause(); else _audio.UnPause();
         }
         public static bool IsFinite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
         public static float FiniteClamp(float value, float min, float max) => IsFinite(value) ? Mathf.Clamp(value, min, max) : throw new ArgumentOutOfRangeException(nameof(value), "Value must be finite.");
@@ -262,6 +267,7 @@ namespace Sanmon.SurvivorDemo
             _lifetime.Cancel();
             _lifetime.Dispose();
             _codex?.Dispose();
+            _leaderboardScreen?.Dispose();
             ReleaseHud();
             ReleaseWorld();
             if (Instance == this) { Instance = null; Time.timeScale = _originalTimeScale; }

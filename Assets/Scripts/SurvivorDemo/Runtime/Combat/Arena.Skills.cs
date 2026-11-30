@@ -57,7 +57,8 @@ namespace Sanmon.SurvivorDemo
             }
             Burst(origin, radius, stats.color, 0.5f);
             Burst(origin, radius * 0.75f, Palette.Alpha(stats.color, 0.6f), 0.65f);
-            EmitSkillParticles(origin, radius, stats.color, false);
+            EmitNovaVisual(origin, radius, stats.color);
+            EmitAccentParticles(origin + Vector3.up * 0.15f, stats.color, 28, radius * 0.2f, 6);
             _shake = Mathf.Max(_shake, 0.13f);
             PlayTone(3);
         }
@@ -73,14 +74,15 @@ namespace Sanmon.SurvivorDemo
             {
                 position = origin, radius = radius, createdAt = Stats.Elapsed, expiresAt = Stats.Elapsed + duration,
                 nextDamageAt = Stats.Elapsed, damageMultiplier = stats.damageMultiplier,
-                tickInterval = stats.tickInterval, debuffs = stats.debuffs
+                tickInterval = stats.tickInterval, debuffs = stats.debuffs, color = stats.color, visual = GetFrostVisual()
             };
             Burst(origin, radius, stats.color, 0.55f);
             zone.outer = Burst(origin, radius, Palette.Alpha(stats.color, 0.8f), duration, true);
             zone.middle = Burst(origin, radius * 0.66f, Palette.Alpha(stats.color, 0.3f), duration, true);
             zone.inner = Burst(origin, radius * 0.33f, Palette.Alpha(stats.color, 0.2f), duration, true);
             _frostZones.Add(zone);
-            EmitSkillParticles(origin, radius, stats.color, true);
+            UpdateFrostVisual(zone);
+            EmitAccentParticles(origin + Vector3.up * 0.25f, stats.color, 24, radius * 0.8f, 0.8f);
             _shake = Mathf.Max(_shake, 0.05f);
             PlayTone(0);
             return true;
@@ -91,7 +93,8 @@ namespace Sanmon.SurvivorDemo
             for (var i = _frostZones.Count - 1; i >= 0; i--)
             {
                 var zone = _frostZones[i];
-                if (Stats.Elapsed >= zone.expiresAt) { _frostZones.RemoveAt(i); continue; }
+                if (Stats.Elapsed >= zone.expiresAt) { ReleaseFrostVisual(zone); _frostZones.RemoveAt(i); continue; }
+                UpdateFrostVisual(zone);
                 var dealDamage = Stats.Elapsed >= zone.nextDamageAt;
                 if (dealDamage) { zone.nextDamageAt = Stats.Elapsed + zone.tickInterval; _frostZones[i] = zone; }
                 for (var j = _enemies.Count - 1; j >= 0; j--)

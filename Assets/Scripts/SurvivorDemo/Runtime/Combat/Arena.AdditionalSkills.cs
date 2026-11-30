@@ -38,10 +38,11 @@ namespace Sanmon.SurvivorDemo
                 var target = NearestEnemy(origin, stats.radius, hit);
                 if (target == null) break;
                 hit.Add(target);
+                EmitLightningArc(origin + Vector3.up, target.root.position + Vector3.up, stats.color);
                 origin = target.root.position;
                 ApplyDebuffs(target, stats.debuffs, SkillKind.Lightning);
                 Burst(origin, 1.1f, stats.color, 0.2f);
-                EmitSkillParticles(origin, 1, stats.color, false);
+                EmitAccentParticles(origin + Vector3.up, stats.color, 9, 0.15f, 3);
                 DamageEnemy(_enemies.IndexOf(target), stats.damageMultiplier * Stats.BaseDamage);
             }
             if (hit.Count > 0) PlayTone(0);
@@ -71,7 +72,9 @@ namespace Sanmon.SurvivorDemo
                 ring = Burst(origin, stats.radius, Palette.Alpha(stats.color, 0.65f), stats.duration, true)
             };
             _damageZones.Add(zone);
-            EmitSkillParticles(origin, stats.radius, stats.color, false);
+            zone.visual = GetZoneVisual();
+            UpdateZoneVisual(zone, true);
+            EmitAccentParticles(origin + Vector3.up * 0.2f, stats.color, 24, stats.radius * 0.55f, followsPlayer ? 1.8f : 0.6f);
             PlayTone(0);
             return true;
         }
@@ -84,11 +87,13 @@ namespace Sanmon.SurvivorDemo
                 if (Stats.Elapsed >= zone.expiresAt || !HasSkill(zone.source))
                 {
                     RecycleRing(zone.ring);
+                    ReleaseZoneVisual(zone);
                     _damageZones.RemoveAt(i);
                     continue;
                 }
                 if (zone.followsPlayer) zone.position = PlayerPosition;
                 if (zone.ring != null) zone.ring.line.transform.position = zone.position + Vector3.up * 0.08f;
+                UpdateZoneVisual(zone);
                 if (Stats.Elapsed < zone.nextDamageAt) continue;
                 zone.nextDamageAt = Stats.Elapsed + zone.stats.tickInterval;
                 DamageArea(zone.position, zone.stats, zone.source, zone.expiresAt);
@@ -130,6 +135,7 @@ namespace Sanmon.SurvivorDemo
                 projectile.root.position = PlayerPosition + Vector3.up * 0.9f;
                 projectile.root.rotation = Quaternion.LookRotation(projectile.direction);
                 projectile.root.gameObject.SetActive(true);
+                StartMissileVisual(projectile, stats.color);
                 _projectiles.Add(projectile);
             }
             PlayTone(0);
@@ -144,7 +150,7 @@ namespace Sanmon.SurvivorDemo
             stats.debuffs = projectile.debuffs;
             DamageArea(projectile.position, stats, SkillKind.Missile);
             Burst(projectile.position, stats.radius, stats.color, 0.35f);
-            EmitSkillParticles(projectile.position, stats.radius, stats.color, false);
+            EmitMissileImpact(projectile.position, stats.radius, stats.color);
         }
 
         private sealed class DamageZone
@@ -155,6 +161,7 @@ namespace Sanmon.SurvivorDemo
             public float createdAt, expiresAt, nextDamageAt;
             public SkillStats stats;
             public RingEffect ring;
+            public ZoneVisual visual;
         }
     }
 }

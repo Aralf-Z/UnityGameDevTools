@@ -1,0 +1,23 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="leaderboardScreen" class="leaderboard-screen">
+        <ui:VisualElement name="leaderboardWindow" class="leaderboard-window">
+            <ui:VisualElement class="leaderboard-header">
+                <ui:VisualElement class="leaderboard-heading">
+                    <ui:Label text="SURVIVOR / RECORDS" class="leaderboard-eyebrow" />
+                    <ui:Label text="生存排行榜" class="leaderboard-title" />
+                </ui:VisualElement>
+                <ui:Button name="closeLeaderboard" text="返回" class="leaderboard-close" />
+            </ui:VisualElement>
+            <ui:Label name="leaderboardCurrent" class="leaderboard-current" />
+            <ui:VisualElement class="leaderboard-columns">
+                <ui:Label text="名次" class="leaderboard-rank" />
+                <ui:Label text="积分" class="leaderboard-score" />
+                <ui:Label text="生存时间" class="leaderboard-duration" />
+                <ui:Label text="记录时间" class="leaderboard-date" />
+            </ui:VisualElement>
+            <ui:ScrollView name="leaderboardRows" mode="Vertical" horizontal-scroller-visibility="Hidden" class="leaderboard-rows" />
+            <ui:Label name="leaderboardEmpty" text="暂无成绩，完成一局后显示。" class="leaderboard-empty" />
+            <ui:Label text="按积分排序 · 同分比较生存时间 · 保留最佳 100 条成绩" class="leaderboard-footer" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

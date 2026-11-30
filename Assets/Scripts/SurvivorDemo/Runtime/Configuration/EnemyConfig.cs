@@ -19,6 +19,7 @@ namespace Sanmon.SurvivorDemo
         public float contactDamage = 8;
         public float contactInterval = 1;
         public int experience = 1;
+        public int score = 10;
         public float radius = 0.45f;
         public string bodyColor = "#F28673";
         public string shape = "Capsule";
@@ -86,6 +87,7 @@ namespace Sanmon.SurvivorDemo
                 Configuration.ValidateNumber(enemy.contactDamage, 0, 10000, "接触伤害");
                 Configuration.ValidateNumber(enemy.contactInterval, 0.01f, 3600, "接触间隔");
                 Configuration.ValidateNumber(enemy.experience, 0, 100000, "掉落经验");
+                Configuration.ValidateNumber(enemy.score, 0, 1000000, "击杀积分");
                 Configuration.ValidateNumber(enemy.radius, 0.05f, 5, "碰撞半径");
                 if (!ColorUtility.TryParseHtmlString(enemy.bodyColor, out enemy.color))
                     throw new ArgumentException(enemy.id + " 的外观颜色必须是有效的 HTML 颜色。");

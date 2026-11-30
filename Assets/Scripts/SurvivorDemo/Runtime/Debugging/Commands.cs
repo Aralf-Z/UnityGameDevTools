@@ -28,7 +28,7 @@ namespace Sanmon.Demo
         public static string Status() =>
             $"等级 {Game.Stats.Level} | 生命 {Game.Stats.Health:0.##}/{Game.Stats.MaxHealth:0.##} | 恢复 {Game.Stats.HealthRegenerationPerSecond:0.##}/秒 | 移速 {Game.Stats.MoveSpeed:0.##} | 基础伤害 {Game.Stats.BaseDamage:0.##}\n" +
             $"无敌 {Game.Stats.GodMode} | 暂停 {Game.IsPaused} | 结束 {Game.HasEnded} | 倍速 {Game.GameSpeed:0.##} | 自动攻击 {Game.AutoAttack} | 自动刷怪 {Game.AutoSpawn}\n" +
-            $"经验 {Game.Stats.Experience} | 波次 {Game.Stats.Wave} | 击杀 {Game.Stats.Kills} | 敌人 {Game.EnemyCount} | 时间 {Game.Stats.Elapsed:0.0}秒 | 待选技能 {Game.PendingSkills} / 改造 {Game.PendingModifications}";
+            $"经验 {Game.Stats.Experience} | 波次 {Game.Stats.Wave} | 击杀 {Game.Stats.Kills} | 积分 {Game.Stats.Score} | 敌人 {Game.EnemyCount} | 时间 {Game.Stats.Elapsed:0.0}秒 | 待选技能 {Game.PendingSkills} / 改造 {Game.PendingModifications}";
 
         [Command(name: "SetAttribute", desc: "设置生命、生命上限、每秒恢复、移速或基础伤害, 立即生效", tag: "玩家")]
         [MethodAlias("修改玩家属性", "属性 ID 或名称", "数值")]

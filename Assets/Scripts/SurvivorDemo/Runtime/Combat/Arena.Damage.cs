@@ -49,6 +49,7 @@ namespace Sanmon.SurvivorDemo
         {
             var enemy = _enemies[index];
             if (Stats.Elapsed < enemy.guardUntil) damage *= 1 - enemy.damageReduction;
+            EmitEnemyDamage(enemy, Mathf.Min(damage, enemy.health));
             enemy.health -= damage;
             enemy.flashUntil = Stats.Elapsed + 0.08f;
             _flash.SetColor("_Color", Palette.Text);
@@ -60,7 +61,9 @@ namespace Sanmon.SurvivorDemo
         {
             var enemy = _enemies[index];
             CancelEnemyCast(enemy);
-            var experience = _enemyCatalog.Get(enemy.id).experience;
+            var definition = _enemyCatalog.Get(enemy.id);
+            var experience = definition.experience;
+            EmitCombatText(enemy.root.position + Vector3.up * 2.6f, definition.score, 1);
             if (_gems.Count >= 512) _gems[_gems.Count - 1].value += experience;
             else
             {
@@ -74,6 +77,7 @@ namespace Sanmon.SurvivorDemo
             _enemyPool[enemy.id].Push(enemy);
             _enemies.RemoveAt(index);
             Stats.Kills++;
+            Stats.Score = Math.Min(long.MaxValue - definition.score, Stats.Score) + definition.score;
         }
 
         private void TickGems(float dt)

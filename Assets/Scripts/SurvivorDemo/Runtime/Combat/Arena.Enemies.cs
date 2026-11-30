@@ -29,6 +29,7 @@ namespace Sanmon.SurvivorDemo
                 enemy.contactAt = enemy.orbitAt = enemy.frozenUntil = enemy.flashUntil = 0;
                 enemy.bleedUntil = enemy.nextBleedAt = 0;
                 enemy.slowUntil = 0;
+                enemy.combatTextIndex = -1;
                 enemy.slowMultiplier = 1;
                 enemy.knockbackDecay = Parameters(SkillKind.Nova).knockbackDecay;
                 enemy.knockbackVelocity = Vector3.zero;
@@ -53,6 +54,7 @@ namespace Sanmon.SurvivorDemo
 
         private void TickEnemies(float dt)
         {
+            _navigation.UpdateTarget(PlayerPosition);
             for (var i = _enemies.Count - 1; i >= 0; i--)
             {
                 var enemy = _enemies[i];
@@ -64,6 +66,7 @@ namespace Sanmon.SurvivorDemo
                 if (Stats.Elapsed < enemy.slowUntil) speed *= enemy.slowMultiplier;
                 if (Stats.Elapsed < enemy.hasteUntil) speed *= enemy.hasteMultiplier;
                 var velocity = EnemyMovementDirection(definition, delta);
+                if (Vector3.Dot(velocity, delta) > 0 && delta.sqrMagnitude > 4) velocity = _navigation.Direction(enemy.root.position, PlayerPosition);
                 for (var j = Mathf.Max(0, i - 8); j < i; j++)
                 {
                     var away = enemy.root.position - _enemies[j].root.position;

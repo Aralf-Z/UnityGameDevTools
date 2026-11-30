@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Sanmon.GameDevTools;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -30,7 +31,7 @@ namespace Sanmon.SurvivorDemo
         private bool _isSettingsOpen;
         private VisualElement _mainMenu, _settingsMenu, _modal;
         private Label _modalTitle, _modalDescription;
-        private Button _btnContinueGame, _resume;
+        private Button _btnContinueGame, _resume, _openGameDevTools;
         private Slider _sldVolume;
         private Toggle _togFullscreen;
         private DropdownField _dropMenuBackground;
@@ -55,6 +56,7 @@ namespace Sanmon.SurvivorDemo
             IsPaused = false;
             _isSettingsOpen = false;
             _codex?.Hide();
+            _leaderboardScreen?.Hide();
             ApplyTimeScale();
             RefreshHud(true);
         }
@@ -68,6 +70,7 @@ namespace Sanmon.SurvivorDemo
             IsPaused = false;
             _isSettingsOpen = false;
             _codex?.Hide();
+            _leaderboardScreen?.Hide();
             _toastUntil = 0;
             ApplyTimeScale();
             RefreshHud(true);
@@ -88,6 +91,7 @@ namespace Sanmon.SurvivorDemo
             MenuButton(dialog, "退出游戏", "quitGame", QuitGame);
             BuildSettingsMenu(root);
             BuildCodex(root);
+            BuildLeaderboard(root);
             var background = (MenuBackground)PlayerPrefs.GetInt(MENU_BACKGROUND_PREF, (int)MenuBackground);
             ConfigureMenuBackground(background, MenuBackgroundColor);
         }
@@ -101,9 +105,20 @@ namespace Sanmon.SurvivorDemo
             _modalDescription.style.whiteSpace = WhiteSpace.Normal;
             _modalDescription.style.marginTop = _modalDescription.style.marginBottom = 16;
             _resume = MenuButton(dialog, "继续游戏", "resumeGame", () => SetPaused(false));
+            _openGameDevTools = MenuButton(dialog, "打开开发工具", "openPauseGameDevTools", OpenGameDevTools);
             MenuButton(dialog, "图鉴", "openPauseCodex", OpenCodex);
+            MenuButton(dialog, "排行榜", "openPauseLeaderboard", OpenLeaderboard);
             MenuButton(dialog, "重新开始", "restartGame", () => RestartRun());
             MenuButton(dialog, "返回主菜单", "returnToMainMenu", ReturnToMainMenu);
+        }
+
+        private static void OpenGameDevTools()
+        {
+            var controller = GameDevToolsController.Instance;
+            if (controller == null) return;
+
+            if (controller.IsOpen) controller.Close();
+            controller.Open();
         }
 
         private void BuildSettingsMenu(VisualElement root)
@@ -130,6 +145,7 @@ namespace Sanmon.SurvivorDemo
             _togFullscreen.RegisterValueChangedCallback(evt => Screen.fullScreen = evt.newValue);
             dialog.Add(_togFullscreen);
             BuildMenuBackgroundSetting(dialog);
+            MenuButton(dialog, "排行榜", "openSettingsLeaderboard", OpenLeaderboard);
             MenuButton(dialog, "返回主菜单", "closeSettings", CloseSettings);
         }
 
@@ -181,6 +197,7 @@ namespace Sanmon.SurvivorDemo
 
         private void HandleMenuEscape()
         {
+            if (IsLeaderboardOpen) { CloseLeaderboard(); return; }
             if (IsCodexOpen)
             {
                 CloseCodex();
@@ -199,17 +216,18 @@ namespace Sanmon.SurvivorDemo
         private void RefreshMenus()
         {
             RefreshMenuBackdrop();
-            _mainMenu.style.display = IsInMainMenu && !_isSettingsOpen && !IsCodexOpen ? DisplayStyle.Flex : DisplayStyle.None;
-            _settingsMenu.style.display = IsInMainMenu && _isSettingsOpen && !IsCodexOpen ? DisplayStyle.Flex : DisplayStyle.None;
+            _mainMenu.style.display = IsInMainMenu && !_isSettingsOpen && !IsCodexOpen && !IsLeaderboardOpen ? DisplayStyle.Flex : DisplayStyle.None;
+            _settingsMenu.style.display = IsInMainMenu && _isSettingsOpen && !IsCodexOpen && !IsLeaderboardOpen ? DisplayStyle.Flex : DisplayStyle.None;
             _btnContinueGame.SetEnabled(CanContinueGame);
             _btnContinueGame.style.opacity = CanContinueGame ? 1 : 0.4f;
-            _modal.style.display = !IsInMainMenu && !IsCodexOpen && (IsPaused || HasEnded) ? DisplayStyle.Flex : DisplayStyle.None;
+            _modal.style.display = !IsInMainMenu && !IsCodexOpen && !IsLeaderboardOpen && (IsPaused || HasEnded) ? DisplayStyle.Flex : DisplayStyle.None;
             _resume.style.display = HasEnded ? DisplayStyle.None : DisplayStyle.Flex;
+            _openGameDevTools.style.display = HasEnded ? DisplayStyle.None : DisplayStyle.Flex;
             // 对局结束后才展示结算文案.
             _modalTitle.style.display = _modalDescription.style.display = HasEnded ? DisplayStyle.Flex : DisplayStyle.None;
             _modalTitle.text = HasWon ? "SURVIVED" : "RUN ENDED";
             _modalTitle.style.color = HasWon ? Palette.Player : Palette.Enemy;
-            _modalDescription.text = "击杀 " + Stats.Kills + " · Lv. " + Stats.Level.ToString("00") + " · 最佳 " + _bestKills;
+            _modalDescription.text = "积分 " + Stats.Score.ToString("N0") + " · 生存 " + LeaderboardScreen.FormatDuration(Stats.Elapsed) + "\n击杀 " + Stats.Kills + " · 第 " + Stats.Wave + " 波";
         }
 
         private static VisualElement MenuOverlay(VisualElement root, string name, float alpha)
@@ -253,8 +271,9 @@ namespace Sanmon.SurvivorDemo
             return button;
         }
 
-        private static void QuitGame()
+        private void QuitGame()
         {
+            RecordCurrentRun();
             PlayerPrefs.Save();
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;

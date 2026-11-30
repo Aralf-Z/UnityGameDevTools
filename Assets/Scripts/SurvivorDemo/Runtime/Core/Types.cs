@@ -31,6 +31,7 @@ namespace Sanmon.SurvivorDemo
         [DebugInfo("等级", Color = "#E9CC7B")] public int Level = 1;
         [DebugInfo("累计经验")] public int Experience;
         [DebugInfo("击杀")] public int Kills;
+        [DebugInfo("积分", Color = "#E9CC7B")] public long Score;
         [DebugInfo("波次")] public int Wave = 1;
         [DebugInfo("生存秒数")] public float Elapsed;
         /// <summary> 到达下一等级所需的累计总经验. </summary>

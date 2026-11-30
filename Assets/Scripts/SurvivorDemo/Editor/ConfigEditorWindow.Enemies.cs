@@ -74,7 +74,7 @@ namespace Sanmon.SurvivorDemo.Editor
                 Undo.RecordObject(document, "修改怪物 ID 与波次引用");
                 var previous = enemy.id;
                 enemy.id = id;
-                foreach (var group in document.waves.initialSpawns ?? Array.Empty<SpawnGroup>())
+                foreach (var group in (document.waves.initialSpawns ?? Array.Empty<SpawnGroup>()).Concat(document.waves.largeWaveEntrySpawns ?? Array.Empty<SpawnGroup>()))
                     if (group.enemy == previous) group.enemy = id;
                 foreach (var wave in document.waves.waves)
                 {
@@ -100,6 +100,7 @@ namespace Sanmon.SurvivorDemo.Editor
                 document.enemies.enemies = document.enemies.enemies.Where(enemy => enemy.id != id).ToArray();
                 var fallback = document.enemies.enemies[0].id;
                 document.waves.initialSpawns = (document.waves.initialSpawns ?? Array.Empty<SpawnGroup>()).Where(group => group.enemy != id).ToArray();
+                document.waves.largeWaveEntrySpawns = (document.waves.largeWaveEntrySpawns ?? Array.Empty<SpawnGroup>()).Where(group => group.enemy != id).ToArray();
                 foreach (var wave in document.waves.waves)
                 {
                     wave.enemyPool = wave.enemyPool.Where(value => value != id).ToArray();

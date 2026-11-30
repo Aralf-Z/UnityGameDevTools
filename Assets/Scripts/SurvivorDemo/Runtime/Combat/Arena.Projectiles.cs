@@ -47,8 +47,10 @@ namespace Sanmon.SurvivorDemo
                 projectile.root.position = PlayerPosition + Vector3.up * 0.9f;
                 projectile.root.rotation = Quaternion.LookRotation(projectile.direction);
                 projectile.root.gameObject.SetActive(true);
+                StartBoltVisual(projectile, stats.color);
                 _projectiles.Add(projectile);
             }
+            if (count > 0) EmitAccentParticles(PlayerPosition + Vector3.up * 0.9f + direction * 0.5f, stats.color, 3, 0.05f, 0.6f);
             if (!followUp)
             {
                 _boltVolleysRemaining = stats.volleyCount - 1;
@@ -85,6 +87,7 @@ namespace Sanmon.SurvivorDemo
                     }
                     else
                     {
+                        EmitAccentParticles(before + along * segment + Vector3.up * 0.9f, Parameters(SkillKind.Bolt).color, 6, 0.1f, 2);
                         ApplyDebuffs(_enemies[j], projectile.debuffs, projectile.source);
                         DamageEnemy(j, projectile.damageMultiplier * Stats.BaseDamage);
                     }
@@ -92,8 +95,11 @@ namespace Sanmon.SurvivorDemo
                     break;
                 }
                 projectile.root.position = projectile.position + Vector3.up * 0.9f;
+                if (projectile.source == SkillKind.Missile) UpdateMissileVisual(projectile);
+                else UpdateBoltVisual(projectile);
                 if (projectile.source == SkillKind.Missile && !hit && projectile.life <= 0) ExplodeMissile(projectile);
                 if (!hit && projectile.life > 0) continue;
+                ReleaseProjectileVisuals(projectile);
                 projectile.root.gameObject.SetActive(false);
                 _projectilePool.Push(projectile);
                 _projectiles.RemoveAt(i);
@@ -106,7 +112,7 @@ namespace Sanmon.SurvivorDemo
             var count = stats.orbiterCount;
             for (var i = 0; i < _orbiters.Length; i++)
             {
-                _orbiters[i].gameObject.SetActive(AutoAttack && SkillLevel(SkillKind.Orbit) > 0 && i < count);
+                SetOrbitBladeVisible(i, AutoAttack && SkillLevel(SkillKind.Orbit) > 0 && i < count);
                 if (i >= count) continue;
                 var angle = Stats.Elapsed * stats.orbitSpeed + i * Mathf.PI * 2 / count;
                 _orbiters[i].position = PlayerPosition + new Vector3(Mathf.Cos(angle) * stats.radius, stats.orbitHeight, Mathf.Sin(angle) * stats.radius);
@@ -124,6 +130,7 @@ namespace Sanmon.SurvivorDemo
                     if (difference.sqrMagnitude > Mathf.Pow(enemy.radius + 0.6f, 2)) continue;
                     enemy.orbitAt = Stats.Elapsed + stats.hitInterval;
                     ApplyDebuffs(enemy, stats.debuffs, SkillKind.Orbit);
+                    EmitAccentParticles(enemy.root.position + Vector3.up * stats.orbitHeight, stats.color, 5, 0.2f, 1.8f);
                     DamageEnemy(i, stats.damageMultiplier * Stats.BaseDamage);
                     break;
                 }

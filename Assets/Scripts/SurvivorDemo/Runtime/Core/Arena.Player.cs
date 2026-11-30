@@ -30,6 +30,7 @@ namespace Sanmon.SurvivorDemo
             _invulnerableUntil = Stats.Elapsed + 0.65f;
             _shake = 0.22f;
             PlayTone(1);
+            EmitCombatText(PlayerPosition + Vector3.up * 2.4f, Mathf.Min(damage, Stats.Health), 2);
             SetHealth(Stats.Health - damage);
         }
 
@@ -59,6 +60,9 @@ namespace Sanmon.SurvivorDemo
             DamageArea(PlayerPosition, stats, SkillKind.Dash);
             if (stats.healing > 0) SetHealth(Mathf.Min(Stats.MaxHealth, Stats.Health + stats.healing));
             Burst(PlayerPosition, stats.radius, stats.color);
+            _nextDashGhostAt = Stats.Elapsed;
+            EmitDashGhost(stats.color);
+            EmitAccentParticles(PlayerPosition + Vector3.up * 0.3f, stats.color, 12, 0.4f, 2);
             PlayTone(0);
             return true;
         }

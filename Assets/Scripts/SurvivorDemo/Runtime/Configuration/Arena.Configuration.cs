@@ -48,17 +48,20 @@ namespace Sanmon.SurvivorDemo
                     RecycleRing(zone.outer);
                     RecycleRing(zone.middle);
                     RecycleRing(zone.inner);
+                    ReleaseFrostVisual(zone);
                     _frostZones.RemoveAt(i);
                     continue;
                 }
                 zone.nextDamageAt = RescaleDeadline(zone.nextDamageAt, zone.tickInterval, stats.tickInterval);
                 zone.radius = stats.radius;
+                zone.color = stats.color;
                 zone.damageMultiplier = stats.damageMultiplier;
                 zone.tickInterval = stats.tickInterval;
                 zone.debuffs = stats.debuffs;
                 zone.outer = RefreshFrostRing(zone.outer, zone, stats, 1, 0.8f);
                 zone.middle = RefreshFrostRing(zone.middle, zone, stats, 0.66f, 0.3f);
                 zone.inner = RefreshFrostRing(zone.inner, zone, stats, 0.33f, 0.2f);
+                UpdateFrostVisual(zone);
                 _frostZones[i] = zone;
             }
         }

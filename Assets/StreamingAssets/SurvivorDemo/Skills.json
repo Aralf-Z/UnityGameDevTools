@@ -305,13 +305,13 @@
           "id": "nova_cooldown",
           "enabled": true,
           "displayName": "快速震荡",
-          "additionalDescription": "冷却缩短 25%。",
+          "additionalDescription": "冷却缩短 50%。",
           "effectColor": "",
           "overrides": [
             {
               "parameter": "Cooldown",
               "operation": "Multiply",
-              "value": 0.75
+              "value": 0.5
             }
           ],
           "debuffOverrides": []
@@ -334,20 +334,22 @@
         {
           "id": "nova_bleed",
           "enabled": true,
-          "displayName": "破甲震荡",
-          "additionalDescription": "命中附加 4 秒流血, 每秒扣除当前生命的 3%。",
+          "displayName": "震荡",
+          "additionalDescription": "击退效果大幅提升",
           "effectColor": "",
-          "overrides": [],
-          "debuffOverrides": [
+          "overrides": [
             {
-              "type": "Bleed",
-              "enabled": true,
-              "duration": 4.0,
-              "tickInterval": 1.0,
-              "currentHealthPercent": 0.03,
-              "moveSpeedMultiplier": 0.5
+              "parameter": "Knockback",
+              "operation": "Add",
+              "value": 10.0
+            },
+            {
+              "parameter": "KnockbackDecay",
+              "operation": "Add",
+              "value": -5.0
             }
-          ]
+          ],
+          "debuffOverrides": []
         }
       ]
     },
@@ -397,13 +399,13 @@
           "id": "frost_radius",
           "enabled": true,
           "displayName": "极寒扩散",
-          "additionalDescription": "领域半径提高 30%。",
-          "effectColor": "",
+          "additionalDescription": "领域半径提高。",
+          "effectColor": "#6CD9FAFF",
           "overrides": [
             {
               "parameter": "Radius",
-              "operation": "Multiply",
-              "value": 1.3
+              "operation": "Set",
+              "value": 8.0
             }
           ],
           "debuffOverrides": []
@@ -412,7 +414,7 @@
           "id": "frost_duration",
           "enabled": true,
           "displayName": "长效冰场",
-          "additionalDescription": "领域持续时间提高 50%。",
+          "additionalDescription": "领域持续时间提高 100%。",
           "effectColor": "",
           "overrides": [
             {
@@ -427,13 +429,13 @@
           "id": "frost_cooldown",
           "enabled": true,
           "displayName": "寒流循环",
-          "additionalDescription": "冷却缩短 20%。",
+          "additionalDescription": "冷却缩短 80%。",
           "effectColor": "",
           "overrides": [
             {
               "parameter": "Cooldown",
               "operation": "Multiply",
-              "value": 0.8
+              "value": 0.2
             }
           ],
           "debuffOverrides": []
@@ -510,13 +512,13 @@
           "id": "lightning_chain",
           "enabled": true,
           "displayName": "分叉电流",
-          "additionalDescription": "额外命中 2 个目标。",
+          "additionalDescription": "额外命中 4 个目标。",
           "effectColor": "",
           "overrides": [
             {
               "parameter": "ProjectileCount",
               "operation": "Add",
-              "value": 2.0
+              "value": 4.0
             }
           ],
           "debuffOverrides": []
@@ -525,13 +527,13 @@
           "id": "lightning_damage",
           "enabled": true,
           "displayName": "高压电弧",
-          "additionalDescription": "伤害提高 50%。",
+          "additionalDescription": "伤害提高 100%。",
           "effectColor": "",
           "overrides": [
             {
               "parameter": "DamageMultiplier",
               "operation": "Multiply",
-              "value": 1.5
+              "value": 2.0
             }
           ],
           "debuffOverrides": []
@@ -540,13 +542,13 @@
           "id": "lightning_cooldown",
           "enabled": true,
           "displayName": "电容循环",
-          "additionalDescription": "冷却缩短 25%。",
+          "additionalDescription": "冷却缩短 80%。",
           "effectColor": "",
           "overrides": [
             {
               "parameter": "Cooldown",
               "operation": "Multiply",
-              "value": 0.75
+              "value": 0.2
             }
           ],
           "debuffOverrides": []
@@ -555,13 +557,13 @@
           "id": "lightning_range",
           "enabled": true,
           "displayName": "远距传导",
-          "additionalDescription": "索敌和连锁距离提高 30%。",
+          "additionalDescription": "索敌和连锁距离提高 50%。",
           "effectColor": "",
           "overrides": [
             {
               "parameter": "Radius",
               "operation": "Multiply",
-              "value": 1.3
+              "value": 1.5
             }
           ],
           "debuffOverrides": []
@@ -570,7 +572,7 @@
           "id": "lightning_slow",
           "enabled": true,
           "displayName": "麻痹电流",
-          "additionalDescription": "附加 3 秒 50% 减速。",
+          "additionalDescription": "附加 3 秒 30% 减速。",
           "effectColor": "",
           "overrides": [],
           "debuffOverrides": [
@@ -580,7 +582,7 @@
               "duration": 3.0,
               "tickInterval": 1.0,
               "currentHealthPercent": 0.02,
-              "moveSpeedMultiplier": 0.5
+              "moveSpeedMultiplier": 0.3
             }
           ]
         }
@@ -638,13 +640,13 @@
           "id": "flame_radius",
           "enabled": true,
           "displayName": "烈焰扩散",
-          "additionalDescription": "火环范围提高 30%。",
+          "additionalDescription": "火环范围提高 100%。",
           "effectColor": "",
           "overrides": [
             {
               "parameter": "Radius",
               "operation": "Multiply",
-              "value": 1.3
+              "value": 2.0
             }
           ],
           "debuffOverrides": []
@@ -683,7 +685,7 @@
           "id": "flame_bleed",
           "enabled": true,
           "displayName": "灼伤",
-          "additionalDescription": "命中附加 4 秒流血, 每秒扣除当前生命的 4%。",
+          "additionalDescription": "命中附加 4 秒流血, 每秒扣除当前生命的 8%。",
           "effectColor": "",
           "overrides": [],
           "debuffOverrides": [
@@ -692,7 +694,7 @@
               "enabled": true,
               "duration": 4.0,
               "tickInterval": 1.0,
-              "currentHealthPercent": 0.04,
+              "currentHealthPercent": 0.08,
               "moveSpeedMultiplier": 0.5
             }
           ]
@@ -735,14 +737,14 @@
         {
           "id": "missile_count",
           "enabled": true,
-          "displayName": "双联发射",
-          "additionalDescription": "额外发射一枚追踪导弹。",
+          "displayName": "集群追踪",
+          "additionalDescription": "额外发射5枚追踪导弹。",
           "effectColor": "",
           "overrides": [
             {
               "parameter": "ProjectileCount",
               "operation": "Add",
-              "value": 1.0
+              "value": 5.0
             }
           ],
           "debuffOverrides": []
@@ -750,14 +752,14 @@
         {
           "id": "missile_radius",
           "enabled": true,
-          "displayName": "扩大爆破",
-          "additionalDescription": "爆炸范围提高 40%。",
+          "displayName": "集中爆破",
+          "additionalDescription": "爆炸范围提高 80%。",
           "effectColor": "",
           "overrides": [
             {
               "parameter": "Radius",
               "operation": "Multiply",
-              "value": 1.4
+              "value": 1.8
             }
           ],
           "debuffOverrides": []
@@ -766,13 +768,13 @@
           "id": "missile_damage",
           "enabled": true,
           "displayName": "高爆装药",
-          "additionalDescription": "爆炸伤害提高 50%。",
+          "additionalDescription": "爆炸伤害提高 200%。",
           "effectColor": "",
           "overrides": [
             {
               "parameter": "DamageMultiplier",
               "operation": "Multiply",
-              "value": 1.5
+              "value": 3.0
             }
           ],
           "debuffOverrides": []
@@ -781,13 +783,13 @@
           "id": "missile_cooldown",
           "enabled": true,
           "displayName": "快速装填",
-          "additionalDescription": "冷却缩短 25%。",
+          "additionalDescription": "冷却缩短 50%。",
           "effectColor": "",
           "overrides": [
             {
               "parameter": "Cooldown",
               "operation": "Multiply",
-              "value": 0.75
+              "value": 0.5
             }
           ],
           "debuffOverrides": []
@@ -796,18 +798,18 @@
           "id": "missile_speed",
           "enabled": true,
           "displayName": "推进器",
-          "additionalDescription": "飞行速度提高 40%, 存活时间提高 20%。",
+          "additionalDescription": "飞行速度提高 100%, 存活时间提高 50%。",
           "effectColor": "",
           "overrides": [
             {
               "parameter": "ProjectileSpeed",
               "operation": "Multiply",
-              "value": 1.4
+              "value": 2.0
             },
             {
               "parameter": "ProjectileLifetime",
               "operation": "Multiply",
-              "value": 1.2
+              "value": 1.5
             }
           ],
           "debuffOverrides": []
@@ -868,13 +870,13 @@
           "id": "venom_radius",
           "enabled": true,
           "displayName": "毒雾扩散",
-          "additionalDescription": "毒池范围提高 30%。",
+          "additionalDescription": "毒池范围提高 140%。",
           "effectColor": "",
           "overrides": [
             {
               "parameter": "Radius",
               "operation": "Multiply",
-              "value": 1.3
+              "value": 2.4
             }
           ],
           "debuffOverrides": []
@@ -883,13 +885,13 @@
           "id": "venom_duration",
           "enabled": true,
           "displayName": "长效毒素",
-          "additionalDescription": "毒池持续时间提高 50%。",
+          "additionalDescription": "毒池持续时间提高 100%。",
           "effectColor": "",
           "overrides": [
             {
               "parameter": "Duration",
               "operation": "Multiply",
-              "value": 1.5
+              "value": 2.0
             }
           ],
           "debuffOverrides": []
@@ -898,13 +900,13 @@
           "id": "venom_damage",
           "enabled": true,
           "displayName": "剧毒浓缩",
-          "additionalDescription": "每跳伤害提高 40%。",
+          "additionalDescription": "每跳伤害提高 80%。",
           "effectColor": "",
           "overrides": [
             {
               "parameter": "DamageMultiplier",
               "operation": "Multiply",
-              "value": 1.4
+              "value": 1.8
             }
           ],
           "debuffOverrides": []
@@ -928,7 +930,7 @@
           "id": "venom_bleed",
           "enabled": true,
           "displayName": "腐蚀毒素",
-          "additionalDescription": "流血提升为 5 秒, 每秒扣除当前生命的 4%。",
+          "additionalDescription": "流血提升为 5 秒, 每秒扣除当前生命的 5%。",
           "effectColor": "",
           "overrides": [],
           "debuffOverrides": [
@@ -937,7 +939,7 @@
               "enabled": true,
               "duration": 5.0,
               "tickInterval": 1.0,
-              "currentHealthPercent": 0.04,
+              "currentHealthPercent": 0.05,
               "moveSpeedMultiplier": 0.5
             }
           ]
@@ -982,13 +984,13 @@
         "id": "dash_cooldown",
         "enabled": true,
         "displayName": "轻装疾行",
-        "additionalDescription": "冲刺冷却缩短 25%。",
+        "additionalDescription": "冲刺冷却缩短 50%。",
         "effectColor": "",
         "overrides": [
           {
             "parameter": "Cooldown",
             "operation": "Multiply",
-            "value": 0.75
+            "value": 0.5
           }
         ],
         "debuffOverrides": []

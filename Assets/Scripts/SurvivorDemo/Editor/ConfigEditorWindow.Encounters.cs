@@ -15,28 +15,59 @@ namespace Sanmon.SurvivorDemo.Editor
         {
             var settings = new Foldout { text = "对局与生成设置", value = true };
             _content.Add(settings);
-            AddNumber(settings, "对局时长（秒）", "waves.runDuration");
+            AddNumber(settings, "每波时长（秒）", "waves.waveDuration");
+            AddNumber(settings, "大波数量倍率", "waves.largeWaveCountMultiplier");
+            AddNumber(settings, "大波生成间隔倍率", "waves.largeWaveIntervalMultiplier");
             AddNumber(settings, "场上敌人上限", "waves.enemyLimit", true);
             AddNumber(settings, "首次自动生成延迟（秒）", "waves.firstSpawnDelay");
             AddNumber(settings, "最小生成距离", "waves.spawnDistanceMin");
             AddNumber(settings, "最大生成距离", "waves.spawnDistanceMax");
             DrawSpawnGroups("开局生成", "waves.initialSpawns");
-            _content.Add(new HelpBox("波次按开始时间递增排列, 第一波从 0 秒开始。最后一波持续到对局结束。保存时更新当前波次与生成间隔, 不重复执行开局或入场生成。", HelpBoxMessageType.Info));
+            DrawSpawnGroups("大波额外入场敌人", "waves.largeWaveEntrySpawns");
+            BuildWavePhases();
+            _content.Add(new HelpBox("无限模式按每波时长持续推进。阶段从指定波次重新开始“小波→大波”循环。下方是难度档位, 最后一档持续用于后续波次; 保存不重复触发入场生成。", HelpBoxMessageType.Info));
             selectedWave = Mathf.Clamp(selectedWave, 0, document.waves.waves.Length - 1);
             var path = "waves.waves.Array.data[" + selectedWave + "]";
             AddText("波次名称", path + ".displayName");
-            AddNumber(_content, "开始时间（秒）", path + ".startTime");
+            AddNumber(_content, "起始波次", path + ".startWave", true);
             AddNumber(_content, "生成间隔（秒）", path + ".spawnInterval");
             AddNumber(_content, "每批生成数量", path + ".spawnCount", true);
             DrawEnemyPool(path + ".enemyPool");
             DrawSpawnGroups("进入此波时生成", path + ".entrySpawns");
             var actions = new VisualElement { style = { flexDirection = FlexDirection.Row, marginTop = 8 } };
-            actions.Add(new Button(AddWave) { text = "追加波次" });
-            var remove = new Button(RemoveWave) { text = "删除当前波次" };
+            actions.Add(new Button(AddWave) { text = "追加难度档位" });
+            var remove = new Button(RemoveWave) { text = "删除当前难度档位" };
             remove.SetEnabled(document.waves.waves.Length > 1);
             actions.Add(remove);
             _content.Add(actions);
             AddPreview("波次预览");
+        }
+
+        private void BuildWavePhases()
+        {
+            var phases = new Foldout { text = "大小波循环节奏", value = true };
+            _content.Add(phases);
+            for (var i = 0; i < document.waves.phases.Length; i++)
+            {
+                var index = i;
+                var row = new VisualElement { style = { paddingLeft = 8, marginBottom = 12 } };
+                var path = "waves.phases.Array.data[" + i + "]";
+                AddNumber(row, "起始波次", path + ".startWave", true);
+                AddNumber(row, "连续小波数量", path + ".smallWaves", true);
+                AddNumber(row, "连续大波数量", path + ".largeWaves", true);
+                if (i > 0) row.Add(new Button(() => { Change("waves.phases", array => array.DeleteArrayElementAtIndex(index)); QueueBuild(); }) { text = "删除阶段" });
+                phases.Add(row);
+            }
+            phases.Add(new Button(() =>
+            {
+                Change("waves.phases", array =>
+                {
+                    var start = array.GetArrayElementAtIndex(array.arraySize - 1).FindPropertyRelative("startWave").intValue + 10;
+                    array.InsertArrayElementAtIndex(array.arraySize);
+                    array.GetArrayElementAtIndex(array.arraySize - 1).FindPropertyRelative("startWave").intValue = start;
+                });
+                QueueBuild();
+            }) { text = "添加节奏阶段" });
         }
 
         private void DrawEnemyPool(string path)
@@ -114,14 +145,12 @@ namespace Sanmon.SurvivorDemo.Editor
             {
                 var array = target.FindPropertyRelative("waves");
                 var index = array.arraySize;
-                var time = array.GetArrayElementAtIndex(index - 1).FindPropertyRelative("startTime").floatValue + 20;
+                var wave = array.GetArrayElementAtIndex(index - 1).FindPropertyRelative("startWave").intValue + 1;
                 array.InsertArrayElementAtIndex(index);
                 var item = array.GetArrayElementAtIndex(index);
-                item.FindPropertyRelative("displayName").stringValue = "第 " + (index + 1) + " 波";
-                item.FindPropertyRelative("startTime").floatValue = time;
+                item.FindPropertyRelative("displayName").stringValue = "难度 " + (index + 1);
+                item.FindPropertyRelative("startWave").intValue = wave;
                 item.FindPropertyRelative("entrySpawns").arraySize = 0;
-                var duration = target.FindPropertyRelative("runDuration");
-                duration.floatValue = Mathf.Max(duration.floatValue, time + 20);
                 selectedWave = index;
             });
             QueueBuild();
@@ -132,7 +161,7 @@ namespace Sanmon.SurvivorDemo.Editor
             Change("waves.waves", target =>
             {
                 target.DeleteArrayElementAtIndex(selectedWave);
-                target.GetArrayElementAtIndex(0).FindPropertyRelative("startTime").floatValue = 0;
+                target.GetArrayElementAtIndex(0).FindPropertyRelative("startWave").intValue = 1;
                 selectedWave = Mathf.Clamp(selectedWave, 0, target.arraySize - 1);
             });
             QueueBuild();
@@ -158,6 +187,7 @@ namespace Sanmon.SurvivorDemo.Editor
             AddNumber(_content, "接触伤害", path + ".contactDamage");
             AddNumber(_content, "接触间隔（秒）", path + ".contactInterval");
             AddNumber(_content, "掉落经验", path + ".experience", true);
+            AddNumber(_content, "击杀积分", path + ".score", true);
             AddNumber(_content, "碰撞半径", path + ".radius");
             AddColor("外观颜色", path + ".bodyColor", false);
             var wave = new IntegerField("预览波次") { value = _previewWave };
@@ -184,17 +214,15 @@ namespace Sanmon.SurvivorDemo.Editor
         {
             var catalog = document.waves;
             var wave = catalog.waves[selectedWave];
-            var end = catalog.runDuration;
-            if (selectedWave + 1 < catalog.waves.Length) end = catalog.waves[selectedWave + 1].startTime;
             if (_preview != null)
-                _preview.text = "第 " + (selectedWave + 1) + " 波: " + wave.startTime + "–" + end + " 秒\n每 " + wave.spawnInterval + " 秒生成 " + wave.spawnCount + " 个敌人\n敌人池: " + string.Join("、", wave.enemyPool.Select(EnemyLabel)) + "\n场上敌人上限: " + catalog.enemyLimit;
+                _preview.text = "难度从第 " + wave.startWave + " 波起生效\n每波 " + catalog.waveDuration + " 秒, 无限循环\n小波每 " + wave.spawnInterval + " 秒生成 " + wave.spawnCount + " 个敌人\n大波数量 × " + catalog.largeWaveCountMultiplier + ", 间隔 × " + catalog.largeWaveIntervalMultiplier + "\n敌人池: " + string.Join("、", wave.enemyPool.Select(EnemyLabel)) + "\n场上敌人上限: " + catalog.enemyLimit;
         }
 
         private void RefreshEnemyPreview()
         {
             var enemy = document.enemies.enemies[selectedEnemy];
             if (_preview != null)
-                _preview.text = "系别: " + enemy.archetype + " / 强度: " + enemy.strength + "\n形状: " + enemy.shape + " / Scale: " + enemy.scaleMin + "–" + enemy.scaleMax + "\n技能: " + string.Join("、", enemy.skills) + "\n第 " + _previewWave + " 波生命: " + enemy.HealthAtWave(_previewWave).ToString("0.##") + "\n移动速度: " + enemy.moveSpeed + "\n接触伤害: " + enemy.contactDamage + " / " + enemy.contactInterval + " 秒\n掉落经验: " + enemy.experience;
+                _preview.text = "系别: " + enemy.archetype + " / 强度: " + enemy.strength + "\n形状: " + enemy.shape + " / Scale: " + enemy.scaleMin + "–" + enemy.scaleMax + "\n技能: " + string.Join("、", enemy.skills) + "\n第 " + _previewWave + " 波生命: " + enemy.HealthAtWave(_previewWave).ToString("0.##") + "\n移动速度: " + enemy.moveSpeed + "\n接触伤害: " + enemy.contactDamage + " / " + enemy.contactInterval + " 秒\n掉落经验: " + enemy.experience + "\n击杀积分: " + enemy.score;
         }
     }
 }

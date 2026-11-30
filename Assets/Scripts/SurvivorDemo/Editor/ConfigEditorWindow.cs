@@ -58,7 +58,7 @@ namespace Sanmon.SurvivorDemo.Editor
             saveChangesMessage = "配置有未保存的修改。是否保存到 StreamingAssets/SurvivorDemo？";
             Undo.undoRedoPerformed += OnUndoRedo;
             EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
-            if (document == null || document.catalog?.version != 3 || document.enemies?.version != 3 || document.levels?.version != 3 || document.enemySkills?.version != 1) LoadFiles();
+            if (document == null || document.catalog?.version != 3 || document.waves?.version != 2 || document.enemies?.version != 3 || document.levels?.version != 3 || document.enemySkills?.version != 1) LoadFiles();
             else
             {
                 if (previousSections < _assetPaths.Length) LoadLevelFile();
@@ -146,7 +146,7 @@ namespace Sanmon.SurvivorDemo.Editor
         private System.Collections.Generic.List<string> ItemNames() => section switch
         {
             0 => document.catalog.skills.Concat(new[] { document.catalog.dash }).Select(skill => skill.displayName.Replace('/', '／') + "（" + skill.id + "）").ToList(),
-            1 => document.waves.waves.Select((wave, i) => (i + 1) + ". " + wave.displayName.Replace('/', '／') + "（" + wave.startTime + "s）").ToList(),
+            1 => document.waves.waves.Select((wave, i) => (i + 1) + ". " + wave.displayName.Replace('/', '／') + "（第 " + wave.startWave + " 波起）").ToList(),
             2 => document.enemies.enemies.Select(enemy => enemy.displayName.Replace('/', '／') + "（" + enemy.id + "）").ToList(),
             4 => document.enemySkills.skills.Select(skill => skill.displayName.Replace('/', '／') + "（" + skill.id + "）").ToList(),
             _ => new System.Collections.Generic.List<string>()
