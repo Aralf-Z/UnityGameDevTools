@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 
 namespace Sanmon.GameDevTools.GameUI
 {
-    /// <summary> 最小化浮标上方的两个已保存自定义宏入口. </summary>
+    /// <summary> 最小化浮标上方的内置宏及已保存自定义宏入口. </summary>
     internal sealed class FloatingMacroShortcuts : IDisposable
     {
         private const float ROW_HEIGHT = 30f;
@@ -70,6 +70,19 @@ namespace Sanmon.GameDevTools.GameUI
         internal void SetVisible(bool visible)
         {
             _visible = visible;
+
+            // 内置快捷宏独立于 Cheat/Macro 页加载, 快速最小化也要启动共享命令收集.
+            if (visible && _system != null && !_system.IsReady)
+            {
+                var hasBuiltIn = Enumerable.Range(0, _buttons.Length)
+                    .Any(slot => Macro.IsBuiltInId(Config.GetFloatingMacroShortcutId(slot)));
+
+                if (hasBuiltIn)
+                {
+                    _system.RequestCommands();
+                }
+            }
+
             _root.EnableInClassList("is-hidden", !_visible || _count == 0);
         }
 
