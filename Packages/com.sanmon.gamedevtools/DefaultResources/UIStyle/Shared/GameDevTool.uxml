@@ -80,7 +80,7 @@
                 <ui:VisualElement class="floating-badge-mark-b" picking-mode="Ignore" />
                 <ui:Label text="@loc:floating.badgePrefix" class="floating-badge-prefix" picking-mode="Ignore" />
                 <ui:Label text="@loc:ui.Window.label13.text" class="floating-icon" picking-mode="Ignore" />
-                <ui:Button name="floatingSettingsButton" text="@loc:ui.Window.floatingSettingsButton.text" tooltip="@loc:ui.Window.floatingSettingsButton.tooltip" class="floating-settings-button" />
+                <ui:Button name="floatingSettingsButton" text="@loc:ui.Window.floatingSettingsButton.text" tooltip="@loc:ui.Window.floatingSettingsButton.tooltip" class="floating-settings-button icon-control" />
             </ui:VisualElement>
             <ui:VisualElement name="floatingPerformance" class="floating-performance is-hidden" picking-mode="Ignore">
                 <ui:VisualElement name="floatingFpsValues" class="floating-fps-values floating-performance-surface" picking-mode="Ignore">

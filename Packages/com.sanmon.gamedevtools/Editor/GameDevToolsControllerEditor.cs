@@ -41,7 +41,7 @@ namespace Sanmon.GameDevTools.Editor
                 style =
                 { flexDirection = FlexDirection.Row }
             };
-            var chinese = new Button(() => SetLanguage(false)) { text = "简中" };
+            var chinese = new Button(() => SetLanguage(false)) { text = "简体中文" };
             var english = new Button(() => SetLanguage(true)) { text = "English" };
 
             chinese.SetEnabled(_english);
@@ -110,6 +110,8 @@ namespace Sanmon.GameDevTools.Editor
 
             buttons.Add(new Button(Config.Reload) { text = Text("重新读取设置", "Reload settings") });
             buttons.Add(new Button(Config.Reset) { text = Text("恢复默认", "Restore defaults") });
+            buttons.Add(new Button(ReimportResources)
+            { text = Text("重新导入资源", "Reimport resources"), tooltip = Text("使用 DefaultResources 覆盖项目中的同路径资源, 包括 Style.asset 和语言包, 并补齐缺失资源", "Overwrite matching project resources from DefaultResources, including Style.asset and language packs, and add missing resources") });
             root.Add(buttons);
             Refresh();
         }
@@ -147,6 +149,19 @@ namespace Sanmon.GameDevTools.Editor
             catch (Exception exception)
             {
                 Debug.LogWarning($"[GameDevTools] {Text("打开数据文件失败.", "Failed to open the data file.")} {exception.Message}");
+            }
+        }
+
+        private void ReimportResources()
+        {
+            try
+            {
+                StyleInitializer.ReimportProjectResources();
+                Debug.Log("[GameDevTools] " + Text("资源重新导入完成: ", "Resources reimported: ") + StyleInitializer.AssetRoot);
+            }
+            catch (Exception exception)
+            {
+                Debug.LogError("[GameDevTools] " + Text("资源重新导入失败.\n", "Resource reimport failed.\n") + exception);
             }
         }
 

@@ -234,7 +234,9 @@ bool shortcutEnabled = controller.ShortcutEnabled;
 
 ## 资源定制与本地数据
 
-包内 DefaultResources 是初始化模板。项目缺少 `Assets/Resources/Sanmon/GameDevTools/Style.asset` 时，Editor 复制模板并重映射副本 GUID；运行时读取项目副本。已有资源不被覆盖，已有 Style 的空样式或语言列表仅警告，不自动追加条目。Markdown 不复制到 Resources，字体许可随字体复制。
+包内 DefaultResources 是初始化模板。项目缺少 `Assets/Resources/Sanmon/GameDevTools/Style.asset` 时，Editor 复制模板并重映射副本 GUID；已有 Style 时，只补齐 `Icon/Shared` 和 `UIStyle/Shared` 中缺失的文件。自动初始化不覆盖已有内容，Style 的空样式或语言列表仅警告，不自动追加条目。运行时读取项目副本。Markdown 不复制到 Resources，字体许可随字体复制。
+
+控制器 Inspector 中，“恢复默认”后面的“重新导入资源”会将 DefaultResources 的全部资源覆盖到项目中的对应路径，并补齐遗漏，包括 `Style.asset`、语言包、图标、字体和 UI 模板及其导入设置。已有资源 GUID 保留，内部引用映射到项目副本，模板以外的额外文件保留；`Style.asset` 中的列表会恢复为模板配置。
 
 Style.asset 路径相对于 `Assets/Resources/Sanmon/GameDevTools/`：
 

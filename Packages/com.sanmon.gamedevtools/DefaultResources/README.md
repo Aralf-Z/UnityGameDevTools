@@ -27,7 +27,8 @@ DefaultResources/
 ```
 
 - DefaultResources 是包内可见的普通目录, 不使用结尾的波浪号. 它是初始化模板, 不是 Resources 特殊目录.
-- Editor/StyleInitializer 仅在项目缺少 Style.asset 时复制运行所需文件到 Assets/Resources/Sanmon/GameDevTools, 为副本分配 GUID 并重映射内部引用. 已有文件和用户设置不覆盖, Style 最后写入作为完成标记.
+- Editor/StyleInitializer 在项目缺少 Style.asset 时复制运行所需文件到 Assets/Resources/Sanmon/GameDevTools, 为副本分配 GUID 并重映射内部引用. 已有 Style 时只补齐 Icon/Shared 和 UIStyle/Shared 的缺失文件, 不覆盖已有内容. Style 最后写入作为完成标记.
+- 控制器 Inspector 的“重新导入资源”手动使用 DefaultResources 覆盖全部同路径资源及导入设置, 并补齐缺失文件. 已有 GUID 和模板之外的额外文件保留; Style.asset 的风格、字体和语言列表也会恢复为模板配置.
 - Markdown 文档及其 meta 不复制到项目 Resources; 字体许可文本继续随字体复制. 已有 Style 的风格或语言列表为空时仅警告, 不扫描、补齐或自动登记.
 - 运行时通过 ResourceLoader 只读取项目资源副本. 包内模板不得成为场景、运行时资源或打包配置的依赖, 也不放入 Resources 或 StreamingAssets. 它仍随 UPM 包分发, 不作为第二份运行资源进入 Player.
 - 包内 Editor 目录是组织约定; 编辑器程序集由 Editor 平台 asmdef 限定. 不用文件夹名称代替资源依赖检查.
@@ -201,6 +202,8 @@ Style.languages 手动维护 code、name、path. 路径如 Localization/zh, 每�
 ## Icon 图文混排
 
 Icon 表示可插入工具文案的语义图标. 文件名只使用英文字母、数字、下划线和连字符, 区分大小写. 语言包中的 icon.* 值是文件键, 不是图片路径或翻译.
+
+置顶后的命令和宏拖动手柄及拖动预览使用 icon.dragHandle; 浮标设置按钮使用 icon.moreVertical. 稳定的 ui.* 文案键通过 {icon.dragHandle} 和 {icon.moreVertical} 引用图标, zh 和 en 同步登记. 手柄和预览使用 icon-indicator 的 24 x 24 图标框, 浮标设置使用 icon-control 的 32 x 30 按钮和 24 x 24 图标框.
 
 例如主题 UIStyle/Terminal 的 pin 查找顺序是 Icon/Terminal/pin.png、Icon/Shared/pin.png, 均缺失时显示 pin 文本. 不跨主题借图.
 

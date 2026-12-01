@@ -330,7 +330,7 @@
 }
 
 /* 紧凑控件的几何在风格之后应用, 通用 Button padding 不参与图标排版. */
-.dev-desktop Button.icon-control, .dev-desktop Toggle.icon-control {
+.dev-desktop Button.icon-control, .dev-desktop Toggle.icon-control, .floating-settings-button.icon-control {
     width: var(--icon-button-width);
     min-width: var(--icon-button-width);
     max-width: var(--icon-button-width);
@@ -368,7 +368,7 @@
     justify-content: center;
 }
 
-.dev-desktop Toggle.icon-control .unity-toggle__text, .dev-desktop .icon-indicator {
+.dev-desktop Toggle.icon-control .unity-toggle__text, .dev-desktop .icon-indicator, .pin-drag-handle.icon-indicator, .pinned-drag-preview-icon.icon-indicator {
     width: var(--icon-size);
     min-width: var(--icon-size);
     max-width: var(--icon-size);
