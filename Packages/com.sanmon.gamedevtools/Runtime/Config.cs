@@ -82,6 +82,12 @@ namespace Sanmon.GameDevTools
             get => Data.keyModifier; set => Data.keyModifier = ToolShortcut.NormalizeModifier(value);
         }
 
+        /// <summary> 控制器启动时采用的开关键启用状态, 不修改当前运行状态. </summary>
+        public static bool ShortcutEnabled
+        {
+            get => Data.shortcutEnabled; set => Data.shortcutEnabled = value;
+        }
+
         /// <summary> 主窗口打开时按开关键最小化; 为 false 时关闭工具. </summary>
         public static bool MinimizeOnShortcut
         {

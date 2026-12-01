@@ -14,6 +14,9 @@ namespace Sanmon.GameDevTools
 
         public ShortcutModifier keyModifier;
 
+        /// <summary> 控制器启动时是否启用工具开关键, 仅通过 Inspector 或宿主配置. </summary>
+        public bool shortcutEnabled;
+
         public bool minimizeOnShortcut;
 
         /// <summary> 开发工具整体不透明度, 不包含浮窗日志. </summary>
@@ -89,6 +92,7 @@ namespace Sanmon.GameDevTools
         {
             keyCode = Config.DEFAULT_SHORTCUT_KEY;
             keyModifier = ShortcutModifier.None;
+            shortcutEnabled = true;
             minimizeOnShortcut = false;
             panelOpacity = Config.DEFAULT_PANEL_OPACITY;
             wheelScrollSensitivity = Config.DEFAULT_WHEEL_SCROLL_SENSITIVITY;

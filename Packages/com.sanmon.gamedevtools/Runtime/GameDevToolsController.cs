@@ -20,6 +20,9 @@ namespace Sanmon.GameDevTools
 
         public bool IsOpen => _view?.IsOpen ?? false;
 
+        /// <summary> 当前开关键启用状态, 启动时读取 Config.ShortcutEnabled. </summary>
+        public bool ShortcutEnabled { get; private set; }
+
         private ConsoleViewBridge _bridge; // 连接共享日志缓存, 转发输入和界面调用.
 
         private View _view;
@@ -29,6 +32,14 @@ namespace Sanmon.GameDevTools
         private bool _changingModule;
 
         private bool _configSavePending;
+
+        /// <summary> 即时启用或关闭开关键, 不修改已保存的配置, 不影响窗口状态或后台服务. </summary>
+        public void SetShortcutEnabled(bool enabled)
+        {
+            if (Instance != this) return;
+
+            ShortcutEnabled = enabled;
+        }
 
         /// <summary> 工具输出归入 Dev, type 仅控制原有颜色, 不触发 UI 加载. </summary>
         public void Print(string msg, LogType type = LogType.Log)
@@ -161,6 +172,7 @@ namespace Sanmon.GameDevTools
             try
             {
                 InitializeModule(reloadSettings: true);
+                ShortcutEnabled = Config.ShortcutEnabled;
             }
             finally
             {
@@ -254,7 +266,7 @@ namespace Sanmon.GameDevTools
         {
             if (_changingModule || Console == null) return;
 
-            if (ToolShortcut.WasPressed())
+            if (ShortcutEnabled && ToolShortcut.WasPressed())
             {
                 if (_view?.IsMinimized == true)
                 {

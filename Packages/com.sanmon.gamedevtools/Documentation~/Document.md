@@ -29,10 +29,14 @@ https://github.com/Aralf-Z/UnityGameDevTools.git?path=/Packages/com.sanmon.gamed
 
 1. 将 `Project Settings > Player > Active Input Handling` 设为 `Input Manager (Old)` 或 `Both`。
 2. 在场景中新建 GameObject，添加 `Sanmon.GameDevTools.GameDevToolsController`。
-3. 进入 Play Mode，默认按反引号键打开工具，也可调用 `GameDevToolsController.Instance.Open()`。
+3. 进入 Play Mode，默认按反引号键打开工具。需要由宿主管理入口时，可在 Controller 的 Inspector 中取消勾选“开关键启用”，再通过 `GameDevToolsController.Instance.Open()` 打开。
 4. 使用 Console、Cheat、Macro、Options 四个页签。实例启动时建立命令服务，UI 在首次打开时创建。
 
 自定义 `.asmdef` 的运行时程序集必须引用 `GameDevTools.Runtime`；普通 `Assembly-CSharp` 脚本可直接使用。Editor 程序集名为 `GameDevTools.Editor`。包依赖由 UPM 处理，无需额外安装异步库。
+
+Controller 的 Inspector 在“开关键基础键”下方提供“开关键启用”（English：Enable shortcut）。新配置默认勾选，对应 `Config.ShortcutEnabled`，以 `settings.shortcutEnabled` 保存到 JSON；已有配置中明确保存的值继续保留。控制器在 `Awake()` 时读取此值，修改后在下次启动控制器时生效。游戏内 Options 不提供此开关。运行中即时切换使用 [宿主接口](#宿主接口与生命周期) 的 `SetShortcutEnabled(bool)`。
+
+Inspector 顶部的“简中 / English”按钮切换该 Inspector 的字段、提示和状态文字，选择保存在编辑器偏好中，游戏内 UI 语言由 Options 独立设置。
 
 ## 注册命令与属性
 
@@ -167,7 +171,7 @@ Hello("v1.0.0")
 
 上图为浮标区域的局部截图。后台 Editor 未获得焦点时，性能指标显示“—”，重新聚焦后开始采样。
 
-标题栏最小化按钮将主窗口变成浮标。浮标可拖动、靠边停靠，点击或按开关键还原。最小化和关闭窗口时日志与运行中的宏继续，页签、尺寸及编辑状态在当前会话保留。
+标题栏最小化按钮将主窗口变成浮标。浮标可拖动、靠边停靠，点击可还原；开关键启用时也可按键还原。最小化和关闭窗口时日志与运行中的宏继续，页签、尺寸及编辑状态在当前会话保留。
 
 在内置宏或已保存自定义宏上右键选择“快捷1 / 快捷2”，即可在浮标旁直接执行。已占用时提示覆盖的宏名，改名保留绑定，删除清理绑定。Options 和浮标设置均可清空两个槽位，绑定跨运行保存。
 
@@ -190,7 +194,7 @@ Hello("v1.0.0")
 
 主题、字体和语言通过 Style.asset 登记，切换时先准备再提交，保留当前窗口、输入、草稿及滚动状态。失败时回退或保留当前界面。整体透明度、浮标日志透明度和滚轮灵敏度分别设置。
 
-开关键由一个可选修饰键（无 / Ctrl / Alt / Shift）与基础键组成，左右同类修饰键均可使用，额外修饰键不会触发。默认基础键为反引号，可改为 F1–F15、字母、顶部数字或标点键。再次按键默认关闭工具，可启用“打开时按开关键最小化”。
+Options 可设置开关键的可选修饰键（无 / Ctrl / Alt / Shift）与基础键，左右同类修饰键均可使用，额外修饰键不会触发。默认基础键为反引号，可改为 F1–F15、字母、顶部数字或标点键。开关键启用时，再次按键默认关闭工具，也可启用“打开时按开关键最小化”。按键绑定与最小化行为修改后即时生效；“开关键启用”仅在 Controller 的 Inspector 中配置，运行时状态由宿主接口控制。
 
 窗口支持标题栏拖动、双击恢复位置和右下角缩放，宽高各限制在视口的 25%–100%。位置与尺寸只保留在当前运行。工具、浮标和帮助不会主动禁用游戏输入，宿主可按 IsOpen 协调输入。
 
@@ -203,6 +207,8 @@ Hello("v1.0.0")
 | 接口 | 用途 |
 | --- | --- |
 | `Open()` / `Close()` | 首次打开创建 UI；关闭隐藏窗口并提交待保存设置 |
+| `SetShortcutEnabled(bool)` | 即时启用或禁用开关键，不改写 Inspector / JSON 中的启动配置 |
+| `ShortcutEnabled` | 只读查询当前运行中的开关键启用状态 |
 | `IsOpen` / `IsViewCreated` | 查询打开状态与 UI 是否创建 |
 | `Print(string, LogType)` | 输出 Dev 日志，LogType 控制颜色，不触发 UI 创建 |
 | `ClearOutput()` | 清空共享日志缓存和当前日志视图 |
@@ -213,6 +219,18 @@ Hello("v1.0.0")
 | `Console` / `Macros` | 访问当前服务，服务关闭后需重新获取引用 |
 
 `Close()` 只改变显示状态；释放服务用 `Shutdown()`，恢复用 `Restart()`。同一时间保留一个控制器实例，重复组件会被禁用并移除。
+
+在控制器完成 `Awake()` 后，可由宿主切换开关键响应：
+
+```csharp
+var controller = GameDevToolsController.Instance;
+controller.SetShortcutEnabled(false); // 禁用开关键
+controller.Open();                    // 仍可通过接口打开窗口
+controller.SetShortcutEnabled(true);  // 启用开关键
+bool shortcutEnabled = controller.ShortcutEnabled;
+```
+
+禁用开关键只停止按键触发的打开、关闭、最小化和还原，不会自动关闭当前窗口，日志、命令与宏服务继续运行，`Open()` / `Close()` 仍可调用。`Restart()` 保留当前 `ShortcutEnabled` 状态；重新启动控制器时才再次读取 Inspector 保存的启动配置。
 
 ## 资源定制与本地数据
 
@@ -242,7 +260,7 @@ Inspector 显示实际路径并提供打开入口。序列化使用 Newtonsoft J
 
 | 现象 | 检查项 |
 | --- | --- |
-| 按键无法打开 | Play Mode、启用的控制器、旧 Input Manager 以及已保存快捷键 |
+| 按键无法打开 | Play Mode、启用的控制器、旧 Input Manager、已保存快捷键，以及当前 `ShortcutEnabled` 状态；Inspector 的“开关键启用”修改后需下次启动控制器才生效 |
 | 命令未出现 | 静态方法与特性、asmdef 的运行时引用；新增后重启模块或 Play Mode |
 | 界面或样式缺失 | 项目 Resources、Style 路径与列表，以及 Unity Console 错误 |
 | 宏无法保存运行 | 编译诊断、名称、128 行上限、命令注册、引号及循环嵌套 |

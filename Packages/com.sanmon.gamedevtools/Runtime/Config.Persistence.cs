@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using UnityEngine;
 using Sanmon.GameDevTools.Extension;
 using RedSaw.CommandLineInterface;
@@ -208,14 +209,26 @@ namespace Sanmon.GameDevTools
                 return null;
             }
 
-            var loaded = JsonConvert.DeserializeObject<PersistentData>(json)
-                ?? throw new JsonSerializationException("持久化数据不能为空.");
+            var loaded = DeserializeDocument(json);
             Normalize(loaded.settings);
             var ids = new HashSet<string>(StringComparer.Ordinal);
 
             loaded.macros.RemoveAll(entry => entry == null || string.IsNullOrEmpty(entry.id) || !ids.Add(entry.id));
             RemoveUnavailableMacroShortcuts(loaded.settings, loaded.macros.Select(entry => entry.id));
             return loaded;
+        }
+
+        // 兼容旧字段, 新旧字段同时存在时以新字段为准; 后续保存仅写入新名称.
+        private static PersistentData DeserializeDocument(string json)
+        {
+            var document = JObject.Parse(json);
+            if (document["settings"] is JObject settings && settings[nameof(GameDevToolsConfig.shortcutEnabled)] == null && settings.TryGetValue("shortcutEnabledByDefault", out var legacyShortcutEnabled))
+            {
+                settings[nameof(GameDevToolsConfig.shortcutEnabled)] = legacyShortcutEnabled;
+            }
+
+            return document.ToObject<PersistentData>()
+                ?? throw new JsonSerializationException("持久化数据不能为空.");
         }
 
         private static void OnInputHistoryChanged()
