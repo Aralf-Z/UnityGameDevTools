@@ -5,24 +5,27 @@ using UnityEngine.TextCore.Text;
 
 namespace Sanmon.GameDevTools.GameUI
 {
-    /// <summary> 开发工具独占动态字体, 避免复用 UI Toolkit 隐式 Font 缓存中的失效图集. </summary>
+    /// <summary> 文字会话持有的共享动态字体, 生命周期覆盖 TextCore 的静态更新队列. </summary>
     internal static class RuntimeFonts
     {
         private static readonly Dictionary<Font, Entry> _fonts = new();
 
-        private static readonly List<Entry> _retired = new(); // 修复后的旧字体供 TextCore 暂存引用安全过渡.
+        private static readonly List<Entry> _retired = new(); // 已替换的字体随文字会话回收, 保留 TextCore 尚未消费的引用.
 
         internal static int Revision { get; private set; }
 
         static RuntimeFonts()
         {
-            Application.quitting += Release;
 #if UNITY_EDITOR
+            // Application.quitting 在退出 Play 时也会触发, 而关闭 Domain Reload 后 TextCore 队列仍然存活.
+            UnityEditor.EditorApplication.quitting += Release;
             UnityEditor.AssemblyReloadEvents.beforeAssemblyReload += Release;
+#else
+            Application.quitting += Release;
 #endif
         }
 
-        /// <summary> 显式绑定 SDF FontAsset, 图集随已绑定的界面一同释放. </summary>
+        /// <summary> 同一源字体复用 SDF 资源, 窗口关闭或模块重启不销毁共享图集. </summary>
         internal static FontAsset Get(Font source)
         {
             if (source == null)
@@ -35,19 +38,12 @@ namespace Sanmon.GameDevTools.GameUI
                 entry = new Entry(source);
                 _fonts.Add(source, entry);
             }
-            else if (entry.asset == null || entry.asset.material == null)
-            {
-                entry.Dispose();
-                entry = new Entry(source);
-                _fonts[source] = entry;
-                Revision++;
-            }
             else if (!entry.IsValid())
             {
-                // 原位清空字形与图集, 同时修复 TextCore 仍暂存的旧 FontAsset 引用.
-                entry.Rebuild();
+                var replacement = new Entry(source);
+
                 _retired.Add(entry);
-                entry = new Entry(source);
+                entry = replacement;
                 _fonts[source] = entry;
                 Revision++;
             }
@@ -56,7 +52,8 @@ namespace Sanmon.GameDevTools.GameUI
             return entry.asset;
         }
 
-        internal static void Release()
+        // 仅在文字系统结束或重载时回收, 不能随 View 或工具模块释放.
+        private static void Release()
         {
             foreach (var entry in _fonts.Values)
             {
@@ -112,6 +109,8 @@ namespace Sanmon.GameDevTools.GameUI
 
             internal bool IsValid()
             {
+                if (asset == null || asset.material == null) return false;
+
                 var textures = asset.atlasTextures;
                 var count = asset.atlasTextureCount;
 
@@ -138,28 +137,6 @@ namespace Sanmon.GameDevTools.GameUI
                 return true;
             }
 
-            /// <summary> 同时重建纹理与字形索引, 避免仅补纹理后保留旧 atlasIndex. </summary>
-            internal void Rebuild()
-            {
-                var previous = asset.atlasTextures;
-                var texture = new Texture2D(1, 1, TextureFormat.Alpha8, false);
-
-                texture.name = asset.name + " Atlas";
-                texture.hideFlags = HideFlags.HideAndDontSave;
-                asset.atlasTextures = new[]
-                { texture };
-                asset.material.mainTexture = texture;
-                asset.ClearFontAssetData();
-                _checkedGlyphs = -1;
-                _checkedAtlases = -1;
-                if (previous == null) return;
-
-                foreach (var oldTexture in previous)
-                {
-                    DestroyResource(oldTexture);
-                }
-            }
-
             /// <summary> 追加图集页也保持运行时所有权, 不只保护第一页纹理. </summary>
             internal void ProtectTextures()
             {
@@ -176,22 +153,9 @@ namespace Sanmon.GameDevTools.GameUI
                 }
             }
 
-            /// <summary> 仅释放工具拥有的字体资源, 不卸载原始 TTF 或 OTF. </summary>
+            /// <summary> FontAsset 自身负责释放图集和材质, 不卸载原始 TTF 或 OTF. </summary>
             public void Dispose()
             {
-                if (asset == null) return;
-
-                var textures = asset.atlasTextures;
-
-                if (textures != null)
-                {
-                    foreach (var texture in textures)
-                    {
-                        DestroyResource(texture);
-                    }
-                }
-
-                DestroyResource(asset.material);
                 DestroyResource(asset);
             }
         }

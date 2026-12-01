@@ -142,7 +142,7 @@ namespace Sanmon.GameDevTools
             return true;
         }
 
-        /// <summary> 释放窗口、命令、宏和非日志缓存, 日志服务继续运行. </summary>
+        /// <summary> 释放窗口、命令、宏和模块缓存, 共享字体由文字会话持有, 日志服务继续运行. </summary>
         public void Shutdown()
         {
             if (Instance != this || _changingModule || _creatingView) return;

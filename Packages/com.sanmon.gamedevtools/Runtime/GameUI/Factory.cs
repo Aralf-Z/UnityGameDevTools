@@ -294,7 +294,6 @@ namespace Sanmon.GameDevTools.GameUI
             Icons.ReleaseCache();
             Localization.ReleaseCache();
             HelpContents.ReleaseCache();
-            RuntimeFonts.Release();
         }
 
         internal static void ApplyFont(VisualElement root)
