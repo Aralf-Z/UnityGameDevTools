@@ -1,7 +1,5 @@
 # Game Dev Tools 文档
 
-**v1.0.0**（UPM：1.0.0）。
-
 完整 Markdown 使用文档与终端样式截图见 [Document](Packages/com.sanmon.gamedevtools/Documentation~/Document.md)。
 
 - [功能与版本记录](Packages/com.sanmon.gamedevtools/CHANGELOG.md)

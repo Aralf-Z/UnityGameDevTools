@@ -1,6 +1,6 @@
 # GameDevTools UI 统一规范
 
-当前版本为 v1.0.0. 安装、功能用法与终端样式截图见 [使用文档](../Documentation~/Document.md).
+安装、功能用法与终端样式截图见 [使用文档](../Documentation~/Document.md).
 
 本文是控件、模板、风格、字体、本地化、Icon 图文混排和 UI 纹理的统一维护入口. 适用于 Unity 2022.3 和本包的四个工具页面, 不包含独立 GM. 原 UIStyle/UISTYLE_GUIDE.md 和 Icon/README.md 的约定整合到这里, 不在资源子目录维护第二份规范.
 
@@ -203,7 +203,7 @@ Style.languages 手动维护 code、name、path. 路径如 Localization/zh, 每�
 
 Icon 表示可插入工具文案的语义图标. 文件名只使用英文字母、数字、下划线和连字符, 区分大小写. 语言包中的 icon.* 值是文件键, 不是图片路径或翻译.
 
-置顶后的命令和宏拖动手柄及拖动预览使用 icon.dragHandle; 浮标设置按钮使用 icon.moreVertical. 稳定的 ui.* 文案键通过 {icon.dragHandle} 和 {icon.moreVertical} 引用图标, zh 和 en 同步登记. 手柄和预览使用 icon-indicator 的 24 x 24 图标框, 浮标设置使用 icon-control 的 32 x 30 按钮和 24 x 24 图标框.
+置顶后的命令和宏拖动手柄及拖动预览使用 icon.dragHandle; 浮标设置按钮使用 icon.moreVertical. 稳定的 ui.* 文案键通过 {icon.dragHandle} 和 {icon.moreVertical} 引用图标, zh 和 en 同步登记. 手柄和预览使用 icon-indicator 的 24 x 24 图标框, 浮标设置使用 icon-control 的 32 x 30 按钮和 24 x 24 图标框, 在浮标内按 0.65 的局部比例缩小显示, 隐藏常态边框并保持右上对齐和悬停反馈.
 
 例如主题 UIStyle/Terminal 的 pin 查找顺序是 Icon/Terminal/pin.png、Icon/Shared/pin.png, 均缺失时显示 pin 文本. 不跨主题借图.
 

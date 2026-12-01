@@ -1,7 +1,5 @@
 # Game Dev Tools
 
-**v1.0.0**（UPM：`1.0.0`）
-
 基于 UI Toolkit 的 Unity 运行时开发工具。用命令、参数预设和宏快速调试游戏，也可以在最小化浮标旁执行常用宏、查看日志与帧率。
 
 ![终端样式的 Game Dev Tools](Documentation~/Images/console-terminal.png)

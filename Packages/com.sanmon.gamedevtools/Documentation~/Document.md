@@ -1,6 +1,6 @@
 # Game Dev Tools 使用文档
 
-适用于 **v1.0.0**（UPM：`1.0.0`）。Unity 基线为 2022.3，开发工程使用 2022.3.62f3。
+Unity 基线为 2022.3，开发工程使用 2022.3.62f3。
 
 ## 目录
 
@@ -68,7 +68,7 @@ public static class ToolExamples
         return new List<ParamDefine>
         {
             new ParamDefine("\"Hello, Game Dev Tools!\"", "问候", "输出一条普通日志", "基础"),
-            new ParamDefine("\"v1.0.0\"", "版本消息", "输出一条版本消息", "基础")
+            new ParamDefine("\"v1.0.1\"", "版本消息", "输出一条版本消息", "基础")
         };
     }
 
@@ -149,7 +149,7 @@ WaitFor(0.2)
 EndRepeat()
 
 WaitFor(LoadPreviewAsync())
-Hello("v1.0.0")
+Hello("v1.0.1")
 ```
 
 | 语法 | 作用与限制 |
@@ -269,6 +269,6 @@ Inspector 显示实际路径并提供打开入口。序列化使用 Newtonsoft J
 | 异步命令提前结束 | 使用 WaitFor(命令调用)，普通调用只启动任务 |
 | 包资源修改未生效 | 运行时使用项目 Resources 副本，需维护已有副本 |
 
-发布时同步版本常量、package.json、开发工程版本和文档。`v1.0.0` 是显示名称，`1.0.0` 是 UPM SemVer 写法。完整功能见 [CHANGELOG](../CHANGELOG.md)，依赖与许可见 [第三方声明](../Third%20Party%20Notices.md)。
+发布时同步版本常量、package.json、开发工程版本和文档。`v1.0.1` 是显示名称，`1.0.1` 是 UPM SemVer 写法。完整功能见 [CHANGELOG](../CHANGELOG.md)，依赖与许可见 [第三方声明](../Third%20Party%20Notices.md)。
 
 本文截图由隔离后台 Editor 渲染实际 UI Toolkit 面板生成，采用终端样式和上述 Hello 示例。验证脚本与报告保留在工作区临时验证目录，不加入发布包。
