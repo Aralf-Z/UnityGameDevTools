@@ -128,6 +128,7 @@ namespace Sanmon.SurvivorDemo
             if (_rewardWindowOpen || Time.unscaledTime < _rewardRevealAt) return;
 
             _rewardWindowOpen = true;
+            LogRewardChoices();
             ApplyTimeScale();
         }
 

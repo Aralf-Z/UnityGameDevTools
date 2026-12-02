@@ -209,6 +209,8 @@ Style.languages 手动维护 code、name、path. 路径如 Localization/zh, 每�
 - 新模板通过 Factory.InstantiateTemplate 接入 LocalizedBindings. 本地化后的文字发生变化时, 继续经过统一字体和图文测量流程.
 - 右键菜单的置顶、取消置顶、复制继续使用稳定键 ui.ContextMenu.Show.2、ui.ContextMenu.Show、ui.ContextMenu.Show.3, 同时维护 zh/ui.json 和 en/ui.json. 两种语言均将 Icon 标记与译文放在同一条文案中, 图标后使用两个半角空格作为间隔, 不在 C# 硬编码图标或拼接译文. 打开菜单时读取当前语言.
 
+控制台输入提示右侧的字号滑块复用 `SnappingSliderInt` 和设置页 `dev-horizontal-slider` 样式. 范围由 Config 的 `MIN_CONSOLE_FONT_SIZE` / `MAX_CONSOLE_FONT_SIZE` 定义, 默认 `DEFAULT_CONSOLE_FONT_SIZE=15`, 当前范围 12–18、步长 1, 默认位于中点; 七条刻度中的较长中间刻度表示默认值. 仅调整日志正文与堆栈正文, 不放大整套 UI 或图标. 修改时保留日志筛选、选中项和阅读锚点, 池项与测量行同步字号后按原有预算重排. 设置保存在 `settings.consoleFontSize`, 停止拖动后合并保存, 离开控制台或关闭工具时立即保存; 旧存档缺少字段时使用默认值, 越界数值载入时约束到范围内.
+
 ## Icon 图文混排
 
 Icon 表示可插入工具文案的语义图标. 文件名只使用英文字母、数字、下划线和连字符, 区分大小写. 语言包中的 icon.* 值是文件键, 不是图片路径或翻译.
@@ -224,6 +226,20 @@ Icon 表示可插入工具文案的语义图标. 文件名只使用英文字母�
 | Auto: 动态文字的一般入口 | 64 x 64px 透明 PNG | 按识别结果使用上述 Inline 或 Control 尺寸 | 单图标 Button / Toggle 识别为 Control, 其余按 Inline |
 
 动态文案使用 MixedText.SetText, 不把内部的图标 token 直接写入原生 text. 需要取得原文时使用 MixedText.GetText. Foldout 使用 SetFoldoutText, 保持 Inline. 输入框内容不解析为 Icon.
+
+现有纯 Icon Button / Toggle 在 UXML 中显式添加 icon-button, 分页按钮在创建时添加同一角色, 不通过文案检测决定底框行为. 常态只显示 Icon, 背景和四边框透明; 悬停时显示主题底框, 激活的 Toggle 使用 :checked、筛选和弹层入口使用 selected 持续高亮. 失去悬停且未激活时恢复透明, 仅获焦不保留底框. 保留边框宽度和命中区, 避免状态切换时位移; 浮标设置入口保留原有 0.65 缩放的紧凑样式, 常态无边框, 悬停沿用主题反馈; 不加入 icon-button 状态角色, 不随弹窗打开持续高亮.
+
+纯 Icon 状态统一在 `UIStyle/Shared/Controls.uss` 定义, 仅作用于显式 `icon-button` 角色. 普通按钮使用悬停、按下两种反馈; 开关按钮额外使用激活状态. 优先级为按下 > 激活 > 悬停 > 透明常态, 已激活时悬停保持激活底色, 按下使用独立配色, 松开恢复实际状态. 禁用时不响应状态配色. 不按控件类型、页面或帮助/分页入口另设状态底色; 浮标设置入口沿用前述紧凑样式例外.
+
+每套主题的 `GameDevToolUIStyles.uss` 顶部 `:root` 统一配置以下字段; Shared 的 `GameDevToolLayout.uss` 提供缺省值. 更改一组变量即可同时更新清单内所有按钮, 无需逐个修改 UXML 或 C#.
+
+| 状态 | 底色 | 边框 | 文字 |
+| --- | --- | --- | --- |
+| 悬停 | `--icon-button-hover-background` | `--icon-button-hover-border` | `--icon-button-hover-text` |
+| 激活 | `--icon-button-selected-background` | `--icon-button-selected-border` | `--icon-button-selected-text` |
+| 按下 | `--icon-button-pressed-background` | `--icon-button-pressed-border` | `--icon-button-pressed-text` |
+
+同一主题同一状态必须共用底色, 三种状态底色互相区分, 并与窗口、表面和输入区地板区分. 默认主题状态底色与三类地板的最低相对亮度对比不小于 1.5:1, 边框继续表达主题颜色. 更换主题地板时应同时核对这些变量. Icon 图片保留原色, `*-text` 用于文字回退, 不对图片重新染色.
 
 纯图标框通过 icon-control / icon-indicator 接入统一控件约束. 宏卡片置顶标记是小型行内装饰, 不套用纯图标控件的绘制模式. 图片保留原比例、原色和透明边距, 图文测量、换行、省略和分页不能拆开一个图标 token.
 

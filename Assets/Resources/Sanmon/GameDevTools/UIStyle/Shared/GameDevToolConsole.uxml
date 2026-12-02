@@ -1,37 +1,40 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:dev="Sanmon.GameDevTools.GameUI" editor-extension-mode="False">
     <ui:Style src="GameDevToolLayout.uss" />
     <ui:Style src="Controls.uss" />
     <ui:VisualElement name="consoleContent" class="page console-page">
         <ui:VisualElement class="toolbar">
             <ui:Label name="consoleTitle" text="" class="section-title" />
-            <ui:Button name="helpConsole" text="@loc:icon.help" tooltip="@loc:ui.Console.helpConsole.tooltip" class="help-button" />
+            <ui:Button name="helpConsole" text="@loc:icon.help" tooltip="@loc:ui.Console.helpConsole.tooltip" class="icon-button help-button" />
         </ui:VisualElement>
         <ui:VisualElement name="consoleColumns" class="console-columns">
             <ui:VisualElement name="consoleMainColumn" class="console-main-column">
                 <ui:VisualElement class="console-filter-toolbar">
                     <ui:Button name="consoleNewLogs" text="@loc:ui.Console.consoleNewLogs.text" class="is-hidden" />
                     <ui:VisualElement class="console-display-options">
-                        <ui:Toggle name="consoleIconsToggle" text="@loc:icon.type" tooltip="@loc:ui.Console.consoleIconsToggle.tooltip" class="console-display-toggle" />
-                        <ui:Toggle name="consoleTimestampsToggle" text="@loc:icon.timestamp" tooltip="@loc:ui.Console.consoleTimestampsToggle.tooltip" class="console-display-toggle" />
-                        <ui:Toggle name="consoleCollapseToggle" text="@loc:icon.collapse" tooltip="@loc:ui.Console.consoleCollapseToggle.tooltip" class="console-display-toggle" />
+                        <ui:Toggle name="consoleIconsToggle" text="@loc:icon.type" tooltip="@loc:ui.Console.consoleIconsToggle.tooltip" class="icon-button console-display-toggle" />
+                        <ui:Toggle name="consoleTimestampsToggle" text="@loc:icon.timestamp" tooltip="@loc:ui.Console.consoleTimestampsToggle.tooltip" class="icon-button console-display-toggle" />
+                        <ui:Toggle name="consoleCollapseToggle" text="@loc:icon.collapse" tooltip="@loc:ui.Console.consoleCollapseToggle.tooltip" class="icon-button console-display-toggle" />
                     </ui:VisualElement>
                     <ui:VisualElement class="console-command-actions">
-                        <ui:Button name="clearOutput" text="@loc:icon.clear" tooltip="@loc:ui.Console.clearOutput.tooltip" />
-                        <ui:Button name="consoleFilterDev" text="@loc:icon.dev" tooltip="@loc:ui.Console.consoleFilterDev.tooltip" />
-                        <ui:Button name="consoleFilterLog" text="@loc:icon.log" />
-                        <ui:Button name="consoleFilterWarning" text="@loc:icon.warning" />
-                        <ui:Button name="consoleFilterError" text="@loc:icon.error" />
+                        <ui:Button name="clearOutput" text="@loc:icon.clear" tooltip="@loc:ui.Console.clearOutput.text" class="icon-button" />
+                        <ui:Button name="consoleFilterDev" text="@loc:icon.dev" tooltip="@loc:ui.Console.consoleFilterDev.tooltip" class="icon-button" />
+                        <ui:Button name="consoleFilterLog" text="@loc:icon.log" class="icon-button" />
+                        <ui:Button name="consoleFilterWarning" text="@loc:icon.warning" class="icon-button" />
+                        <ui:Button name="consoleFilterError" text="@loc:icon.error" class="icon-button" />
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:ScrollView name="outputList" class="output-list" mode="Vertical" horizontal-scroller-visibility="Hidden" />
                 <ui:ListView name="suggestionList" class="suggestion-list is-hidden" fixed-item-height="24" selection-type="None" />
                 <ui:TextField name="commandInput" label="@loc:ui.Console.commandInput.label" class="command-input" />
-                <ui:Label name="consoleInputHint" text="@loc:ui.Console.consoleInputHint.text" class="muted input-hint" />
+                <ui:VisualElement name="consoleBottomBar" class="console-bottom-bar">
+                    <ui:Label name="consoleInputHint" text="@loc:ui.Console.consoleInputHint.text" class="muted input-hint" />
+                    <dev:SnappingSliderInt name="consoleFontSize" low-value="12" high-value="18" value="15" class="console-font-size dev-horizontal-slider" />
+                </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="consoleLogDetails" class="console-log-details is-hidden">
                 <ui:VisualElement class="help-heading">
                     <ui:Label text="@loc:ui.Console.label18.text" class="section-title" />
-                    <ui:Button name="helpStack" text="@loc:icon.help" tooltip="@loc:ui.Console.helpStack.tooltip" class="help-button" />
+                    <ui:Button name="helpStack" text="@loc:icon.help" tooltip="@loc:ui.Console.helpStack.tooltip" class="icon-button help-button" />
                 </ui:VisualElement>
                 <ui:Label name="consoleLogMetadata" text="" class="console-log-metadata" />
                 <ui:Button name="copyConsoleLogStack" text="@loc:ui.Console.copyConsoleLogStack.text" />
@@ -40,7 +43,7 @@
                     <ui:VisualElement name="consoleLogStack" class="console-stack-entries" />
                 </ui:ScrollView>
             </ui:VisualElement>
-            <ui:Button name="toggleConsoleLogDetails" text="@loc:icon.expandLeft" class="console-details-toggle" />
+            <ui:Button name="toggleConsoleLogDetails" text="@loc:icon.expandLeft" class="icon-button console-details-toggle" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

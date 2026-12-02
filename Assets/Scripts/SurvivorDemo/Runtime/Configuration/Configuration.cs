@@ -26,7 +26,9 @@ namespace Sanmon.SurvivorDemo
 
         public static Configuration Load()
         {
-            return Parse(ReadJson("Skills.json"), ReadJson("Waves.json"), ReadJson("Enemies.json"), ReadJson("Level.json"), ReadJson("EnemySkills.json"));
+            var configuration = Parse(ReadJson("Skills.json"), ReadJson("Waves.json"), ReadJson("Enemies.json"), ReadJson("Level.json"), ReadJson("EnemySkills.json"));
+            LogLoaded(configuration);
+            return configuration;
         }
 
         /// <summary> Android 和 WebGL 的 StreamingAssets 通过异步请求读取, 桌面直接读取文件. </summary>
@@ -49,7 +51,14 @@ namespace Sanmon.SurvivorDemo
                     throw new IOException("无法读取配置 " + names[i] + ": " + request.error);
                 json[i] = request.downloadHandler.text;
             }
-            onLoaded(Parse(json[0], json[1], json[2], json[3], json[4]));
+            var configuration = Parse(json[0], json[1], json[2], json[3], json[4]);
+            LogLoaded(configuration);
+            onLoaded(configuration);
+        }
+
+        private static void LogLoaded(Configuration configuration)
+        {
+            DemoLog.Info($"[配置] 配置加载成功：{configuration.skills.skills.Length}项技能、{configuration.enemies.enemies.Length}种敌人、{configuration.levels.MaxLevel}级");
         }
 
         public static Configuration Parse(string skills, string waves, string enemies, string levels, string enemySkills)

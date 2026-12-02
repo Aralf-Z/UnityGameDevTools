@@ -38,7 +38,7 @@
           "id": "bolt_multishot",
           "enabled": true,
           "displayName": "散射弹头",
-          "additionalDescription": "每轮额外发射 4 枚能量弹。",
+          "additionalDescription": "子弹数量会变得更多",
           "effectColor": "",
           "overrides": [
             {
@@ -68,7 +68,7 @@
           "id": "bolt_power",
           "enabled": true,
           "displayName": "高能充填",
-          "additionalDescription": "能量弹伤害提高 100 %。",
+          "additionalDescription": "伤害大幅提高",
           "effectColor": "",
           "overrides": [
             {
@@ -83,7 +83,7 @@
           "id": "bolt_reload",
           "enabled": true,
           "displayName": "快速充能",
-          "additionalDescription": "冷却缩短 50%。",
+          "additionalDescription": "冷却大幅缩短",
           "effectColor": "",
           "overrides": [
             {
@@ -98,28 +98,17 @@
           "id": "bolt_accelerator",
           "enabled": true,
           "displayName": "减速弹",
-          "additionalDescription": "被击中的敌人会被施加2秒减速，减速20%",
+          "additionalDescription": "被击中的敌人会被施加减速",
           "effectColor": "",
-          "overrides": [
-            {
-              "parameter": "ProjectileSpeed",
-              "operation": "Multiply",
-              "value": 1.35
-            },
-            {
-              "parameter": "ProjectileLifetime",
-              "operation": "Multiply",
-              "value": 1.25
-            }
-          ],
+          "overrides": [],
           "debuffOverrides": [
             {
               "type": "Slow",
               "enabled": true,
-              "duration": 2.0,
+              "duration": 3.0,
               "tickInterval": 1.0,
               "currentHealthPercent": 0.05,
-              "moveSpeedMultiplier": 0.8
+              "moveSpeedMultiplier": 0.5
             }
           ]
         }
@@ -162,7 +151,7 @@
           "id": "orbit_blades",
           "enabled": true,
           "displayName": "匕首云",
-          "additionalDescription": "增加 4 把环绕匕首。",
+          "additionalDescription": "增加环绕的匕首。",
           "effectColor": "",
           "overrides": [
             {
@@ -177,7 +166,7 @@
           "id": "orbit_range",
           "enabled": true,
           "displayName": "飞刀",
-          "additionalDescription": "环绕半径提高 100 %。",
+          "additionalDescription": "环绕半径大幅提高。",
           "effectColor": "",
           "overrides": [
             {
@@ -192,7 +181,7 @@
           "id": "orbit_edge",
           "enabled": true,
           "displayName": "锋利刀刃",
-          "additionalDescription": "伤害提高 80%。",
+          "additionalDescription": "伤害大幅提高。",
           "effectColor": "",
           "overrides": [
             {
@@ -207,7 +196,7 @@
           "id": "orbit_frequency",
           "enabled": true,
           "displayName": "施加伤口",
-          "additionalDescription": "命中施加3秒流血，每秒扣除当前生命值5%",
+          "additionalDescription": "命中施加流血",
           "effectColor": "",
           "overrides": [],
           "debuffOverrides": [
@@ -215,8 +204,8 @@
               "type": "Bleed",
               "enabled": true,
               "duration": 3.0,
-              "tickInterval": 1.0,
-              "currentHealthPercent": 0.05,
+              "tickInterval": 0.5,
+              "currentHealthPercent": 0.4,
               "moveSpeedMultiplier": 0.25
             }
           ]
@@ -225,7 +214,7 @@
           "id": "orbit_speed",
           "enabled": true,
           "displayName": "暗器",
-          "additionalDescription": "环绕速度提高 80%。",
+          "additionalDescription": "环绕速度大幅提高。",
           "effectColor": "",
           "overrides": [
             {

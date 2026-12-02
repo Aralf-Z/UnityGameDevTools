@@ -173,7 +173,9 @@ namespace Sanmon.GameDevTools.GameUI
 
             if (_viewport.x <= 0 || _viewport.y <= 0)
             {
-                _bounds = new Rect(DefaultWindowPosition(size), size * (5f / 6f));
+                var windowSize = size * (2f / 3f);
+
+                _bounds = new Rect(CenteredWindowPosition(size, windowSize), windowSize);
                 _floatingPosition = new Vector2(size.x - FloatingSize.x, size.y * 0.5f);
                 _dockEdge = 2;
             }
@@ -197,12 +199,10 @@ namespace Sanmon.GameDevTools.GameUI
             ApplyWindow();
         }
 
-        private static Vector2 DefaultWindowPosition(Vector2 viewport)
-        {
-            return new Vector2(Mathf.Max(viewport.x / 12f, WindowRail.ReservedWidth(viewport.x)), viewport.y / 12f);
-        }
+        // 以主窗口本体居中, 左侧页签和悬停详情不参与计算.
+        private static Vector2 CenteredWindowPosition(Vector2 viewport, Vector2 windowSize) => (viewport - windowSize) * .5f;
 
-        // 双击窗眉仅恢复位置, 保留当前尺寸且不写入配置.
+        // 双击窗眉按当前尺寸居中, 不写入配置.
         private void ResetWindowPosition()
         {
             if (_disposed || !_visible || IsMinimized) return;
@@ -211,7 +211,7 @@ namespace Sanmon.GameDevTools.GameUI
             UpdateViewport();
             if (_viewport.x <= 0 || _viewport.y <= 0) return;
 
-            MoveWindow(DefaultWindowPosition(_viewport));
+            MoveWindow(CenteredWindowPosition(_viewport, _bounds.size));
         }
 
         // 保留当前位置, 尺寸限制不依赖窗口是否出界.

@@ -33,7 +33,7 @@ namespace Sanmon.SurvivorDemo
                 var loaded = JsonConvert.DeserializeObject<List<LeaderboardEntry>>(File.ReadAllText(filePath));
                 _entries.AddRange(Sorted((loaded ?? new List<LeaderboardEntry>()).Where(IsValid)));
             }
-            catch (Exception error) { UnityEngine.Debug.LogWarning("[Survivor] 无法读取排行榜: " + error.Message); }
+            catch (Exception error) { UnityEngine.Debug.LogWarning("[结算] 无法读取排行榜: " + error.Message); }
         }
 
         public bool TryRecord(long score, double survivalSeconds, DateTime recordedAt, out string error)

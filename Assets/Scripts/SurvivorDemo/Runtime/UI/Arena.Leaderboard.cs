@@ -34,7 +34,8 @@ namespace Sanmon.SurvivorDemo
         {
             if (!_hasStartedRun || _runRecorded || (Stats.Elapsed <= 0 && Stats.Score <= 0)) return;
             _runRecorded = _leaderboard.TryRecord(Stats.Score, Stats.Elapsed, DateTime.UtcNow, out var error);
-            if (!_runRecorded) Debug.LogWarning("[Survivor] 无法保存排行榜: " + error);
+            if (!_runRecorded) Debug.LogWarning("[结算] 无法保存排行榜: " + error);
+            else LogInfo($"[结算] 成绩已保存：{Stats.Score}分，生存{LeaderboardScreen.FormatDuration(Stats.Elapsed)}");
         }
     }
 }

@@ -146,6 +146,8 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly ConsoleViewport _viewport;
 
+        private readonly ConsoleFontSize _fontSize;
+
         private readonly List<string> _alternatives = new();
 
         private Action<string> _textChanged;
@@ -201,6 +203,7 @@ namespace Sanmon.GameDevTools.GameUI
 
             _viewport = new ConsoleViewport(_output, _buffer, itemTemplate, SelectLog);
             _details = new ConsoleDetails(root);
+            _fontSize = new ConsoleFontSize(root, _viewport);
             var names = new[]
             { "Log", "Warning", "Error", "Dev" };
 
@@ -269,6 +272,7 @@ namespace Sanmon.GameDevTools.GameUI
                 }
             }
 
+            _fontSize.Tick();
             LoadOutputBatch();
             _details.Tick();
             _text.Tick();
@@ -371,6 +375,7 @@ namespace Sanmon.GameDevTools.GameUI
             _reportedPending = -1;
             UpdateLoadStatus();
             _details.RefreshLanguage();
+            _fontSize.Refresh();
         }
 
         internal void ResetLogView()
@@ -390,6 +395,7 @@ namespace Sanmon.GameDevTools.GameUI
             _timestamps.UnregisterValueChangedCallback(OnTimestamps);
             _newLogs.clicked -= ResetRange;
             Config.e_onChanged -= OnSettingsChanged;
+            _fontSize.Dispose();
             foreach (var unbind in _unbind)
             {
                 unbind();
@@ -418,7 +424,11 @@ namespace Sanmon.GameDevTools.GameUI
             _focusRequested = false;
             _viewport.SetVisible(IsVisible);
             _details.SetVisible(IsVisible);
-            if (!IsVisible) return;
+            if (!IsVisible)
+            {
+                _fontSize.Save();
+                return;
+            }
 
             _visibleFrame = Time.frameCount;
             ResetRange();

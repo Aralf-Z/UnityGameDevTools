@@ -83,14 +83,18 @@ namespace Sanmon.SurvivorDemo
             _originalTimeScale = Time.timeScale;
             _leaderboard = new LeaderboardStore(System.IO.Path.Combine(Application.persistentDataPath, "survivor_leaderboard.json"));
             BuildWorld();
+            LogInfo("[资源] 场景资源加载成功");
             BuildHud(font);
+            LogInfo("[资源] 界面加载成功");
             ResetRun(42);
             ReturnToMainMenu();
+            LogInfo("[系统] 游戏启动成功");
         }
 
         public void RestartRun(int seed = 42)
         {
             if (!_initialized) throw new InvalidOperationException("Arena has not been initialized.");
+            if (_hasStartedRun && !HasEnded) LogInfo("[系统] 重新开始游戏");
             if (!Configuration.UsesWebRequest) SetConfiguration(Configuration.Load());
             RecordCurrentRun();
             IsInMainMenu = false;
@@ -99,6 +103,8 @@ namespace Sanmon.SurvivorDemo
             _codex?.Hide();
             _leaderboardScreen?.Hide();
             ResetRun(seed);
+            LogRunState($"[战斗] 开始游戏，种子{seed}");
+            LogWaveStarted();
         }
 
         private void ResetRun(int seed)
@@ -184,6 +190,8 @@ namespace Sanmon.SurvivorDemo
             var wave = _waves.WaveAt(Stats.Elapsed);
             if (wave != Stats.Wave)
             {
+                // 波次按时间切换, 结束时场上可能仍有敌人存活.
+                LogRunState($"[战斗] 第{Stats.Wave}波计时结束，剩余敌人{EnemyCount}");
                 var previousInterval = _waves.SpawnIntervalForWave(Stats.Wave);
                 Stats.Wave = wave;
                 _nextSpawn = RescaleDeadline(_nextSpawn, previousInterval, _waves.SpawnIntervalAt(Stats.Elapsed));
@@ -193,6 +201,7 @@ namespace Sanmon.SurvivorDemo
                     if (_waves.IsLargeWave(wave)) SpawnGroups(_waves.largeWaveEntrySpawns);
                 }
                 Toast("第 " + wave + " 波 · " + (_waves.IsLargeWave(wave) ? "大波来袭" : "小波") + " / " + _waves.waves[waveIndex].displayName);
+                LogWaveStarted();
             }
 
             if (AutoSpawn && Stats.Elapsed >= _nextSpawn)
@@ -228,9 +237,17 @@ namespace Sanmon.SurvivorDemo
         {
             if (HasEnded || IsInMainMenu) return;
             if (!paused) { _codex?.Hide(); _leaderboardScreen?.Hide(); }
+            var changed = IsPaused != paused;
             IsPaused = paused;
             ApplyTimeScale();
             RefreshHud(true);
+            if (changed)
+            {
+                var message = paused
+                    ? "[系统] 游戏已暂停"
+                    : "[系统] 游戏已继续";
+                LogInfo(message);
+            }
         }
 
         public void EndRun(bool won)
@@ -247,7 +264,10 @@ namespace Sanmon.SurvivorDemo
             ApplyTimeScale();
             RecordCurrentRun();
             PlayTone(won ? 2 : 1);
-            Debug.Log("[Survivor] " + (won ? "Victory" : "Defeated") + " kills=" + Stats.Kills);
+            var result = won
+                ? "胜利"
+                : "玩家阵亡";
+            LogRunState($"[结算] 对局结束：{result}，生存{LeaderboardScreen.FormatDuration(Stats.Elapsed)}");
             RefreshHud(true);
         }
 

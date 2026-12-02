@@ -21,6 +21,8 @@ namespace Sanmon.SurvivorDemo
             ApplyTimeScale();
             Burst(PlayerPosition, 4, Palette.Player);
             Toast("复活 / 3 秒保护");
+            LogInfo("[战斗] 玩家复活，保护3秒");
+            RefreshHud(true);
         }
 
         public void HurtPlayer(float damage)

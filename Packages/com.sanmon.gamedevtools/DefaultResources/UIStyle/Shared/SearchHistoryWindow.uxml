@@ -11,7 +11,7 @@
                     <ui:Label name="historyWindowTitle" class="section-title dialog-title" picking-mode="Ignore" />
                 </ui:VisualElement>
                 <dev:HeaderPattern class="window-header-pattern" picking-mode="Ignore" />
-                <ui:Button name="closeSearchHistoryWindow" text="@loc:icon.close" class="window-control-button" />
+                <ui:Button name="closeSearchHistoryWindow" text="@loc:icon.close" class="icon-button window-control-button" />
             </ui:VisualElement>
             <ui:VisualElement class="search-history-window-content">
                 <ui:Label name="searchHistoryWindowCount" class="muted" />

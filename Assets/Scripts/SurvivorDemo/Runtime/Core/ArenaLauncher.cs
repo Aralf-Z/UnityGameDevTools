@@ -19,6 +19,7 @@ namespace Sanmon.SurvivorDemo
             yield return Configuration.LoadAsync(value => configuration = value);
             var font = Resources.Load<Font>(fontAsset);
             GameDevToolsController.Instance.RegisterFont(font.name, font);
+            DemoLog.Info($"[资源] 字体加载成功：{font.name}", this);
             var arena = GetComponent<Arena>();
             if (arena == null) arena = gameObject.AddComponent<Arena>();
             arena.ConfigureMenuBackground(menuBackground, menuBackgroundColor);

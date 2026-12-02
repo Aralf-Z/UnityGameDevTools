@@ -7,7 +7,7 @@
                 <ui:VisualElement name="interfaceSettingsSection" class="settings-section">
                     <ui:VisualElement class="help-heading">
                         <ui:Label name="interfaceSettingsTitle" text="@loc:ui.Options.interfaceSettingsTitle.text" class="settings-section-title" />
-                        <ui:Button name="helpInterfaceSettings" text="@loc:icon.help" tooltip="@loc:ui.Options.helpInterfaceSettings.tooltip" class="help-button" />
+                        <ui:Button name="helpInterfaceSettings" text="@loc:icon.help" tooltip="@loc:ui.Options.helpInterfaceSettings.tooltip" class="icon-button help-button" />
                     </ui:VisualElement>
                     <ui:Label text="@loc:ui.Options.label4.text" class="settings-section-hint" />
                     <ui:VisualElement class="settings-section-rows">
@@ -39,7 +39,7 @@
                 <ui:VisualElement name="toolSettingsSection" class="settings-section">
                     <ui:VisualElement class="help-heading">
                         <ui:Label name="toolSettingsTitle" text="@loc:options.tool.title" class="settings-section-title" />
-                        <ui:Button name="helpToolSettings" text="@loc:icon.help" tooltip="@loc:options.tool.help" class="help-button" />
+                        <ui:Button name="helpToolSettings" text="@loc:icon.help" tooltip="@loc:options.tool.help" class="icon-button help-button" />
                     </ui:VisualElement>
                     <ui:Label text="@loc:options.tool.hint" class="settings-section-hint" />
                     <ui:VisualElement class="settings-section-rows">
@@ -62,7 +62,7 @@
                 <ui:VisualElement name="consoleSettingsSection" class="settings-section">
                     <ui:VisualElement class="help-heading">
                         <ui:Label name="consoleSettingsTitle" text="@loc:ui.Options.consoleSettingsTitle.text" class="settings-section-title" />
-                        <ui:Button name="helpConsoleSettings" text="@loc:icon.help" tooltip="@loc:ui.Options.helpConsoleSettings.tooltip" class="help-button" />
+                        <ui:Button name="helpConsoleSettings" text="@loc:icon.help" tooltip="@loc:ui.Options.helpConsoleSettings.tooltip" class="icon-button help-button" />
                     </ui:VisualElement>
                     <ui:Label text="@loc:ui.Options.label18.text" class="settings-section-hint" />
                     <ui:VisualElement class="settings-section-rows">
@@ -86,7 +86,7 @@
                 <ui:VisualElement name="cheatSettingsSection" class="settings-section">
                     <ui:VisualElement class="help-heading">
                         <ui:Label name="cheatSettingsTitle" text="@loc:ui.Options.cheatSettingsTitle.text" class="settings-section-title" />
-                        <ui:Button name="helpCheatSettings" text="@loc:icon.help" tooltip="@loc:ui.Options.helpCheatSettings.tooltip" class="help-button" />
+                        <ui:Button name="helpCheatSettings" text="@loc:icon.help" tooltip="@loc:ui.Options.helpCheatSettings.tooltip" class="icon-button help-button" />
                     </ui:VisualElement>
                     <ui:VisualElement class="settings-section-rows">
                         <dev:SnappingSliderInt name="cheatPreviewLogLines" label="@loc:ui.Options.cheatPreviewLogLines.label" class="setting-row floating-setting-slider dev-horizontal-slider cheat-log-option" />
@@ -103,7 +103,7 @@
                 <ui:VisualElement name="floatingSettingsSection" class="settings-section">
                     <ui:VisualElement class="help-heading">
                         <ui:Label name="floatingSettingsTitle" text="@loc:ui.Options.floatingSettingsTitle.text" class="settings-section-title" />
-                        <ui:Button name="helpFloatingOptions" text="@loc:icon.help" tooltip="@loc:ui.Options.helpFloatingOptions.tooltip" class="help-button" />
+                        <ui:Button name="helpFloatingOptions" text="@loc:icon.help" tooltip="@loc:ui.Options.helpFloatingOptions.tooltip" class="icon-button help-button" />
                     </ui:VisualElement>
                     <ui:VisualElement class="settings-section-rows">
                         <ui:Toggle name="floatingShowLogs" label="@loc:ui.Options.floatingShowLogs.label" class="setting-row" />

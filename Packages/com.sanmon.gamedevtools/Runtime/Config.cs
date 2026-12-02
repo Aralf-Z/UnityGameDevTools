@@ -149,6 +149,12 @@ namespace Sanmon.GameDevTools
             get => Data.consoleShowTimestamps; set => Data.consoleShowTimestamps = value;
         }
 
+        /// <summary> 控制台日志及堆栈正文的逻辑字号. </summary>
+        public static int ConsoleFontSize
+        {
+            get => Data.consoleFontSize; set => Data.consoleFontSize = Mathf.Clamp(value, MIN_CONSOLE_FONT_SIZE, MAX_CONSOLE_FONT_SIZE);
+        }
+
         /// <summary> 记录失败命令. </summary>
         public static bool RecordFailedCommand
         {
@@ -298,6 +304,7 @@ namespace Sanmon.GameDevTools
             data.inputHistoryCapacity = Mathf.Clamp(data.inputHistoryCapacity, MIN_COMMAND_CAPACITY, MAX_COMMAND_CAPACITY);
             data.commandQueryCacheCapacity = Mathf.Clamp(data.commandQueryCacheCapacity, MIN_COMMAND_CAPACITY, MAX_COMMAND_CAPACITY);
             data.alternativeCommandCount = Mathf.Clamp(data.alternativeCommandCount, MIN_COMMAND_CAPACITY, MAX_COMMAND_CAPACITY);
+            data.consoleFontSize = Mathf.Clamp(data.consoleFontSize, MIN_CONSOLE_FONT_SIZE, MAX_CONSOLE_FONT_SIZE);
             data.cheatLogLineCount = Mathf.Clamp(data.cheatLogLineCount, MIN_CHEAT_LOG_COUNT, MAX_CHEAT_LOG_COUNT);
             data.cheatSearchHistoryCapacity = Mathf.Clamp(data.cheatSearchHistoryCapacity, MIN_CHEAT_SEARCH_HISTORY_CAPACITY, MAX_CHEAT_SEARCH_HISTORY_CAPACITY);
             NormalizeSearchHistory(data);

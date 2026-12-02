@@ -33,8 +33,6 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly Button _delete;
 
-        private readonly Button _format;
-
         private readonly Button _run;
 
         private readonly Button _stop;
@@ -87,7 +85,6 @@ namespace Sanmon.GameDevTools.GameUI
             _copy = View.Require<Button>(root, "copyMacro");
             _save = View.Require<Button>(root, "saveMacro");
             _delete = View.Require<Button>(root, "deleteMacro");
-            _format = View.Require<Button>(root, "formatMacro");
             _run = View.Require<Button>(root, "runMacro");
             _stop = View.Require<Button>(root, "stopMacroEditor");
             try
@@ -104,7 +101,6 @@ namespace Sanmon.GameDevTools.GameUI
                 _copy.clicked += Copy;
                 _save.clicked += Save;
                 _delete.clicked += Delete;
-                _format.clicked += Format;
                 _run.clicked += Run;
                 _stop.clicked += Stop;
                 foreach (var group in View.Require<VisualElement>(root, "macroContent")
@@ -248,7 +244,6 @@ namespace Sanmon.GameDevTools.GameUI
             _copy.clicked -= Copy;
             _save.clicked -= Save;
             _delete.clicked -= Delete;
-            _format.clicked -= Format;
             _run.clicked -= Run;
             _stop.clicked -= Stop;
         }
@@ -331,7 +326,6 @@ namespace Sanmon.GameDevTools.GameUI
             _name.isReadOnly = readOnly;
             _description.isReadOnly = readOnly;
             _body.isReadOnly = readOnly;
-            _format.SetEnabled(!readOnly);
             _delete.SetEnabled(!readOnly);
             _copy.SetEnabled(macro != null);
             _listDirty = true;
@@ -422,19 +416,6 @@ namespace Sanmon.GameDevTools.GameUI
             _modified.Remove(_selected.Id);
             _savedSnapshots.Remove(_selected.Id);
             Select(null);
-        }
-
-        // 格式不完整时保留原文并显示原因.
-        private void Format()
-        {
-            try
-            {
-                _body.value = _system.Format(_body.value);
-            }
-            catch (Exception exception)
-            {
-                _diagnostics.text = exception.Message;
-            }
         }
 
         private void Run()

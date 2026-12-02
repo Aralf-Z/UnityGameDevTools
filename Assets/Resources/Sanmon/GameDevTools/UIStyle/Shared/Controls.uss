@@ -470,6 +470,74 @@
     -unity-text-align: middle-center;
 }
 
+/* 固定清单共用同一状态规则. 按下优先于激活, 激活优先于悬停. */
+.dev-desktop Button.icon-button,
+.dev-desktop Toggle.icon-button {
+    --dev-opacity-background: transparent;
+    --dev-opacity-background-set: 1;
+    background-color: var(--dev-opacity-background);
+    --dev-opacity-border-top: transparent;
+    --dev-opacity-border-top-set: 1;
+    border-top-color: var(--dev-opacity-border-top);
+    --dev-opacity-border-right: transparent;
+    --dev-opacity-border-right-set: 1;
+    border-right-color: var(--dev-opacity-border-right);
+    --dev-opacity-border-bottom: transparent;
+    --dev-opacity-border-bottom-set: 1;
+    border-bottom-color: var(--dev-opacity-border-bottom);
+    --dev-opacity-border-left: transparent;
+    --dev-opacity-border-left-set: 1;
+    border-left-color: var(--dev-opacity-border-left);
+}
+
+.dev-desktop Button.icon-button:hover:enabled,
+.dev-desktop Toggle.icon-button:hover:enabled {
+    --dev-opacity-background: var(--icon-button-hover-background);
+    --dev-opacity-border-top: var(--icon-button-hover-border);
+    --dev-opacity-border-right: var(--icon-button-hover-border);
+    --dev-opacity-border-bottom: var(--icon-button-hover-border);
+    --dev-opacity-border-left: var(--icon-button-hover-border);
+    color: var(--icon-button-hover-text);
+}
+
+.dev-desktop Button.icon-button.selected:enabled,
+.dev-desktop Button.icon-button.selected:hover:enabled,
+.dev-desktop Toggle.icon-button:checked:enabled,
+.dev-desktop Toggle.icon-button:checked:hover:enabled {
+    --dev-opacity-background: var(--icon-button-selected-background);
+    --dev-opacity-border-top: var(--icon-button-selected-border);
+    --dev-opacity-border-right: var(--icon-button-selected-border);
+    --dev-opacity-border-bottom: var(--icon-button-selected-border);
+    --dev-opacity-border-left: var(--icon-button-selected-border);
+    color: var(--icon-button-selected-text);
+}
+
+.dev-desktop Button.icon-button:active:enabled,
+.dev-desktop Button.icon-button:hover:active:enabled,
+.dev-desktop Button.icon-button.selected:active:enabled,
+.dev-desktop Button.icon-button.selected:hover:active:enabled,
+.dev-desktop Toggle.icon-button:active:enabled,
+.dev-desktop Toggle.icon-button:hover:active:enabled,
+.dev-desktop Toggle.icon-button:checked:active:enabled,
+.dev-desktop Toggle.icon-button:checked:hover:active:enabled {
+    --dev-opacity-background: var(--icon-button-pressed-background);
+    --dev-opacity-border-top: var(--icon-button-pressed-border);
+    --dev-opacity-border-right: var(--icon-button-pressed-border);
+    --dev-opacity-border-bottom: var(--icon-button-pressed-border);
+    --dev-opacity-border-left: var(--icon-button-pressed-border);
+    color: var(--icon-button-pressed-text);
+}
+
+.dev-desktop Button.icon-button:disabled,
+.dev-desktop Toggle.icon-button:disabled {
+    --dev-opacity-background: transparent;
+    --dev-opacity-border-top: transparent;
+    --dev-opacity-border-right: transparent;
+    --dev-opacity-border-bottom: transparent;
+    --dev-opacity-border-left: transparent;
+    color: var(--dev-muted);
+}
+
 /* 浮标内的设置入口缩小显示, 右上锚点和悬停反馈保持不变. */
 Button.floating-settings-button.icon-control {
     top: 6px;
@@ -513,6 +581,11 @@ Button.floating-settings-button.icon-control {
 
 .dev-desktop Toggle.icon-control .unity-toggle__text {
     margin: 0;
+}
+
+/* 边界箭头固定在裁切区域内, 按下仅改变配色. */
+.dev-desktop Button.console-details-toggle {
+    translate: 0 0;
 }
 
 .dev-desktop .console-columns {
@@ -859,4 +932,72 @@ Button.floating-settings-button.icon-control {
     max-height: 100%;
     margin-top: 0;
     margin-bottom: 0;
+}
+
+/* 控制台底部的字号滑块复用设置页滑块, 提示区不足时省略文字. */
+.dev-desktop .console-bottom-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+    min-height: var(--control-height);
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+.dev-desktop .console-bottom-bar > .input-hint {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-right: 12px;
+}
+
+.dev-desktop .console-font-size {
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 0;
+    flex-shrink: 0;
+    width: 190px;
+    min-width: 190px;
+    height: var(--control-height);
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+}
+
+.dev-desktop .console-font-size > .unity-base-field__label {
+    display: none;
+}
+
+.dev-desktop .console-font-size > .unity-base-slider__input {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+.console-font-size-ticks {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 20px;
+    height: 4px;
+}
+
+.console-font-size-tick {
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: 3px;
+    margin-left: -1px;
+    --dev-opacity-background: var(--dev-muted);
+    --dev-opacity-background-set: 1;
+    background-color: var(--dev-opacity-background);
+}
+
+.console-font-size-tick.is-default {
+    top: -2px;
+    height: 5px;
+    --dev-opacity-background: var(--dev-text);
 }

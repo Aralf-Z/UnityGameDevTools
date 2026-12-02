@@ -52,6 +52,7 @@ namespace Sanmon.SurvivorDemo
         {
             if (!_initialized || !CanContinueGame) return;
 
+            var wasSuspended = IsInMainMenu || IsPaused;
             IsInMainMenu = false;
             IsPaused = false;
             _isSettingsOpen = false;
@@ -59,6 +60,7 @@ namespace Sanmon.SurvivorDemo
             _leaderboardScreen?.Hide();
             ApplyTimeScale();
             RefreshHud(true);
+            if (wasSuspended) LogInfo("[系统] 继续游戏");
         }
 
         /// <summary> 冻结当前对局并返回主菜单, 可通过继续游戏恢复. </summary>
@@ -66,6 +68,7 @@ namespace Sanmon.SurvivorDemo
         {
             if (!_initialized) return;
 
+            var wasInMainMenu = IsInMainMenu;
             IsInMainMenu = true;
             IsPaused = false;
             _isSettingsOpen = false;
@@ -74,6 +77,7 @@ namespace Sanmon.SurvivorDemo
             _toastUntil = 0;
             ApplyTimeScale();
             RefreshHud(true);
+            if (!wasInMainMenu) LogInfo("[系统] 返回主菜单");
         }
 
         private void BuildMenus(VisualElement root)
@@ -101,8 +105,10 @@ namespace Sanmon.SurvivorDemo
             _modal = MenuOverlay(root, "pauseOrEndScreen", 0.88f);
             var dialog = MenuDialog(_modal);
             _modalTitle = Text(dialog, string.Empty, 38, Palette.Player);
+            _modalTitle.style.flexShrink = 0;
             _modalDescription = Text(dialog, string.Empty, 18, Palette.Text);
             _modalDescription.style.whiteSpace = WhiteSpace.Normal;
+            _modalDescription.style.flexShrink = 0;
             _modalDescription.style.marginTop = _modalDescription.style.marginBottom = 16;
             _resume = MenuButton(dialog, "继续游戏", "resumeGame", () => SetPaused(false));
             _openGameDevTools = MenuButton(dialog, "打开开发工具", "openPauseGameDevTools", OpenGameDevTools);
@@ -225,6 +231,8 @@ namespace Sanmon.SurvivorDemo
             _openGameDevTools.style.display = HasEnded ? DisplayStyle.None : DisplayStyle.Flex;
             // 对局结束后才展示结算文案.
             _modalTitle.style.display = _modalDescription.style.display = HasEnded ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!HasEnded) return;
+
             _modalTitle.text = HasWon ? "SURVIVED" : "RUN ENDED";
             _modalTitle.style.color = HasWon ? Palette.Player : Palette.Enemy;
             _modalDescription.text = "积分 " + Stats.Score.ToString("N0") + " · 生存 " + LeaderboardScreen.FormatDuration(Stats.Elapsed) + "\n击杀 " + Stats.Kills + " · 第 " + Stats.Wave + " 波";
@@ -274,6 +282,7 @@ namespace Sanmon.SurvivorDemo
         private void QuitGame()
         {
             RecordCurrentRun();
+            LogInfo("[系统] 退出游戏");
             PlayerPrefs.Save();
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;

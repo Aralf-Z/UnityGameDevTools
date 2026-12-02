@@ -42,6 +42,7 @@ namespace Sanmon.SurvivorDemo
             Stats.HealthRegenerationPerSecond = _levels.HealthRegenerationAtLevel(level);
             Stats.BaseDamage = _levels.BaseDamageAtLevel(level);
             ClearPendingRewards();
+            LogRunState("[成长] 设置玩家等级");
         }
 
         /// <summary> 无奖励次数及技能槽位限制, 重复获取不会覆盖改造或冷却. </summary>
@@ -168,6 +169,7 @@ namespace Sanmon.SurvivorDemo
             EnsureRewardChoices();
             ApplyTimeScale();
             RefreshHud(true);
+            LogInfo("[成长] 当前技能：" + DescribeLoadout());
         }
     }
 }

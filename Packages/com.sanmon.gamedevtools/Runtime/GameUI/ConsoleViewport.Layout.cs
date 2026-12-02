@@ -15,6 +15,8 @@ namespace Sanmon.GameDevTools.GameUI
 
         private Row _measureRow;
 
+        private int _fontSize = Config.DEFAULT_CONSOLE_FONT_SIZE;
+
         private bool _showIcons = true;
 
         private bool _showTimestamps = true;
@@ -40,6 +42,28 @@ namespace Sanmon.GameDevTools.GameUI
             }
 
             RebuildHeights();
+            _dirty = true;
+        }
+
+        /// <summary> 同步测量行和已分配池项的字号, 沿用字体测量变更的锚点恢复流程. </summary>
+        internal void SetFontSize(int size)
+        {
+            if (_fontSize == size) return;
+
+            var anchor = CaptureAnchor();
+
+            _fontSize = size;
+            _measureRow.text.style.fontSize = size;
+            foreach (var row in _pool)
+            {
+                row.text.style.fontSize = size;
+            }
+
+            if (!Following && anchor.id != 0)
+            {
+                _anchor = anchor;
+            }
+
             _dirty = true;
         }
 

@@ -217,7 +217,7 @@
     { "key": "ui.Console.consoleInputHint.text", "value": "Enter Complete / Execute  ·  ↑ ↓ History / Suggestions" },
     { "key": "ui.Console.label18.text", "value": "{ui.stack}" },
     { "key": "ui.Console.helpStack.tooltip", "value": "Stack trace help" },
-    { "key": "ui.Console.copyConsoleLogStack.text", "value": "📄 Copy stack trace" },
+    { "key": "ui.Console.copyConsoleLogStack.text", "value": "{icon.copy} Copy stack trace" },
     { "key": "ui.Console.label22.text", "value": "Stack trace" },
     { "key": "ui.Macro.label1.text", "value": "{ui.macroLibrary}" },
     { "key": "ui.Macro.helpMacroLibrary.tooltip", "value": "{ui.macroLibrary} help" },
@@ -229,7 +229,6 @@
     { "key": "ui.Macro.macroDescription.label", "value": "Description" },
     { "key": "ui.Macro.label10.text", "value": "Command body ({Config_MAX_MACRO_BODY_LINES} lines maximum)" },
     { "key": "ui.Macro.toggleMacroHelp.text", "value": "Syntax reference" },
-    { "key": "ui.Macro.formatMacro.text", "value": "Format" },
     { "key": "ui.Macro.helpMacroEditor.tooltip", "value": "{ui.macroEditor} help" },
     { "key": "ui.Macro.macroBody.tooltip", "value": "Up to {Config_MAX_MACRO_BODY_LINES} lines, including blank lines and comments; longer drafts cannot be saved or run" },
     { "key": "ui.Macro.macroDiagnostics.tooltip", "value": "Click to locate the first error" },
@@ -348,6 +347,7 @@
     { "key": "icon.expand", "value": "expand" },
     { "key": "icon.pin", "value": "pin" },
     { "key": "icon.copy", "value": "copy" },
+    { "key": "icon.clear", "value": "clear" },
     { "key": "icon.dragHandle", "value": "dragHandle" },
     { "key": "icon.moreVertical", "value": "moreVertical" },
     { "key": "icon.shortcut", "value": "shortcut" },
@@ -382,6 +382,7 @@
     { "key": "ui.TagFilter.current", "value": "Current tag: {tag}" },
     { "key": "ui.MacroGrid.macroGridSearch.tooltip", "value": "Search macro name / description / body" },
     { "key": "ui.TagFilter.pageTooltip", "value": "Page {page} / {pages}, {count} tags" },
-    { "key": "ui.TagFilter.pageInfo", "value": "Page {page} / {pages}" }
+    { "key": "ui.TagFilter.pageInfo", "value": "Page {page} / {pages}" },
+    { "key": "console.fontSize.tooltip", "value": "Current text size: {value}. Range {min}–{max}, default {default}, one point per tick. The longer center tick marks the default." }
   ]
 }

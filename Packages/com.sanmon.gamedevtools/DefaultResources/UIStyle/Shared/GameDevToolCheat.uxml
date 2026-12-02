@@ -7,7 +7,7 @@
             <ui:VisualElement name="commandTags" class="command-tags" />
             <ui:VisualElement name="commandSearchGroup">
                 <ui:TextField name="commandSearch" tooltip="@loc:ui.Cheat.commandSearch.tooltip" class="command-search tag-search-input" />
-                <ui:Button name="commandSearchHistory" text="@loc:icon.log" tooltip="@loc:ui.Cheat.commandSearchHistory.tooltip" class="search-history-button" />
+                <ui:Button name="commandSearchHistory" text="@loc:icon.log" tooltip="@loc:ui.Cheat.commandSearchHistory.tooltip" class="icon-button search-history-button" />
                 <ui:VisualElement class="preset-slider-spacing" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
@@ -15,7 +15,7 @@
             <ui:VisualElement name="commandsColumn" class="commands-column">
                 <ui:VisualElement class="help-heading">
                     <ui:Label name="commandCount" text="" class="section-title" />
-                    <ui:Button name="helpCheatCommands" text="@loc:icon.help" tooltip="@loc:ui.Cheat.helpCheatCommands.tooltip" class="help-button" />
+                    <ui:Button name="helpCheatCommands" text="@loc:icon.help" tooltip="@loc:ui.Cheat.helpCheatCommands.tooltip" class="icon-button help-button" />
                 </ui:VisualElement>
                 <ui:Button name="showMacros" text="@loc:ui.Cheat.showMacros.text" class="command-button fixed-macro-entry" />
                 <ui:ListView name="commandList" class="command-list" fixed-item-height="46" />
@@ -24,7 +24,7 @@
             <ui:VisualElement class="details-column">
                 <ui:VisualElement class="help-heading">
                     <ui:Label name="commandDescription" text="" class="command-description" />
-                    <ui:Button name="helpCheatDetails" text="@loc:icon.help" tooltip="@loc:ui.Cheat.helpCheatDetails.tooltip" class="help-button" />
+                    <ui:Button name="helpCheatDetails" text="@loc:icon.help" tooltip="@loc:ui.Cheat.helpCheatDetails.tooltip" class="icon-button help-button" />
                 </ui:VisualElement>
                 <ui:Instance template="macroGridTemplate" name="macroGridHost" class="macro-grid-host" />
                 <ui:VisualElement name="presetsBox" class="presets-box is-hidden">
@@ -32,7 +32,7 @@
                         <ui:VisualElement name="presetTags" />
                         <ui:VisualElement name="presetSearchGroup">
                             <ui:TextField name="presetSearch" tooltip="@loc:ui.Cheat.presetSearch.tooltip" class="preset-search tag-search-input" />
-                            <ui:Button name="presetSearchHistory" text="@loc:icon.log" tooltip="@loc:ui.Cheat.presetSearchHistory.tooltip" class="search-history-button" />
+                            <ui:Button name="presetSearchHistory" text="@loc:icon.log" tooltip="@loc:ui.Cheat.presetSearchHistory.tooltip" class="icon-button search-history-button" />
                             <dev:SnappingSliderInt name="presetButtonSize" tooltip="@loc:ui.Cheat.presetButtonSize.tooltip" class="preset-size-slider dev-horizontal-slider" />
                         </ui:VisualElement>
                     </ui:VisualElement>

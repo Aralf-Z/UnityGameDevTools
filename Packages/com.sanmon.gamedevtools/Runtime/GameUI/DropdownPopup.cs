@@ -109,6 +109,10 @@ namespace Sanmon.GameDevTools.GameUI
             _root = View.GetOverlayRoot(_trigger);
             _root.RegisterCallback<GeometryChangedEvent>(OnGeometryChanged);
             _root.Add(_host);
+            if (_trigger.ClassListContains("icon-button"))
+            {
+                _trigger.AddToClassList("selected");
+            }
             Application.focusChanged += OnFocusChanged;
             UpdateBounds();
             _scroll.scrollOffset = Vector2.zero;
@@ -128,6 +132,10 @@ namespace Sanmon.GameDevTools.GameUI
             _textUpdate.Pause();
             _text.Dispose();
             _host.RemoveFromHierarchy();
+            if (_trigger.ClassListContains("icon-button"))
+            {
+                _trigger.RemoveFromClassList("selected");
+            }
             _scroll.Clear();
             if (restoreFocus && _focusTarget.panel != null)
             {

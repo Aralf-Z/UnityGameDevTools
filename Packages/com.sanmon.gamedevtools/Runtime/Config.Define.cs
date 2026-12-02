@@ -105,6 +105,13 @@ namespace Sanmon.GameDevTools
         /// <summary> 宏循环次数上限. </summary>
         public const int MAX_MACRO_REPEAT_COUNT = 128;
 
+        /// <summary> 控制台日志和堆栈正文的默认逻辑字号. </summary>
+        public const int DEFAULT_CONSOLE_FONT_SIZE = 15;
+
+        public const int MIN_CONSOLE_FONT_SIZE = DEFAULT_CONSOLE_FONT_SIZE - 3;
+
+        public const int MAX_CONSOLE_FONT_SIZE = DEFAULT_CONSOLE_FONT_SIZE + 3;
+
         /// <summary> 控制台初始逻辑日志范围. </summary>
         public const int CONSOLE_RECENT_LOG_COUNT = 100;
 

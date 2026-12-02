@@ -23,6 +23,7 @@ namespace Sanmon.SurvivorDemo
             var enemiesChanged = ApplyEnemyCatalog(enemies);
             if (enemiesChanged || skillsChanged) RefreshEnemyAbilities(previous);
             _enemySkillConfigurationJson = skillJson;
+            if (skillsChanged) LogInfo("[配置] 怪物技能配置已更新");
             return changed || enemiesChanged || skillsChanged;
         }
 
@@ -56,6 +57,7 @@ namespace Sanmon.SurvivorDemo
             _enemySkills = next;
             _enemySkillConfigurationJson = canonicalJson;
             RefreshEnemyAbilities(previous);
+            LogInfo("[配置] 怪物技能配置已更新");
             return true;
         }
 
@@ -76,6 +78,7 @@ namespace Sanmon.SurvivorDemo
             else _nextSpawn = RescaleDeadline(_nextSpawn, oldInterval, next.SpawnIntervalAt(Stats.Elapsed));
             _waveConfigurationJson = canonicalJson;
             RefreshHud(true);
+            LogInfo("[配置] 波次配置已更新");
             return true;
         }
 
@@ -111,6 +114,7 @@ namespace Sanmon.SurvivorDemo
             _enemyCatalog = next;
             _enemyConfigurationJson = canonicalJson;
             RefreshPresetIconColors();
+            LogInfo("[配置] 敌人配置已更新");
             return true;
         }
     }

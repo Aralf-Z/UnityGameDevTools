@@ -15,6 +15,17 @@
     --dev-text: #1a1a2e;
     --dev-muted: #4f5062;
     --dev-accent: #4ea8de;
+
+    /* 清单内纯 Icon 按钮的统一状态配色. */
+    --icon-button-hover-background: #c39312;
+    --icon-button-hover-border: #1a1a2e;
+    --icon-button-hover-text: #1a1a2e;
+    --icon-button-selected-background: #3e8abb;
+    --icon-button-selected-border: #1a1a2e;
+    --icon-button-selected-text: #1a1a2e;
+    --icon-button-pressed-background: #27965a;
+    --icon-button-pressed-border: #1a1a2e;
+    --icon-button-pressed-text: #1a1a2e;
     --menu-hover-background: var(--cel-yellow);
     --menu-hover-text: var(--cel-ink);
     --menu-hover-border: var(--cel-ink);
@@ -144,7 +155,7 @@ Button {
     -unity-font-style: bold;
 }
 
-Button:hover {
+Button:hover{
     --dev-opacity-background: var(--cel-yellow);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
@@ -163,7 +174,7 @@ Button:hover {
     color: var(--cel-ink);
 }
 
-Button:active {
+Button:active{
     --dev-opacity-background: var(--cel-green);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
@@ -183,7 +194,7 @@ Button:active {
     translate: 1px 1px;
 }
 
-Button.selected {
+Button.selected{
     --dev-opacity-background: var(--cel-yellow);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
@@ -757,7 +768,7 @@ Button:disabled .preset-name {
     background-color: var(--dev-opacity-background);
 }
 
-.console-display-toggle:hover {
+.console-display-toggle:hover{
     --dev-opacity-background: var(--cel-yellow);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
@@ -775,7 +786,7 @@ Button:disabled .preset-name {
     border-left-color: var(--dev-opacity-border-left);
 }
 
-.console-display-toggle:checked {
+.console-display-toggle:checked{
     --dev-opacity-background: var(--cel-blue);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
@@ -793,7 +804,7 @@ Button:disabled .preset-name {
     border-left-color: var(--dev-opacity-border-left);
 }
 
-.console-display-toggle:checked:hover {
+.console-display-toggle:checked:hover{
     --dev-opacity-background: var(--cel-green);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
@@ -1190,7 +1201,7 @@ Button:disabled .preset-name {
     border-width: 0;
 }
 
-.floating-settings-button:hover {
+.floating-settings-button:hover{
     --dev-opacity-background: var(--cel-green);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);

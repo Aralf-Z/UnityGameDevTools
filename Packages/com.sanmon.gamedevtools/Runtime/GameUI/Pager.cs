@@ -134,6 +134,7 @@ namespace Sanmon.GameDevTools.GameUI
             var button = new Button(click) { name = key, enableRichText = false };
 
             button.AddToClassList("unified-page-button");
+            button.AddToClassList("icon-button");
             return button;
         }
 

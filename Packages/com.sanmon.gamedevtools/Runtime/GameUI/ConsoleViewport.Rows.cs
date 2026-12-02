@@ -311,6 +311,7 @@ namespace Sanmon.GameDevTools.GameUI
 
             body.AddToClassList("console-log-body");
             row.text = View.Require<Label>(body, "itemText");
+            row.text.style.fontSize = _fontSize;
             row.count.AddToClassList("console-log-count");
             row.root.Add(row.marker);
             row.root.Add(body);

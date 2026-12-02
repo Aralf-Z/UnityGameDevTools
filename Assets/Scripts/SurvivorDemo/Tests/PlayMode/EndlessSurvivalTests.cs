@@ -89,6 +89,73 @@ namespace Sanmon.SurvivorDemo.Tests
         }
 
         [UnityTest]
+        public IEnumerator FailedRunButtonsRemainStableAndReturnFromSubmenus()
+        {
+            StartQuietRun();
+            _arena.Stats.Score = long.MaxValue;
+            _arena.Stats.Elapsed = 90061;
+            _arena.SetHealth(0);
+            for (var i = 0; i < 5; i++) yield return null;
+
+            var modal = _root.Q("pauseOrEndScreen");
+            var buttons = new[] { "openPauseCodex", "openPauseLeaderboard", "restartGame", "returnToMainMenu" }
+                .Select(name => modal.Q<Button>(name)).ToArray();
+            var bounds = buttons.Select(button => button.worldBound).ToArray();
+            for (var frame = 0; frame < 60; frame++)
+            {
+                yield return null;
+                Assert.That(modal.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+                Assert.That(_root.Q("mainMenu").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+                Assert.That(_root.Q("survivorRewardScreen").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+                Assert.That(modal.Q("resumeGame").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+                Assert.That(modal.Q("openPauseGameDevTools").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+                for (var i = 0; i < buttons.Length; i++)
+                {
+                    Assert.That(buttons[i].resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+                    Assert.That(buttons[i].worldBound, Is.EqualTo(bounds[i]), buttons[i].name + " moved on frame " + frame);
+                    Assert.That(bounds[i].height, Is.GreaterThan(0));
+                }
+            }
+
+            Click(modal.Q<Button>("openPauseCodex"));
+            yield return null;
+            Assert.That(modal.resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+            _arena.CloseCodex();
+            yield return null;
+            Assert.That(modal.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+            Click(modal.Q<Button>("openPauseLeaderboard"));
+            yield return null;
+            Assert.That(modal.resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+            _arena.CloseLeaderboard();
+            yield return null;
+            Assert.That(modal.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+            Click(modal.Q<Button>("restartGame"));
+            yield return null;
+            Assert.That(_arena.HasEnded, Is.False);
+            Assert.That(modal.resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+        }
+
+        [UnityTest]
+        public IEnumerator ReviveImmediatelyClosesEndMenuAndRestoresPauseButtons()
+        {
+            StartQuietRun();
+            _arena.SetHealth(0);
+            yield return null;
+            var modal = _root.Q("pauseOrEndScreen");
+            Assert.That(modal.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+
+            _arena.Revive();
+            Assert.That(modal.style.display.value, Is.EqualTo(DisplayStyle.None));
+            Assert.That(_arena.Stats.Health, Is.EqualTo(_arena.Stats.MaxHealth));
+            Assert.That(Time.timeScale, Is.GreaterThan(0));
+            _arena.SetPaused(true);
+            yield return null;
+            Assert.That(modal.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+            Assert.That(modal.Q("resumeGame").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+            Assert.That(modal.Q("openPauseGameDevTools").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+        }
+
+        [UnityTest]
         public IEnumerator CombatTextMergesHitsAndReusesBoundedPool()
         {
             StartQuietRun();

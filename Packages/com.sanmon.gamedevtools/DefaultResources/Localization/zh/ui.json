@@ -217,7 +217,7 @@
     { "key": "ui.Console.consoleInputHint.text", "value": "Enter 补全 / 执行  |  ↑ ↓ 历史 / 候选" },
     { "key": "ui.Console.label18.text", "value": "{ui.stack}" },
     { "key": "ui.Console.helpStack.tooltip", "value": "查看堆栈栏说明" },
-    { "key": "ui.Console.copyConsoleLogStack.text", "value": "📄 复制堆栈" },
+    { "key": "ui.Console.copyConsoleLogStack.text", "value": "{icon.copy} 复制堆栈" },
     { "key": "ui.Console.label22.text", "value": "堆栈" },
     { "key": "ui.Macro.label1.text", "value": "{ui.macroLibrary}" },
     { "key": "ui.Macro.helpMacroLibrary.tooltip", "value": "查看{ui.macroLibrary}说明" },
@@ -229,7 +229,6 @@
     { "key": "ui.Macro.macroDescription.label", "value": "描述" },
     { "key": "ui.Macro.label10.text", "value": "正文 (最多 {Config_MAX_MACRO_BODY_LINES} 行)" },
     { "key": "ui.Macro.toggleMacroHelp.text", "value": "语法说明" },
-    { "key": "ui.Macro.formatMacro.text", "value": "格式化" },
     { "key": "ui.Macro.helpMacroEditor.tooltip", "value": "查看{ui.macroEditor}说明" },
     { "key": "ui.Macro.macroBody.tooltip", "value": "正文最多 {Config_MAX_MACRO_BODY_LINES} 行, 空行和注释也计入; 超限草稿不能保存或运行" },
     { "key": "ui.Macro.macroDiagnostics.tooltip", "value": "点击定位首个错误" },
@@ -348,6 +347,7 @@
     { "key": "icon.expand", "value": "expand" },
     { "key": "icon.pin", "value": "pin" },
     { "key": "icon.copy", "value": "copy" },
+    { "key": "icon.clear", "value": "clear" },
     { "key": "icon.dragHandle", "value": "dragHandle" },
     { "key": "icon.moreVertical", "value": "moreVertical" },
     { "key": "icon.shortcut", "value": "shortcut" },
@@ -382,6 +382,7 @@
     { "key": "ui.TagFilter.current", "value": "当前标签: {tag}" },
     { "key": "ui.MacroGrid.macroGridSearch.tooltip", "value": "搜索宏名称 / 描述 / 正文" },
     { "key": "ui.TagFilter.pageTooltip", "value": "第 {page} / {pages} 页, 共 {count} 个标签" },
-    { "key": "ui.TagFilter.pageInfo", "value": "第 {page} 页 / 共 {pages} 页" }
+    { "key": "ui.TagFilter.pageInfo", "value": "第 {page} 页 / 共 {pages} 页" },
+    { "key": "console.fontSize.tooltip", "value": "当前字号 {value}；范围 {min}–{max}，默认 {default}，每格 1 号。中间长刻度为默认字号。" }
   ]
 }

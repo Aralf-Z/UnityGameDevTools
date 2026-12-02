@@ -98,6 +98,7 @@ namespace Sanmon.SurvivorDemo
             PlayTone(2);
             ApplyTimeScale();
             RefreshHud(true);
+            LogInfo($"[成长] 升至{Stats.Level}级，累计经验{Stats.Experience}");
         }
 
         private void EnsureRewardChoices()
@@ -150,6 +151,8 @@ namespace Sanmon.SurvivorDemo
         {
             if (!IsChoosingReward || index < 0 || index >= _rewardChoices.Count) return false;
             var choice = _rewardChoices[index];
+            var rewardName = SkillName(choice.skill);
+            if (choice.kind == RewardKind.Modification) rewardName += " / " + _skills.Get(choice.skill).modifications[choice.modificationIndex].displayName;
             var previousStats = SnapshotSkillStats();
             if (choice.kind == RewardKind.Skill)
             {
@@ -169,6 +172,10 @@ namespace Sanmon.SurvivorDemo
             EnsureRewardChoices();
             ApplyTimeScale();
             RefreshHud(true);
+            var kind = choice.kind == RewardKind.Skill
+                ? "获得技能"
+                : "获得改造";
+            LogInfo($"[成长] {kind}：{rewardName}");
             return true;
         }
 
@@ -197,6 +204,7 @@ namespace Sanmon.SurvivorDemo
             EnsureRewardChoices();
             ApplyTimeScale();
             RefreshHud(true);
+            LogInfo($"[成长] 设置技能：{DescribeSkill(skill)}，等级{SkillLevel(skill)}");
         }
     }
 }

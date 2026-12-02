@@ -11,6 +11,17 @@
     --dev-text: #f1d5d8;
     --dev-muted: #a7808c;
     --dev-accent: #1d3038;
+
+    /* 清单内纯 Icon 按钮的统一状态配色. */
+    --icon-button-hover-background: #512c3d;
+    --icon-button-hover-border: #ff5a6b;
+    --icon-button-hover-text: #ffd7da;
+    --icon-button-selected-background: #285364;
+    --icon-button-selected-border: #69f2ed;
+    --icon-button-selected-text: #bafffc;
+    --icon-button-pressed-background: #7a4054;
+    --icon-button-pressed-border: #fcee0a;
+    --icon-button-pressed-text: #fff3a3;
     --theme-accent: #69f2ed;
     --menu-hover-background: var(--dev-accent);
     --menu-hover-text: var(--dev-text);
@@ -111,7 +122,7 @@ Button {
     border-radius: 0px;
 }
 
-Button:hover {
+Button:hover{
     --dev-opacity-background: var(--dev-accent);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
@@ -130,7 +141,7 @@ Button:hover {
     color: var(--dev-text);
 }
 
-Button:active, Button.selected {
+Button:active, Button.selected{
     --dev-opacity-background: var(--dev-accent);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
@@ -456,6 +467,11 @@ Button.help-button {
     border-radius: 0px;
 }
 
+/* 悬停详情保留普通边框, 不叠加窗口装饰纹理. */
+.command-hover-details > .texture-dialog-frame {
+    display: none;
+}
+
 .pinned-drag-preview {
     --dev-opacity-background: var(--dev-surface);
     --dev-opacity-background-set: 1;
@@ -585,7 +601,10 @@ Button.help-button {
     border-radius: 0px;
 }
 
-.console-display-toggle:hover {
+.console-display-toggle:hover{
+    --dev-opacity-background: var(--dev-accent);
+    --dev-opacity-background-set: 1;
+    background-color: var(--dev-opacity-background);
     --dev-opacity-border-top: var(--theme-accent);
     --dev-opacity-border-top-set: 1;
     border-top-color: var(--dev-opacity-border-top);
@@ -600,7 +619,7 @@ Button.help-button {
     border-left-color: var(--dev-opacity-border-left);
 }
 
-.console-display-toggle:checked {
+.console-display-toggle:checked{
     --dev-opacity-background: var(--dev-accent);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
@@ -1022,7 +1041,7 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
 }
 
 
-.floating-settings-button:hover {
+.floating-settings-button:hover{
     --dev-opacity-background: var(--dev-accent);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
@@ -1169,7 +1188,7 @@ Button {
     color: var(--cp-red);
 }
 
-Button:hover, Button:focus {
+Button:hover, Button:focus{
     --dev-opacity-background: #2b1722;
     --dev-opacity-border-top: var(--cp-red);
     --dev-opacity-border-right: var(--cp-red);
@@ -1178,7 +1197,7 @@ Button:hover, Button:focus {
     color: #ffd7da;
 }
 
-Button:active, Button.selected, Button.selected:hover, Button.command-button-selected, Button.search-history-hovered, Button.help-tree-entry.selected {
+Button:active, Button.selected, Button.selected:hover, Button.command-button-selected, Button.search-history-hovered, Button.help-tree-entry.selected{
     --dev-opacity-background: #123039;
     --dev-opacity-border-top: var(--cp-cyan);
     --dev-opacity-border-right: var(--cp-cyan);

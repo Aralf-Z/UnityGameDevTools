@@ -48,6 +48,9 @@ namespace Sanmon.GameDevTools
 
         public bool consoleCollapseLogs;
 
+        /// <summary> 日志及堆栈正文的逻辑字号. </summary>
+        public int consoleFontSize;
+
         public int cheatLogLineCount;
 
         public int cheatSearchHistoryCapacity;
@@ -107,6 +110,7 @@ namespace Sanmon.GameDevTools
             recordFailedCommand = true;
             outputVmExceptionStack = false;
             consoleCollapseLogs = false;
+            consoleFontSize = Config.DEFAULT_CONSOLE_FONT_SIZE;
             cheatLogLineCount = Config.DEFAULT_CHEAT_LOG_COUNT;
             cheatSearchHistoryCapacity = Config.DEFAULT_CHEAT_SEARCH_HISTORY_CAPACITY;
             cheatSearchHistory = new List<string>();

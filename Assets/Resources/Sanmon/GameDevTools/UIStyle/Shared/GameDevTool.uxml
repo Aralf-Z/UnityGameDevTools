@@ -24,10 +24,10 @@
                             <dev:HeaderPattern class="window-header-pattern" picking-mode="Ignore" />
                         </ui:VisualElement>
                         <ui:VisualElement class="window-controls" picking-mode="Ignore">
-                            <ui:Button name="helpWindow" text="@loc:icon.help" tooltip="@loc:ui.Window.helpWindow.tooltip" class="help-button" />
+                            <ui:Button name="helpWindow" text="@loc:icon.help" tooltip="@loc:ui.Window.helpWindow.tooltip" class="icon-button help-button" />
                             <ui:VisualElement class="help-control-separator" picking-mode="Ignore" />
-                            <ui:Button name="minimizeWindow" text="@loc:icon.minimize" tooltip="@loc:ui.Window.minimizeWindow.tooltip" class="window-button window-control-button" />
-                            <ui:Button name="closeWindow" text="@loc:icon.close" tooltip="@loc:ui.Window.closeWindow.tooltip" class="window-button window-control-button" />
+                            <ui:Button name="minimizeWindow" text="@loc:icon.minimize" tooltip="@loc:ui.Window.minimizeWindow.tooltip" class="icon-button window-button window-control-button" />
+                            <ui:Button name="closeWindow" text="@loc:icon.close" tooltip="@loc:ui.Window.closeWindow.tooltip" class="icon-button window-button window-control-button" />
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:VisualElement name="windowBody" class="window-body">

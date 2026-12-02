@@ -35,6 +35,7 @@ namespace Sanmon.SurvivorDemo
             _skillConfigurationJson = canonicalJson;
             ApplyTimeScale();
             RefreshHud(true);
+            LogInfo("[配置] 技能配置已更新");
             return true;
         }
 
@@ -55,6 +56,7 @@ namespace Sanmon.SurvivorDemo
             // 已发放的选择次数保留, 修改后的奖励配置从后续升级开始使用.
             AddExperience(0);
             RefreshHud(true);
+            LogInfo("[配置] 等级配置已更新");
             return true;
         }
 

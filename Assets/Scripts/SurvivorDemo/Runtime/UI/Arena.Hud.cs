@@ -279,7 +279,8 @@ namespace Sanmon.SurvivorDemo
             _gameHud.style.display = IsInMainMenu ? DisplayStyle.None : DisplayStyle.Flex;
             RefreshLowHealthWarning();
             RefreshRewardHud();
-            RefreshMenus();
+            // 菜单只在状态变化时刷新, 避免结算界面的显示状态和文字每帧参与布局更新.
+            if (immediate) RefreshMenus();
         }
 
         private void BuildLowHealthWarning(VisualElement parent)

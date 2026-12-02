@@ -139,8 +139,6 @@ namespace Sanmon.GameDevTools.Extension
 
         public List<MacroDiagnostic> Validate(Macro macro) => _compiler.Compile(macro, out _);
 
-        public string Format(string body) => string.Join("\n", (body ?? string.Empty).Replace("\r\n", "\n").Split('\n').Select(MacroText.FormatLine));
-
         /// <summary> 保存有效自定义宏, 改名不会改变持久化标识. </summary>
         public bool Save(Macro value, out string error)
         {
