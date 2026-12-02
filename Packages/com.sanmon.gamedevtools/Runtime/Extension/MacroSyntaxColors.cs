@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using Sanmon.GameDevTools.GameUI;
 
 namespace Sanmon.GameDevTools.Extension
 {
@@ -17,9 +16,6 @@ namespace Sanmon.GameDevTools.Extension
 
         internal static readonly string[] palette =
         { defaultWait, defaultRepeat, "#DCDCAA", "#CE9178", "#C586C0", text };
-
-        internal static string[] names => new[]
-        { Localization.Get("macro.color.lightBlue"), Localization.Get("macro.color.lightGreen"), Localization.Get("macro.color.lightYellow"), Localization.Get("macro.color.orange"), Localization.Get("macro.color.purple"), Localization.Get("macro.color.white") };
 
         internal static string Normalize(string value, string fallback) => palette.FirstOrDefault(color => string.Equals(color, value, StringComparison.OrdinalIgnoreCase)) ?? fallback;
     }

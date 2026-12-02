@@ -11,6 +11,6 @@
             <ui:Toggle name="floatingFrameTimeGraphToggle" label="@loc:floating.frameMonitor.graph" />
         </ui:VisualElement>
     </ui:VisualElement>
-    <dev:SnappingSliderInt name="floatingFrameTimeBaseline" label="@loc:floating.frameMonitor.baseline" tooltip="@loc:floating.frameMonitor.baseline.tooltip" class="setting-row floating-setting-slider dev-horizontal-slider" />
+    <dev:SnappingSliderInt name="floatingFrameTimeBaseline" label="@loc:floating.frameMonitor.baseline" class="setting-row floating-setting-slider dev-horizontal-slider" />
     <dev:SnappingSliderInt name="floatingMonitorBackgroundOpacity" label="@loc:floating.frameMonitor.backgroundOpacity" class="setting-row floating-setting-slider dev-horizontal-slider" />
 </ui:UXML>

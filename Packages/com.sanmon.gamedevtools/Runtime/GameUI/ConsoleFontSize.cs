@@ -53,8 +53,6 @@ namespace Sanmon.GameDevTools.GameUI
                 _viewport.SetFontSize(size);
                 _stack.style.fontSize = size;
             }
-
-            _field.tooltip = Localization.Format("console.fontSize.tooltip", ("value", size), ("min", Config.MIN_CONSOLE_FONT_SIZE), ("max", Config.MAX_CONSOLE_FONT_SIZE), ("default", Config.DEFAULT_CONSOLE_FONT_SIZE));
         }
 
         internal void Save()

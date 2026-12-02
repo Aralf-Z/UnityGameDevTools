@@ -24,10 +24,10 @@
                             <dev:HeaderPattern class="window-header-pattern" picking-mode="Ignore" />
                         </ui:VisualElement>
                         <ui:VisualElement class="window-controls" picking-mode="Ignore">
-                            <ui:Button name="helpWindow" text="@loc:icon.help" tooltip="@loc:ui.Window.helpWindow.tooltip" class="icon-button help-button" />
+                            <ui:Button name="helpWindow" text="@loc:icon.help" class="icon-button help-button" />
                             <ui:VisualElement class="help-control-separator" picking-mode="Ignore" />
-                            <ui:Button name="minimizeWindow" text="@loc:icon.minimize" tooltip="@loc:ui.Window.minimizeWindow.tooltip" class="icon-button window-button window-control-button" />
-                            <ui:Button name="closeWindow" text="@loc:icon.close" tooltip="@loc:ui.Window.closeWindow.tooltip" class="icon-button window-button window-control-button" />
+                            <ui:Button name="minimizeWindow" text="@loc:icon.minimize" class="icon-button window-button window-control-button" />
+                            <ui:Button name="closeWindow" text="@loc:icon.close" class="icon-button window-button window-control-button" />
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:VisualElement name="windowBody" class="window-body">
@@ -50,7 +50,7 @@
                         <ui:Label name="shortcutHint" class="shortcut-hint" picking-mode="Ignore" />
                         <ui:Label name="version" class="version" picking-mode="Ignore" />
                     </ui:VisualElement>
-                    <ui:VisualElement name="windowResizeHandle" class="resize-handle" tooltip="@loc:ui.Window.resize.tooltip">
+                    <ui:VisualElement name="windowResizeHandle" class="resize-handle">
                         <dev:TextureElement name="windowResizeImage" class="texture window-resize-image" picking-mode="Ignore" />
                     </ui:VisualElement>
                 </ui:VisualElement>
@@ -80,7 +80,7 @@
                 <ui:VisualElement class="floating-badge-mark-b" picking-mode="Ignore" />
                 <ui:Label text="@loc:floating.badgePrefix" class="floating-badge-prefix" picking-mode="Ignore" />
                 <ui:Label text="@loc:ui.Window.label13.text" class="floating-icon" picking-mode="Ignore" />
-                <ui:Button name="floatingSettingsButton" text="@loc:ui.Window.floatingSettingsButton.text" tooltip="@loc:ui.Window.floatingSettingsButton.tooltip" class="floating-settings-button icon-control" />
+                <ui:Button name="floatingSettingsButton" text="@loc:ui.Window.floatingSettingsButton.text" class="floating-settings-button icon-control" />
             </ui:VisualElement>
             <ui:VisualElement name="floatingPerformance" class="floating-performance is-hidden" picking-mode="Ignore">
                 <ui:VisualElement name="floatingFpsValues" class="floating-fps-values floating-performance-surface" picking-mode="Ignore">

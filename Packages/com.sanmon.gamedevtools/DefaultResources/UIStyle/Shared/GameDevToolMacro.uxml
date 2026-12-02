@@ -7,7 +7,7 @@
                 <ui:VisualElement name="macroLibrary" class="macro-library">
                     <ui:VisualElement class="help-heading">
                         <ui:Label text="@loc:ui.Macro.label1.text" class="section-title" />
-                        <ui:Button name="helpMacroLibrary" text="@loc:icon.help" tooltip="@loc:ui.Macro.helpMacroLibrary.tooltip" class="icon-button help-button" />
+                        <ui:Button name="helpMacroLibrary" text="@loc:icon.help" class="icon-button help-button" />
                     </ui:VisualElement>
                     <ui:VisualElement class="toolbar">
                         <ui:Button name="newMacro" text="@loc:ui.Macro.newMacro.text" />
@@ -29,7 +29,7 @@
                     <ui:VisualElement class="toolbar">
                         <ui:Label text="@loc:ui.Macro.label10.text" class="section-title" />
                         <ui:Button name="toggleMacroHelp" text="@loc:ui.Macro.toggleMacroHelp.text" class="is-hidden" />
-                        <ui:Button name="helpMacroEditor" text="@loc:icon.help" tooltip="@loc:ui.Macro.helpMacroEditor.tooltip" class="icon-button help-button" />
+                        <ui:Button name="helpMacroEditor" text="@loc:icon.help" class="icon-button help-button" />
                     </ui:VisualElement>
                     <ui:VisualElement class="macro-source-frame">
                         <ui:VisualElement class="macro-source-row">
@@ -39,12 +39,12 @@
                                 </ui:VisualElement>
                             </ui:VisualElement>
                             <ui:ScrollView name="macroSourceScroll" class="macro-source-native-scroll macro-source-scroll" mode="VerticalAndHorizontal" vertical-scroller-visibility="AlwaysVisible" horizontal-scroller-visibility="Auto">
-                                <ui:TextField name="macroBody" multiline="true" tooltip="@loc:ui.Macro.macroBody.tooltip" class="macro-source" />
+                                <ui:TextField name="macroBody" multiline="true" class="macro-source" />
                             </ui:ScrollView>
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" class="macro-diagnostics-scroll">
-                        <ui:Label name="macroDiagnostics" text="" class="wrap macro-diagnostics" tooltip="@loc:ui.Macro.macroDiagnostics.tooltip" />
+                        <ui:Label name="macroDiagnostics" text="" class="wrap macro-diagnostics" />
                     </ui:ScrollView>
                     <ui:VisualElement class="macro-actions">
                         <ui:Button name="saveMacro" text="@loc:ui.Macro.saveMacro.text" />
@@ -59,7 +59,7 @@
                     <ui:VisualElement name="macroHelpPanel" class="macro-help">
                         <ui:VisualElement class="help-heading">
                             <ui:Label text="@loc:ui.Macro.label21.text" class="section-title" />
-                            <ui:Button name="helpMacroSyntax" text="@loc:icon.help" tooltip="@loc:ui.Macro.helpMacroSyntax.tooltip" class="icon-button help-button" />
+                            <ui:Button name="helpMacroSyntax" text="@loc:icon.help" class="icon-button help-button" />
                         </ui:VisualElement>
                         <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" class="macro-keywords-scroll">
                             <ui:VisualElement name="macroKeywords" />

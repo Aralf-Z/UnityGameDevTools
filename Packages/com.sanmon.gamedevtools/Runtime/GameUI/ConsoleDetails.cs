@@ -140,9 +140,6 @@ namespace Sanmon.GameDevTools.GameUI
                 : Localization.Get("icon.expandLeft");
 
             MixedText.SetText(_toggle, toggle);
-            _toggle.tooltip = _open
-                ? Localization.Get("ui.ConsoleDetails.Tick.3")
-                : Localization.Get("ui.ConsoleDetails.Tick.4");
             _toggle.BringToFront();
             _dirty = false;
         }

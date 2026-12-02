@@ -12,7 +12,7 @@
                         <ui:Label text="@loc:ui.HelpWindow.label1.text" class="section-title dialog-title" picking-mode="Ignore" />
                     </ui:VisualElement>
                     <dev:HeaderPattern class="window-header-pattern" picking-mode="Ignore" />
-                    <ui:Button name="closeHelp" text="@loc:icon.close" tooltip="@loc:ui.HelpWindow.closeHelp.tooltip" class="icon-button window-control-button" />
+                    <ui:Button name="closeHelp" text="@loc:icon.close" class="icon-button window-control-button" />
                 </ui:VisualElement>
                 <ui:VisualElement class="help-columns">
                     <ui:ScrollView name="helpNavigation" class="help-navigation" mode="Vertical" horizontal-scroller-visibility="Hidden" />

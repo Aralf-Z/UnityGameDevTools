@@ -205,11 +205,13 @@ Style.languages 手动维护 code、name、path. 路径如 Localization/zh, 每�
 
 - 固定工具文案使用 @loc:键, 动态文案使用 Localization 的稳定键和占位符. 数字和动态名称作为参数传入, 不拼接另一份不可翻译句子.
 - 首个可加载语言包作为缺词回退. 修改文案同步维护现有语言, 不把缺词变成布局或控制流分支.
-- 不翻译命令原文、日志、堆栈、宏正文、参数值和用户输入. 原生 tooltip 显示纯文本, 不把 Icon 标记直接交给原生文字渲染.
+- 不翻译命令原文、日志、堆栈、宏正文、参数值和用户输入. 保留的宏快捷方式原生 tooltip 使用纯文本, 不把 Icon 标记直接交给原生文字渲染.
 - 新模板通过 Factory.InstantiateTemplate 接入 LocalizedBindings. 本地化后的文字发生变化时, 继续经过统一字体和图文测量流程.
 - 右键菜单的置顶、取消置顶、复制继续使用稳定键 ui.ContextMenu.Show.2、ui.ContextMenu.Show、ui.ContextMenu.Show.3, 同时维护 zh/ui.json 和 en/ui.json. 两种语言均将 Icon 标记与译文放在同一条文案中, 图标后使用两个半角空格作为间隔, 不在 C# 硬编码图标或拼接译文. 打开菜单时读取当前语言.
 
 控制台输入提示右侧的字号滑块复用 `SnappingSliderInt` 和设置页 `dev-horizontal-slider` 样式. 范围由 Config 的 `MIN_CONSOLE_FONT_SIZE` / `MAX_CONSOLE_FONT_SIZE` 定义, 默认 `DEFAULT_CONSOLE_FONT_SIZE=15`, 当前范围 12–18、步长 1, 默认位于中点; 七条刻度中的较长中间刻度表示默认值. 仅调整日志正文与堆栈正文, 不放大整套 UI 或图标. 修改时保留日志筛选、选中项和阅读锚点, 池项与测量行同步字号后按原有预算重排. 设置保存在 `settings.consoleFontSize`, 停止拖动后合并保存, 离开控制台或关闭工具时立即保存; 旧存档缺少字段时使用默认值, 越界数值载入时约束到范围内.
+
+字号滑条只显示滑条与刻度, 不显示常驻标题或悬浮提示. 普通控件不设置悬浮提示; 保留左侧命令/预设/宏悬停详情, 宏快捷槽覆盖提示及宏快捷方式相关提示.
 
 ## Icon 图文混排
 

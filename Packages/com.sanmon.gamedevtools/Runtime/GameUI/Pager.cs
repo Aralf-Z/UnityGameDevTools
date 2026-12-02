@@ -90,7 +90,7 @@ namespace Sanmon.GameDevTools.GameUI
             return (int)Math.Max(0L, Math.Min(pages - 1L, (long)page + delta));
         }
 
-        internal void SetPage(int page, int pages, string tooltip = null)
+        internal void SetPage(int page, int pages)
         {
             pages = Math.Max(1, pages);
             page = Mathf.Clamp(page, 0, pages - 1);
@@ -99,7 +99,6 @@ namespace Sanmon.GameDevTools.GameUI
             _page = page;
             _pages = pages;
             _txtPage.text = $"{page + 1} / {pages}";
-            _txtPage.tooltip = tooltip ?? Localization.Format("ui.Pager.pageInfo", ("page", page + 1), ("pages", pages));
             foreach (var button in _buttons)
             {
                 button.SetEnabled(pages > 1);
@@ -143,10 +142,8 @@ namespace Sanmon.GameDevTools.GameUI
             foreach (var button in _buttons)
             {
                 MixedText.SetText(button, Localization.Get("icon." + button.name), MixedTextMode.Control);
-                button.tooltip = Localization.Get("ui.Pager." + button.name);
             }
 
-            _inputJump.tooltip = Localization.Get(_submitWithEnter ? "ui.Pager.input" : "ui.Pager.input.pointer");
             _dirty = true;
         }
 

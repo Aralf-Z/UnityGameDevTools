@@ -50,7 +50,7 @@ namespace Sanmon.GameDevTools.GameUI
                 btnTag.style.maxHeight = rect.height;
             }
 
-            _pager.SetPage(_page, _pages.Count, Localization.Format("ui.TagFilter.pageTooltip", ("page", _page + 1), ("pages", _pages.Count), ("count", _tags.Count)));
+            _pager.SetPage(_page, _pages.Count);
         }
 
         private void ChangePage(int page)

@@ -92,11 +92,9 @@ namespace Sanmon.GameDevTools.GameUI
             var ordered = _showInputHistory ? history.Reverse() : history;
             var emptyText = Localization.Get(_showInputHistory ? "ui.InputHistoryWindow.empty" : "ui.SearchHistoryWindow.Refresh");
             var deleteText = Localization.Get("ui.SearchHistoryWindow.Refresh.2");
-            var deleteTooltip = Localization.Get(_showInputHistory ? "ui.InputHistoryWindow.delete.tooltip" : "ui.SearchHistoryWindow.Refresh.3");
 
             _title.text = Localization.Get(_showInputHistory ? "ui.inputHistory" : "ui.SearchHistoryWindow.label1.text");
             _hint.text = Localization.Get(_showInputHistory ? "ui.InputHistoryWindow.hint" : "ui.SearchHistoryWindow.label5.text");
-            _close.tooltip = Localization.Get(_showInputHistory ? "ui.InputHistoryWindow.close.tooltip" : "ui.SearchHistoryWindow.closeSearchHistoryWindow.tooltip");
             _count.text = Localization.Format("history.count", ("count", (object)history.Count), ("capacity", (object)capacity));
             if (_shown.SequenceEqual(ordered) && _entries.childCount > 0)
             {
@@ -104,7 +102,6 @@ namespace Sanmon.GameDevTools.GameUI
                     .ToList())
                 {
                     button.text = deleteText;
-                    button.tooltip = deleteTooltip;
                 }
 
                 if (history.Count == 0)
@@ -140,7 +137,7 @@ namespace Sanmon.GameDevTools.GameUI
                 label.AddToClassList("search-history-record-text");
                 label.selection.isSelectable = true;
                 var remove = new Button(() => Remove(row, displayedIndex))
-                { text = deleteText, tooltip = deleteTooltip };
+                { text = deleteText };
 
                 remove.AddToClassList("search-history-record-delete");
                 row.Add(label);

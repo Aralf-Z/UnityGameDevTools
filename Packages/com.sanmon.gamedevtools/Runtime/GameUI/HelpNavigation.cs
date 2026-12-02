@@ -51,7 +51,7 @@ namespace Sanmon.GameDevTools.GameUI
                     {
                         var featureIndex = index;
                         var button = new Button
-                        { text = section.Features[index].Title, tooltip = section.Features[index].Title };
+                        { text = section.Features[index].Title };
 
                         button.AddToClassList("help-tree-entry");
                         Action click = () => _select(topic, featureIndex);
@@ -102,7 +102,6 @@ namespace Sanmon.GameDevTools.GameUI
             foreach (var entry in _entries)
             {
                 entry.button.text = HelpContents.Get(entry.topic).Features[entry.featureIndex].Title;
-                entry.button.tooltip = entry.button.text;
             }
         }
 
@@ -149,7 +148,6 @@ namespace Sanmon.GameDevTools.GameUI
             var text = Localization.Get(foldout.value ? "icon.open" : "icon.collapsed") + " " + title;
 
             MixedText.SetFoldoutText(foldout, text);
-            foldout.tooltip = title;
         }
 
         private sealed class Entry

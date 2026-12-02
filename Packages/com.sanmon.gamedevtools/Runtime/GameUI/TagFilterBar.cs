@@ -100,7 +100,6 @@ namespace Sanmon.GameDevTools.GameUI
         internal void RefreshLanguage()
         {
             _btnAll.text = Localization.Get("ui.CheatPanel.EnsureCommands");
-            _btnAll.tooltip = _btnAll.text;
             _btnMore.text = Localization.Get("ui.TagFilter.more");
             _widths.Clear();
             _dirty = true;
@@ -182,7 +181,6 @@ namespace Sanmon.GameDevTools.GameUI
 
                 btnTag.userData = _tags[index];
                 btnTag.text = _tags[index];
-                btnTag.tooltip = _tags[index];
                 SetWidth(btnTag, Measure(_tags[index]));
             }
 
@@ -217,9 +215,6 @@ namespace Sanmon.GameDevTools.GameUI
             var hidden = SelectedTag != null && Array.IndexOf(_tags, SelectedTag) >= _visibleCount;
 
             _btnMore.EnableInClassList("selected", hidden);
-            _btnMore.tooltip = hidden
-                ? Localization.Format("ui.TagFilter.current", ("tag", SelectedTag))
-                : Localization.Get("ui.TagFilter.moreTooltip");
         }
 
         private void TogglePopup()

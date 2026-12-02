@@ -32,7 +32,7 @@ namespace Sanmon.GameDevTools.GameUI
             }
         }
 
-        /// <summary> 固定槽位改为业务数据后解除文本绑定, tooltip 可独立保留. </summary>
+        /// <summary> 固定槽位改为业务数据后解除文本绑定, 宏快捷槽的 tooltip 可独立保留. </summary>
         internal static void UnbindText(TextElement element) => _bindings.RemoveAll(binding => !binding.tooltip && binding.target.TryGetTarget(out var target) && target == element);
 
         /// <summary> 动态标题保留其初始键, 不从旧语言或省略文本推断. </summary>

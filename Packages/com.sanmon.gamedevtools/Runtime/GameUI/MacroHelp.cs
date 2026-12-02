@@ -79,7 +79,6 @@ namespace Sanmon.GameDevTools.GameUI
                     var color = MacroSyntaxColors.palette[i];
                     var button = View.Require<Button>(root, "macroColor" + i);
 
-                    button.tooltip = MacroSyntaxColors.names[i] + " " + color;
                     Action click = () => SetColor(color);
 
                     button.clicked += click;
@@ -98,18 +97,13 @@ namespace Sanmon.GameDevTools.GameUI
             }
         }
 
-        /// <summary> 更新参考文字与预选颜色名称, 保留当前关键字和编辑正文. </summary>
+        /// <summary> 更新语法参考文字, 保留当前关键字和编辑正文. </summary>
         internal void RefreshLanguage()
         {
             _entries = CreateEntries();
             for (var i = 0; i < _keywords.Count; i++)
             {
                 _keywords[i].text = _entries[i].title;
-            }
-
-            for (var i = 0; i < _palette.Count; i++)
-            {
-                _palette[i].tooltip = MacroSyntaxColors.names[i] + " " + MacroSyntaxColors.palette[i];
             }
 
             Refresh();

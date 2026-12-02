@@ -185,7 +185,6 @@ namespace Sanmon.GameDevTools.GameUI
                 var tag = btnTag.userData as string;
 
                 btnTag.text = tag ?? Localization.Get("ui.CheatPanel.EnsureCommands");
-                btnTag.tooltip = btnTag.text;
                 btnTag.EnableInClassList("selected", tag == selected);
             }
         }

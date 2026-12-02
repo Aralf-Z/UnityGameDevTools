@@ -67,7 +67,7 @@ namespace Sanmon.GameDevTools.Editor
             path.style.overflow = Overflow.Hidden;
             pathRow.Add(path);
             var open = new Button(OpenConfigFile)
-            { text = Text("打开", "Open"), tooltip = Text("使用系统默认 JSON 编辑器打开数据文件", "Open the data file in the system's default JSON editor") };
+            { text = Text("打开", "Open") };
 
             open.style.width = 48;
             open.style.minWidth = 48;
@@ -111,7 +111,7 @@ namespace Sanmon.GameDevTools.Editor
             buttons.Add(new Button(Config.Reload) { text = Text("重新读取设置", "Reload settings") });
             buttons.Add(new Button(Config.Reset) { text = Text("恢复默认", "Restore defaults") });
             buttons.Add(new Button(ReimportResources)
-            { text = Text("重新导入资源", "Reimport resources"), tooltip = Text("使用 DefaultResources 覆盖项目中的同路径资源, 包括 Style.asset 和语言包, 并补齐缺失资源", "Overwrite matching project resources from DefaultResources, including Style.asset and language packs, and add missing resources") });
+            { text = Text("重新导入资源", "Reimport resources") });
             root.Add(buttons);
             Refresh();
         }

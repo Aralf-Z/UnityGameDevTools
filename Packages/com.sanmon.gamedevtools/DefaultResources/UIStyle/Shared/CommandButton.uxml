@@ -2,7 +2,7 @@
     <ui:Style src="GameDevToolLayout.uss" />
     <ui:Style src="Controls.uss" />
     <ui:VisualElement name="commandRow" class="command-row">
-        <ui:Label name="commandDragHandle" text="@loc:ui.CommandButton.commandDragHandle.text" tooltip="@loc:ui.CommandButton.commandDragHandle.tooltip" class="pin-drag-handle icon-indicator is-hidden" />
+        <ui:Label name="commandDragHandle" text="@loc:ui.CommandButton.commandDragHandle.text" class="pin-drag-handle icon-indicator is-hidden" />
         <ui:Button name="commandButton" text="" class="command-button" />
         <ui:Label name="commandPinned" text="@loc:icon.pin" class="macro-pin-marker icon-indicator is-hidden" picking-mode="Ignore" />
     </ui:VisualElement>

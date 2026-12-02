@@ -140,7 +140,7 @@ namespace Sanmon.GameDevTools.GameUI
                     }
                 }
 
-                _pager.SetPage(page, (int)total, Localization.Format("ui.PresetPanel.Tick", ("p0", (object)(page + 1)), ("p1", (object)(total)), ("p2", (object)(_capacity)), ("p3", (object)(_matches.Count))));
+                _pager.SetPage(page, (int)total);
                 _empty.EnableInClassList("is-hidden", _matches.Count > 0);
                 if (_command != null && _tagFilter.SelectedTag == null && string.IsNullOrWhiteSpace(_search.value))
                 {
@@ -209,7 +209,7 @@ namespace Sanmon.GameDevTools.GameUI
             var page = _start / Math.Max(1, _capacity);
             var total = Math.Max(1, (_matches.Count + _capacity - 1) / Math.Max(1, _capacity));
 
-            _pager.SetPage(page, total, Localization.Format("ui.PresetPanel.Tick", ("p0", (object)(page + 1)), ("p1", (object)total), ("p2", (object)_capacity), ("p3", (object)_matches.Count)));
+            _pager.SetPage(page, total);
         }
 
         public void Dispose()

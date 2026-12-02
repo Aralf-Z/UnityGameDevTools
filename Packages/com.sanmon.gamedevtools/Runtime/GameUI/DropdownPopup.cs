@@ -32,7 +32,7 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly ScrollView _scroll;
 
-        private readonly TextDisplay _text = new(); // 只省略展示文字, tooltip 和选择回调保留完整历史词.
+        private readonly TextDisplay _text = new(); // 只省略展示文字, 选择回调保留完整历史词.
 
         private readonly IVisualElementScheduledItem _textUpdate; // 仅弹层打开时合并文字和字体的测量更新.
 
@@ -79,8 +79,7 @@ namespace Sanmon.GameDevTools.GameUI
             _scroll.Clear();
             if (_count == 0)
             {
-                var empty = new Label(emptyMessage)
-                { tooltip = emptyMessage };
+                var empty = new Label(emptyMessage);
 
                 empty.AddToClassList("search-history-empty");
                 _text.Track(empty);
@@ -92,7 +91,7 @@ namespace Sanmon.GameDevTools.GameUI
                 var choice = index;
                 var text = choices[index];
                 var button = new Button(() => Select(choice, revision))
-                { text = text, tooltip = text };
+                { text = text };
 
                 button.AddToClassList("search-history-entry");
                 button.enableRichText = false;

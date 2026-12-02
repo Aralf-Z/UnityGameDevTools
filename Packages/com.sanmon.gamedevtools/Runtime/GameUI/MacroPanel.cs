@@ -121,7 +121,6 @@ namespace Sanmon.GameDevTools.GameUI
 
                         MixedText.SetFoldoutText(group, text);
                         _listText.SetText(label, text);
-                        label.tooltip = Icons.PlainText(groupTitle);
                     };
 
                     _groupRefresh.Add(refresh);
@@ -295,7 +294,7 @@ namespace Sanmon.GameDevTools.GameUI
             var button = new Button
             { text = (_modified.Contains(macro.Id)
                 ? "*"
-                : string.Empty) + macro.name, tooltip = macro.name + "\n" + macro.desc, enableRichText = false };
+                : string.Empty) + macro.name, enableRichText = false };
 
             button.AddToClassList("macro-library-button");
             _listText.Track(button);

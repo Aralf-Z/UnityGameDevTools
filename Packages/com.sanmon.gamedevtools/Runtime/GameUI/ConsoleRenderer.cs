@@ -375,7 +375,6 @@ namespace Sanmon.GameDevTools.GameUI
             _reportedPending = -1;
             UpdateLoadStatus();
             _details.RefreshLanguage();
-            _fontSize.Refresh();
         }
 
         internal void ResetLogView()
@@ -539,7 +538,6 @@ namespace Sanmon.GameDevTools.GameUI
 
             _collapse.SetValueWithoutNotify(collapsed);
             MixedText.SetText(_collapse.Q<TextElement>(className: Toggle.textUssClassName), Localization.Get(collapsed ? "icon.expand" : "icon.collapse"));
-            _collapse.tooltip = Localization.Get(collapsed ? "ui.Console.consoleExpandToggle.tooltip" : "ui.Console.consoleCollapseToggle.tooltip");
         }
 
         private void OnCollapse(ChangeEvent<bool> evt)

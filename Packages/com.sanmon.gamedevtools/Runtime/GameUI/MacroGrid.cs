@@ -168,7 +168,7 @@ namespace Sanmon.GameDevTools.GameUI
                 var pages = Math.Max(1, (_matches.Count + _capacity - 1) / _capacity);
 
                 _page = Math.Max(0, Math.Min(_page, pages - 1));
-                _pager.SetPage(_page, pages, Localization.Format("ui.MacroGrid.Tick", ("p0", (object)(_page + 1)), ("p1", (object)(pages)), ("p2", (object)(_matches.Count))));
+                _pager.SetPage(_page, pages);
                 _dirty = false;
             }
 
@@ -228,7 +228,7 @@ namespace Sanmon.GameDevTools.GameUI
         {
             var pages = Math.Max(1, (_matches.Count + _capacity - 1) / Math.Max(1, _capacity));
 
-            _pager.SetPage(_page, pages, Localization.Format("ui.MacroGrid.Tick", ("p0", (object)(_page + 1)), ("p1", (object)pages), ("p2", (object)_matches.Count)));
+            _pager.SetPage(_page, pages);
             if (_system != null)
             {
                 _status.text = _system.Status;
