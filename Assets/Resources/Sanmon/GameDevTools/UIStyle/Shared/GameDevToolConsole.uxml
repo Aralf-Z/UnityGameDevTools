@@ -16,7 +16,7 @@
                         <ui:Toggle name="consoleCollapseToggle" text="@loc:icon.collapse" tooltip="@loc:ui.Console.consoleCollapseToggle.tooltip" class="console-display-toggle" />
                     </ui:VisualElement>
                     <ui:VisualElement class="console-command-actions">
-                        <ui:Button name="clearOutput" text="@loc:ui.Console.clearOutput.text" />
+                        <ui:Button name="clearOutput" text="@loc:icon.clear" tooltip="@loc:ui.Console.clearOutput.tooltip" />
                         <ui:Button name="consoleFilterDev" text="@loc:icon.dev" tooltip="@loc:ui.Console.consoleFilterDev.tooltip" />
                         <ui:Button name="consoleFilterLog" text="@loc:icon.log" />
                         <ui:Button name="consoleFilterWarning" text="@loc:icon.warning" />
