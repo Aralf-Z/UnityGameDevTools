@@ -26,7 +26,7 @@
     { "key": "help.Console.feature2.title", "value": "组合筛选" },
     { "key": "help.Console.feature2.body", "value": "Dev, 日志, 警告, 错误按钮分别控制对应类型是否显示, 可以任意组合.\n\n只有 Unity 接收通路的日志按 Log, Warning, Error 分类, Unity 的 Exception 和 Assert 归入错误. 工具 Print, 命令结果, 工具异常和宏提示归入 Dev; 命令内部调用 Debug.Log 仍属于 Unity 日志.\n\n全部选中显示所有类型, 全部取消则不显示任何类型.\n\n筛选只影响 {ui.console}, 不影响 {ui.cheat} 和{ui.floating}的最新日志预览." },
     { "key": "help.Console.feature3.title", "value": "图标与时间戳" },
-    { "key": "help.Console.feature3.body", "value": "{ui.console}工具栏的三个独立图标按钮依次为: {icon.type} 图标, {icon.timestamp} 时间戳, {icon.fold} 折叠. 蓝色底表示开启, 深色底表示关闭; 悬停可查看说明.\n\n图标开关控制每条日志的类型标记, 与筛选按钮使用相同的 Emoji.\n\n时间戳开关显示或隐藏日志接收时间, 对已缓存日志和新日志即时生效. 两项只改变 {ui.console} 显示, 不修改原始正文, 筛选或折叠结果, 并保存到配置文件.\n\nUnity 引擎日志默认持续接收, 无需额外开启." },
+    { "key": "help.Console.feature3.body", "value": "{ui.console}工具栏的三个独立图标按钮依次为: {icon.type} 图标, {icon.timestamp} 时间戳, {icon.collapse} 折叠 / {icon.expand} 展开. 未折叠时显示折叠图标, 点击合并正文和堆栈相同的连续日志; 已折叠时显示展开图标, 点击逐条显示日志. 蓝色底表示折叠已开启, 深色底表示已展开; 悬停说明与下一次操作保持一致.\n\n图标开关控制每条日志的类型标记, 与筛选按钮使用相同的 Emoji.\n\n时间戳开关显示或隐藏日志接收时间, 对已缓存日志和新日志即时生效. 两项只改变 {ui.console} 显示, 不修改原始正文, 筛选或折叠结果, 并保存到配置文件.\n\nUnity 引擎日志默认持续接收, 无需额外开启." },
     { "key": "help.Console.feature4.title", "value": "折叠" },
     { "key": "help.Console.feature4.body", "value": "工具栏的折叠开关开启后, 仅原始接收顺序中连续且正文与堆栈都相同的日志合并, 时间和类型不参与相同判断.\n\n条目显示出现次数和最近一次匹配筛选的时间. 中间插入其他内容后会形成新组.\n\n关闭折叠可以恢复查看每条原始记录, 不会丢失缓存." },
     { "key": "help.Console.feature5.title", "value": "历史与新日志" },

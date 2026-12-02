@@ -191,6 +191,7 @@ namespace Sanmon.GameDevTools.GameUI
             _suggestions = View.Require<ListView>(root, "suggestionList");
             _title = View.Require<Label>(root, "consoleTitle");
             _collapse = View.Require<Toggle>(root, "consoleCollapseToggle");
+            LocalizedBindings.UnbindText(_collapse.Q<TextElement>(className: Toggle.textUssClassName));
             _icons = View.Require<Toggle>(root, "consoleIconsToggle");
             _timestamps = View.Require<Toggle>(root, "consoleTimestampsToggle");
             _newLogs = View.Require<Button>(root, "consoleNewLogs");
@@ -218,7 +219,7 @@ namespace Sanmon.GameDevTools.GameUI
             }
 
             _configuredCollapse = Config.ConsoleCollapseLogs;
-            _collapse.SetValueWithoutNotify(_configuredCollapse);
+            SyncCollapse();
             _collapse.RegisterValueChangedCallback(OnCollapse);
             _icons.RegisterValueChangedCallback(OnIcons);
             _timestamps.RegisterValueChangedCallback(OnTimestamps);
@@ -365,6 +366,7 @@ namespace Sanmon.GameDevTools.GameUI
         /// <summary> 不清空历史范围或筛选, 仅刷新标题, 图标和选中详情. </summary>
         internal void RefreshLanguage()
         {
+            SyncCollapse();
             _reportedTotal = -1;
             _reportedPending = -1;
             UpdateLoadStatus();
@@ -472,7 +474,7 @@ namespace Sanmon.GameDevTools.GameUI
         private void ResetRange()
         {
             _configuredCollapse = Config.ConsoleCollapseLogs;
-            _collapse.SetValueWithoutNotify(_configuredCollapse);
+            SyncCollapse();
             _buffer.Reset(_filter, _configuredCollapse);
             _generation = _buffer.Store.Generation;
             _seenVersion = _buffer.Store.Version;
@@ -518,6 +520,16 @@ namespace Sanmon.GameDevTools.GameUI
             if (_configuredCollapse == Config.ConsoleCollapseLogs) return;
 
             ResetRange();
+        }
+
+        // 图标和提示表达下一次操作, 勾选状态仍表示当前是否折叠日志.
+        private void SyncCollapse()
+        {
+            var collapsed = Config.ConsoleCollapseLogs;
+
+            _collapse.SetValueWithoutNotify(collapsed);
+            MixedText.SetText(_collapse.Q<TextElement>(className: Toggle.textUssClassName), Localization.Get(collapsed ? "icon.expand" : "icon.collapse"));
+            _collapse.tooltip = Localization.Get(collapsed ? "ui.Console.consoleExpandToggle.tooltip" : "ui.Console.consoleCollapseToggle.tooltip");
         }
 
         private void OnCollapse(ChangeEvent<bool> evt)

@@ -47,7 +47,7 @@ namespace Sanmon.GameDevTools.GameUI
                 { name = "mixedTextContent", pickingMode = PickingMode.Ignore };
                 _content.style.flexShrink = 0;
                 _content.AddToClassList("mixed-content");
-                _scheduled = element.schedule.Execute(Rebuild);
+                _scheduled = element.schedule.Execute(Rebuild).Every(1);
                 element.RegisterCallback<GeometryChangedEvent>(OnGeometry);
                 element.RegisterCallback<CustomStyleResolvedEvent>(OnStyle);
                 element.RegisterCallback<AttachToPanelEvent>(OnAttach);
@@ -108,6 +108,8 @@ namespace Sanmon.GameDevTools.GameUI
                     return false;
                 }
 
+                // 等待下一帧时保留任务, 成功后暂停, 避免一次性回调自行重排后被 Unity 移除.
+                _scheduled.Pause();
                 _rebuildFrame = -1;
                 return true;
             }

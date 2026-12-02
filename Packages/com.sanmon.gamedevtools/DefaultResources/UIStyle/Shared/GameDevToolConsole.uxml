@@ -13,7 +13,7 @@
                     <ui:VisualElement class="console-display-options">
                         <ui:Toggle name="consoleIconsToggle" text="@loc:icon.type" tooltip="@loc:ui.Console.consoleIconsToggle.tooltip" class="console-display-toggle" />
                         <ui:Toggle name="consoleTimestampsToggle" text="@loc:icon.timestamp" tooltip="@loc:ui.Console.consoleTimestampsToggle.tooltip" class="console-display-toggle" />
-                        <ui:Toggle name="consoleCollapseToggle" text="@loc:icon.fold" tooltip="@loc:ui.Console.consoleCollapseToggle.tooltip" class="console-display-toggle" />
+                        <ui:Toggle name="consoleCollapseToggle" text="@loc:icon.collapse" tooltip="@loc:ui.Console.consoleCollapseToggle.tooltip" class="console-display-toggle" />
                     </ui:VisualElement>
                     <ui:VisualElement class="console-command-actions">
                         <ui:Button name="clearOutput" text="@loc:ui.Console.clearOutput.text" />
