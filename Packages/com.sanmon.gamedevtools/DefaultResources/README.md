@@ -135,7 +135,17 @@ UXML name 使用 camelCase, class 使用 kebab-case. 必需节点由 View.Requir
 
 浮标设置和选项页的实时 FPS、平均 FPS、1% Low、帧耗时曲线共用 FloatingMonitorSettings.uxml 中的原生 Toggle. 勾选输入区与标记均保留 22 x 22 的最小逻辑尺寸, 不参与收缩; 输入区使用 auto flex-basis, 防止被原生字段布局压为零宽或零高. 浮标“显示最新日志”也使用同一角色, 标签与勾选框同行; 滑块继续使用上下排列的标签和输入区. 各套风格只配置勾选框颜色和圆角, 纯 Icon Toggle 保留独立的 32 x 30 图标角色. 所有尺寸按游戏窗口缩放, 不按显示器 DPI 计算.
 
-右键操作菜单使用 context-action-menu 角色: 内容最小宽度为 93.333, 即原 140 的 2/3; 每行最小高度 32, 左右 padding 各 6, 外层 padding 4 并保留主题边框. 取消置顶等较长译文可按实测内容略微扩宽, 不截掉图标或文字. 选项选择菜单保留原来的宽度与勾选栏. 所有原生菜单的 Hover 使用公共 Controls.uss 规则, 通过 --menu-hover-background / --menu-hover-text 配置整行背景与文字, 同时接入 --dev-opacity-* 透明度标记. 各套默认风格只提供这两个状态颜色, 不复制菜单结构和交互.
+Toggle、数值滑条和滚动条的状态配色由 Controls.uss 统一应用, 各风格在 GameDevToolUIStyles.uss 的 :root 中分别配置下列变量. 不再将三类控件绑定到同一个 --theme-accent, 也不在文件尾部追加固定颜色覆盖变量. 勾选图案通过 --dev-opacity-image-tint 单独染色, 背景、边框与图案均接入现有透明度设置.
+
+| 用途 | 可独立修改的主题变量 |
+| --- | --- |
+| Toggle 选中态 | --toggle-checked-background、--toggle-checked-border、--toggle-checkmark、--toggle-checked-hover-background |
+| 数值滑条 | --slider-track、--slider-thumb、--slider-thumb-border、--slider-thumb-hover、--slider-thumb-active、--slider-disabled-track、--slider-disabled-thumb |
+| 横向与纵向滚动条 | --scrollbar-track、--scrollbar-thumb、--scrollbar-thumb-border、--scrollbar-thumb-hover、--scrollbar-thumb-active、--scrollbar-disabled-thumb |
+
+Terminal 使用深绿勾选底色、亮绿勾选图案和柔和绿滑块; Cyberpunk 使用暗金勾选底色、黄勾选图案与金色数值滑块, 大面积滚动条使用较暗的铜金色; CelShaded 保留绿底选中、蓝色数值滑块, 使用墨色勾选图案和较柔和的蓝色滚动条. 滑块悬停时提亮, 实际拖动时由原生 drag-container 的 :active 状态应用 active 颜色, 键盘聚焦时提亮边框. 禁用态覆盖悬停、聚焦与拖动配色, Toggle 保留禁用勾选语义, 图案改用 --dev-muted, 边框沿用 --dev-border. 调色不改变尺寸或输入行为; 修改工程 Assets/Resources/Sanmon/GameDevTools/UIStyle 下对应风格可直接生效, 包内 DefaultResources 同步维护分发默认值.
+
+右键操作菜单使用 context-action-menu 角色: 内容最小宽度为 93.333, 即原 140 的 2/3; 每行最小高度 32, 左右 padding 各 5 加预留的 1px 透明边框, 外层 padding 4 并保留主题边框. 取消置顶等较长译文可按实测内容略微扩宽, 不截掉图标或文字. 选项选择菜单保留原来的宽度与勾选栏. 所有原生菜单的 Hover 使用公共 Controls.uss 规则, 与同主题下拉框保持相近反馈: Terminal / Cyberpunk 使用深色底、主题色细边框和原文字颜色, CelShaded 使用黄底、墨色细边框和文字. 通过 --menu-hover-background / --menu-hover-text / --menu-hover-border 配置整行背景、文字与边框, 同时接入 --dev-opacity-* 透明度标记; 内层 item-content 保持透明, 避免重复叠加背景. 常态预留边框并等量缩减 padding, 悬停时不改变行高和图文位置. 各套默认风格只提供状态颜色, 不复制菜单结构和交互.
 
 Normal、Hover、Focus、Active、Selected、Checked、Disabled 和错误状态只改变视觉反馈, 不改变控件尺寸或推动相邻内容. 保留键盘焦点、鼠标命中、文本选择和禁用语义. 不通过额外透明控件截获输入.
 

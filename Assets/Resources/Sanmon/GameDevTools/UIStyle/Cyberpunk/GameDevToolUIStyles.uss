@@ -12,8 +12,26 @@
     --dev-muted: #a7808c;
     --dev-accent: #1d3038;
     --theme-accent: #69f2ed;
-    --menu-hover-background: var(--theme-accent);
-    --menu-hover-text: var(--dev-background);
+    --menu-hover-background: var(--dev-accent);
+    --menu-hover-text: var(--dev-text);
+    --menu-hover-border: var(--theme-accent);
+    --toggle-checked-background: #302a13;
+    --toggle-checked-border: #d9ba45;
+    --toggle-checkmark: var(--cp-yellow);
+    --toggle-checked-hover-background: #483e16;
+    --slider-track: #61303d;
+    --slider-thumb: #d9ba45;
+    --slider-thumb-border: #f1d078;
+    --slider-thumb-hover: var(--cp-yellow);
+    --slider-thumb-active: #fff3a3;
+    --slider-disabled-track: #38242e;
+    --slider-disabled-thumb: #665b46;
+    --scrollbar-track: #150f18;
+    --scrollbar-thumb: #675637;
+    --scrollbar-thumb-border: #8c7442;
+    --scrollbar-thumb-hover: #a08645;
+    --scrollbar-thumb-active: #d9ba45;
+    --scrollbar-disabled-thumb: #392d2b;
     --theme-screen: #080c14;
     color: var(--dev-text);
 }
@@ -265,24 +283,6 @@ Button.help-button {
     border-radius: 0px;
 }
 
-.unity-toggle:checked .unity-toggle__checkmark {
-    --dev-opacity-background: var(--theme-accent);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-    --dev-opacity-border-top: var(--theme-accent);
-    --dev-opacity-border-top-set: 1;
-    border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: var(--theme-accent);
-    --dev-opacity-border-right-set: 1;
-    border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: var(--theme-accent);
-    --dev-opacity-border-bottom-set: 1;
-    border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: var(--theme-accent);
-    --dev-opacity-border-left-set: 1;
-    border-left-color: var(--dev-opacity-border-left);
-}
-
 .unity-scroller .unity-base-slider__input, .dev-horizontal-slider > .unity-base-slider__input {
     --dev-opacity-background: transparent;
     --dev-opacity-background-set: 1;
@@ -292,49 +292,16 @@ Button.help-button {
 }
 
 .unity-base-slider__tracker, .dev-horizontal-slider .unity-base-slider__tracker {
-    --dev-opacity-background: var(--dev-border);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
     border-radius: 0px;
 }
 
 .unity-base-slider__dragger, .dev-horizontal-slider .unity-base-slider__dragger {
-    --dev-opacity-background: var(--theme-accent);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
     border-width: 1px;
-    --dev-opacity-border-top: var(--dev-border);
-    --dev-opacity-border-top-set: 1;
-    border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: var(--dev-border);
-    --dev-opacity-border-right-set: 1;
-    border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: var(--dev-border);
-    --dev-opacity-border-bottom-set: 1;
-    border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: var(--dev-border);
-    --dev-opacity-border-left-set: 1;
-    border-left-color: var(--dev-opacity-border-left);
     border-radius: 0px;
-}
-
-.unity-base-slider__dragger:hover {
-    --dev-opacity-background: var(--dev-text);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
 }
 
 .command-list .unity-scroller--vertical, .settings-scroll .unity-scroller--vertical, .macro-source-native-scroll .unity-scroller {
-    --dev-opacity-background: var(--dev-input);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
     border-radius: 0px;
-}
-
-.command-list .unity-base-slider__tracker, .settings-scroll .unity-base-slider__tracker, .macro-source-native-scroll .unity-base-slider__tracker {
-    --dev-opacity-background: var(--dev-border);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
 }
 
 .unity-list-view {
@@ -997,12 +964,6 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
     border-radius: 0px;
 }
 
-.context-menu .unity-base-dropdown__item:hover, .context-menu .unity-base-dropdown__item:hover > .unity-base-dropdown__item-content {
-    --dev-opacity-background: var(--dev-accent);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-}
-
 .context-menu .unity-base-dropdown__label {
     color: var(--dev-text);
 }
@@ -1122,18 +1083,6 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
     --dev-opacity-border-left-set: 1;
     border-left-color: var(--dev-opacity-border-left);
     border-radius: 0px;
-}
-
-.dev-horizontal-slider:disabled .unity-base-slider__tracker {
-    --dev-opacity-background: var(--dev-border);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-}
-
-.dev-horizontal-slider:disabled .unity-base-slider__dragger {
-    --dev-opacity-background: var(--dev-muted);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
 }
 
 
@@ -1256,26 +1205,6 @@ Button:active, Button.selected, Button.selected:hover, Button.command-button-sel
 }
 
 .unity-base-field__input:focus {
-    --dev-opacity-border-top: var(--cp-cyan);
-    --dev-opacity-border-right: var(--cp-cyan);
-    --dev-opacity-border-bottom: var(--cp-cyan);
-    --dev-opacity-border-left: var(--cp-cyan);
-}
-
-.unity-base-slider__tracker, .dev-horizontal-slider .unity-base-slider__tracker {
-    --dev-opacity-background: #61303d;
-}
-
-.unity-base-slider__dragger, .dev-horizontal-slider .unity-base-slider__dragger {
-    --dev-opacity-background: var(--cp-cyan);
-    --dev-opacity-border-top: var(--cp-cyan);
-    --dev-opacity-border-right: var(--cp-cyan);
-    --dev-opacity-border-bottom: var(--cp-cyan);
-    --dev-opacity-border-left: var(--cp-cyan);
-}
-
-.unity-toggle:checked .unity-toggle__checkmark {
-    --dev-opacity-background: var(--cp-cyan);
     --dev-opacity-border-top: var(--cp-cyan);
     --dev-opacity-border-right: var(--cp-cyan);
     --dev-opacity-border-bottom: var(--cp-cyan);

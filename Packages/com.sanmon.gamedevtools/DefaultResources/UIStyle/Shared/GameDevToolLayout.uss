@@ -10,6 +10,24 @@
     --dev-accent: #396fa3;
     --menu-hover-background: var(--dev-accent);
     --menu-hover-text: var(--dev-text);
+    --menu-hover-border: var(--dev-accent);
+    --toggle-checked-background: var(--dev-accent);
+    --toggle-checked-border: #9bc7ed;
+    --toggle-checkmark: #ffffff;
+    --toggle-checked-hover-background: #4585bb;
+    --slider-track: #60748c;
+    --slider-thumb: #69a9e0;
+    --slider-thumb-border: #9bc7ed;
+    --slider-thumb-hover: #91c8f2;
+    --slider-thumb-active: #b4dcff;
+    --slider-disabled-track: #445267;
+    --slider-disabled-thumb: #697589;
+    --scrollbar-track: #161b23;
+    --scrollbar-thumb: #52657d;
+    --scrollbar-thumb-border: #71829a;
+    --scrollbar-thumb-hover: #7189a6;
+    --scrollbar-thumb-active: #8daac8;
+    --scrollbar-disabled-thumb: #394553;
     font-size: 15px;
     color: var(--dev-text);
 }
@@ -759,24 +777,6 @@ Button:disabled {
     border-radius: 3px;
 }
 
-.unity-toggle:checked .unity-toggle__checkmark {
-    --dev-opacity-background: #4d94d7;
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-    --dev-opacity-border-top: #b4dcff;
-    --dev-opacity-border-top-set: 1;
-    border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: #b4dcff;
-    --dev-opacity-border-right-set: 1;
-    border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: #b4dcff;
-    --dev-opacity-border-bottom-set: 1;
-    border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: #b4dcff;
-    --dev-opacity-border-left-set: 1;
-    border-left-color: var(--dev-opacity-border-left);
-}
-
 .unity-scroll-view {
     min-height: 0;
 }
@@ -855,9 +855,6 @@ Button:disabled {
     right: 0;
     top: 0;
     bottom: 0;
-    --dev-opacity-background: #161b23;
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
     border-radius: 4px;
 }
 
@@ -865,9 +862,6 @@ Button:disabled {
     position: absolute;
     left: 0;
     top: 0;
-    --dev-opacity-background: #52657d;
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
     border-radius: 4px;
 }
 
@@ -881,27 +875,12 @@ Button:disabled {
     min-width: 24px;
 }
 
-.unity-base-slider__dragger:hover {
-    --dev-opacity-background: #7189a6;
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-}
-
 .unity-scroller__low-button, .unity-scroller__high-button {
     display: none;
 }
 
 .command-list .unity-scroller--vertical, .settings-scroll .unity-scroller--vertical, .macro-source-native-scroll .unity-scroller {
-    --dev-opacity-background: #26303e;
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
     border-radius: 4px;
-}
-
-.command-list .unity-scroller--vertical .unity-base-slider__tracker, .settings-scroll .unity-scroller--vertical .unity-base-slider__tracker, .macro-source-native-scroll .unity-base-slider__tracker {
-    --dev-opacity-background: #26303e;
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
 }
 
 .unity-list-view {
@@ -3292,9 +3271,6 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
     top: 10px;
     bottom: auto;
     height: 4px;
-    --dev-opacity-background: #60748c;
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
     border-radius: 2px;
 }
 
@@ -3303,22 +3279,7 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
     top: 4px;
     width: 16px;
     height: 16px;
-    --dev-opacity-background: #69a9e0;
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
     border-radius: 8px;
-}
-
-.dev-horizontal-slider:disabled .unity-base-slider__tracker {
-    --dev-opacity-background: #445267;
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-}
-
-.dev-horizontal-slider:disabled .unity-base-slider__dragger {
-    --dev-opacity-background: #697589;
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
 }
 
 .theme-shadow, .theme-popup-outline {

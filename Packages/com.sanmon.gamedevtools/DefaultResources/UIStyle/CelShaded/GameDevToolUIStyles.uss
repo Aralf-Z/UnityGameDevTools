@@ -15,8 +15,26 @@
     --dev-text: #1a1a2e;
     --dev-muted: #4f5062;
     --dev-accent: #4ea8de;
-    --menu-hover-background: var(--cel-blue);
+    --menu-hover-background: var(--cel-yellow);
     --menu-hover-text: var(--cel-ink);
+    --menu-hover-border: var(--cel-ink);
+    --toggle-checked-background: var(--cel-green);
+    --toggle-checked-border: var(--cel-ink);
+    --toggle-checkmark: var(--cel-ink);
+    --toggle-checked-hover-background: #64da98;
+    --slider-track: var(--cel-ink);
+    --slider-thumb: var(--cel-blue);
+    --slider-thumb-border: var(--cel-ink);
+    --slider-thumb-hover: var(--cel-yellow);
+    --slider-thumb-active: #e4ac18;
+    --slider-disabled-track: #747482;
+    --slider-disabled-thumb: #c6c3b9;
+    --scrollbar-track: #c7c4bd;
+    --scrollbar-thumb: #7aa6bb;
+    --scrollbar-thumb-border: var(--cel-ink);
+    --scrollbar-thumb-hover: var(--cel-blue);
+    --scrollbar-thumb-active: var(--cel-yellow);
+    --scrollbar-disabled-thumb: #aaa79f;
     color: var(--cel-ink);
     -unity-font-style: bold;
 }
@@ -312,24 +330,6 @@ Button.help-button {
     background-color: var(--dev-opacity-background);
 }
 
-.unity-toggle:checked .unity-toggle__checkmark {
-    --dev-opacity-background: var(--cel-green);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-    --dev-opacity-border-top: var(--cel-ink);
-    --dev-opacity-border-top-set: 1;
-    border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: var(--cel-ink);
-    --dev-opacity-border-right-set: 1;
-    border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: var(--cel-ink);
-    --dev-opacity-border-bottom-set: 1;
-    border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: var(--cel-ink);
-    --dev-opacity-border-left-set: 1;
-    border-left-color: var(--dev-opacity-border-left);
-}
-
 .unity-scroller .unity-base-slider__input {
     border-width: 0;
     padding: 0;
@@ -339,49 +339,16 @@ Button.help-button {
 }
 
 .unity-base-slider__tracker {
-    --dev-opacity-background: #d8e9ef;
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
     border-radius: 0;
 }
 
 .unity-base-slider__dragger {
-    --dev-opacity-background: var(--cel-blue);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
     border-width: 2px;
-    --dev-opacity-border-top: var(--cel-ink);
-    --dev-opacity-border-top-set: 1;
-    border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: var(--cel-ink);
-    --dev-opacity-border-right-set: 1;
-    border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: var(--cel-ink);
-    --dev-opacity-border-bottom-set: 1;
-    border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: var(--cel-ink);
-    --dev-opacity-border-left-set: 1;
-    border-left-color: var(--dev-opacity-border-left);
     border-radius: 0;
-}
-
-.unity-base-slider__dragger:hover {
-    --dev-opacity-background: var(--cel-yellow);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
 }
 
 .command-list .unity-scroller--vertical, .settings-scroll .unity-scroller--vertical, .macro-source-native-scroll .unity-scroller {
-    --dev-opacity-background: #d8e9ef;
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
     border-radius: 0;
-}
-
-.command-list .unity-scroller--vertical .unity-base-slider__tracker, .settings-scroll .unity-scroller--vertical .unity-base-slider__tracker, .macro-source-native-scroll .unity-base-slider__tracker {
-    --dev-opacity-background: #d8e9ef;
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
 }
 
 .dev-horizontal-slider > .unity-base-slider__input {
@@ -393,42 +360,12 @@ Button.help-button {
 }
 
 .dev-horizontal-slider .unity-base-slider__tracker {
-    --dev-opacity-background: var(--cel-ink);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
     border-radius: 0;
 }
 
 .dev-horizontal-slider .unity-base-slider__dragger {
-    --dev-opacity-background: var(--cel-blue);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
     border-width: 2px;
-    --dev-opacity-border-top: var(--cel-ink);
-    --dev-opacity-border-top-set: 1;
-    border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: var(--cel-ink);
-    --dev-opacity-border-right-set: 1;
-    border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: var(--cel-ink);
-    --dev-opacity-border-bottom-set: 1;
-    border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: var(--cel-ink);
-    --dev-opacity-border-left-set: 1;
-    border-left-color: var(--dev-opacity-border-left);
     border-radius: 0;
-}
-
-.dev-horizontal-slider:disabled .unity-base-slider__tracker {
-    --dev-opacity-background: #747482;
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-}
-
-.dev-horizontal-slider:disabled .unity-base-slider__dragger {
-    --dev-opacity-background: #e5e3d9;
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
 }
 
 .unity-list-view {
@@ -1488,12 +1425,6 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
 
 .context-menu .unity-base-dropdown__item {
     --dev-opacity-background: var(--cel-paper);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-}
-
-.context-menu .unity-base-dropdown__item:hover, .context-menu .unity-base-dropdown__item:hover > .unity-base-dropdown__item-content {
-    --dev-opacity-background: var(--cel-yellow);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
 }

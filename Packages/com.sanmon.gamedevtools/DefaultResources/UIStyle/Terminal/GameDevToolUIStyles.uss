@@ -8,8 +8,26 @@
     --dev-muted: #83a68c;
     --dev-accent: #1b3824;
     --theme-accent: #8be9fd;
-    --menu-hover-background: var(--theme-accent);
-    --menu-hover-text: var(--dev-background);
+    --menu-hover-background: var(--dev-accent);
+    --menu-hover-text: var(--dev-text);
+    --menu-hover-border: var(--theme-accent);
+    --toggle-checked-background: var(--dev-accent);
+    --toggle-checked-border: #66d64c;
+    --toggle-checkmark: var(--dev-text);
+    --toggle-checked-hover-background: #254b2c;
+    --slider-track: var(--dev-border);
+    --slider-thumb: #83c76c;
+    --slider-thumb-border: #a6e68e;
+    --slider-thumb-hover: #a6e68e;
+    --slider-thumb-active: #c8ffb2;
+    --slider-disabled-track: var(--dev-border);
+    --slider-disabled-thumb: #56715d;
+    --scrollbar-track: var(--dev-input);
+    --scrollbar-thumb: #355b3d;
+    --scrollbar-thumb-border: #4f7655;
+    --scrollbar-thumb-hover: #4e8056;
+    --scrollbar-thumb-active: #70a96c;
+    --scrollbar-disabled-thumb: #263d2d;
     --theme-screen: #0a0e12;
     color: var(--dev-text);
 }
@@ -261,24 +279,6 @@ Button.help-button {
     border-radius: 0px;
 }
 
-.unity-toggle:checked .unity-toggle__checkmark {
-    --dev-opacity-background: var(--theme-accent);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-    --dev-opacity-border-top: var(--theme-accent);
-    --dev-opacity-border-top-set: 1;
-    border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: var(--theme-accent);
-    --dev-opacity-border-right-set: 1;
-    border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: var(--theme-accent);
-    --dev-opacity-border-bottom-set: 1;
-    border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: var(--theme-accent);
-    --dev-opacity-border-left-set: 1;
-    border-left-color: var(--dev-opacity-border-left);
-}
-
 .unity-scroller .unity-base-slider__input, .dev-horizontal-slider > .unity-base-slider__input {
     --dev-opacity-background: transparent;
     --dev-opacity-background-set: 1;
@@ -288,49 +288,16 @@ Button.help-button {
 }
 
 .unity-base-slider__tracker, .dev-horizontal-slider .unity-base-slider__tracker {
-    --dev-opacity-background: var(--dev-border);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
     border-radius: 0px;
 }
 
 .unity-base-slider__dragger, .dev-horizontal-slider .unity-base-slider__dragger {
-    --dev-opacity-background: var(--theme-accent);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
     border-width: 1px;
-    --dev-opacity-border-top: var(--dev-border);
-    --dev-opacity-border-top-set: 1;
-    border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: var(--dev-border);
-    --dev-opacity-border-right-set: 1;
-    border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: var(--dev-border);
-    --dev-opacity-border-bottom-set: 1;
-    border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: var(--dev-border);
-    --dev-opacity-border-left-set: 1;
-    border-left-color: var(--dev-opacity-border-left);
     border-radius: 0px;
-}
-
-.unity-base-slider__dragger:hover {
-    --dev-opacity-background: var(--dev-text);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
 }
 
 .command-list .unity-scroller--vertical, .settings-scroll .unity-scroller--vertical, .macro-source-native-scroll .unity-scroller {
-    --dev-opacity-background: var(--dev-input);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
     border-radius: 0px;
-}
-
-.command-list .unity-base-slider__tracker, .settings-scroll .unity-base-slider__tracker, .macro-source-native-scroll .unity-base-slider__tracker {
-    --dev-opacity-background: var(--dev-border);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
 }
 
 .unity-list-view {
@@ -993,12 +960,6 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
     border-radius: 0px;
 }
 
-.context-menu .unity-base-dropdown__item:hover, .context-menu .unity-base-dropdown__item:hover > .unity-base-dropdown__item-content {
-    --dev-opacity-background: var(--dev-accent);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-}
-
 .context-menu .unity-base-dropdown__label {
     color: var(--dev-text);
 }
@@ -1111,18 +1072,6 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
     --dev-opacity-border-left-set: 1;
     border-left-color: var(--dev-opacity-border-left);
     border-radius: 0px;
-}
-
-.dev-horizontal-slider:disabled .unity-base-slider__tracker {
-    --dev-opacity-background: var(--dev-border);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-}
-
-.dev-horizontal-slider:disabled .unity-base-slider__dragger {
-    --dev-opacity-background: var(--dev-muted);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
 }
 
 .header {

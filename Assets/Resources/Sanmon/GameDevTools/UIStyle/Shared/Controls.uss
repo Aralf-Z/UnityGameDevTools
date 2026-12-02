@@ -60,6 +60,54 @@
     border-width: 1px;
 }
 
+/* 状态配色由各主题的独立变量提供, 勾选图案与底色分别染色. */
+.dev-desktop .unity-toggle:checked .unity-toggle__checkmark {
+    --dev-opacity-background: var(--toggle-checked-background);
+    --dev-opacity-background-set: 1;
+    background-color: var(--dev-opacity-background);
+    --dev-opacity-border-top: var(--toggle-checked-border);
+    --dev-opacity-border-top-set: 1;
+    border-top-color: var(--dev-opacity-border-top);
+    --dev-opacity-border-right: var(--toggle-checked-border);
+    --dev-opacity-border-right-set: 1;
+    border-right-color: var(--dev-opacity-border-right);
+    --dev-opacity-border-bottom: var(--toggle-checked-border);
+    --dev-opacity-border-bottom-set: 1;
+    border-bottom-color: var(--dev-opacity-border-bottom);
+    --dev-opacity-border-left: var(--toggle-checked-border);
+    --dev-opacity-border-left-set: 1;
+    border-left-color: var(--dev-opacity-border-left);
+    --dev-opacity-image-tint: var(--toggle-checkmark);
+    --dev-opacity-image-tint-set: 1;
+    -unity-background-image-tint-color: var(--dev-opacity-image-tint);
+}
+
+.dev-desktop .unity-toggle:checked:hover .unity-toggle__checkmark {
+    --dev-opacity-background: var(--toggle-checked-hover-background);
+}
+
+.dev-desktop .unity-toggle:disabled .unity-toggle__checkmark,
+.dev-desktop .unity-toggle:checked:disabled .unity-toggle__checkmark {
+    --dev-opacity-background: var(--dev-input);
+    --dev-opacity-background-set: 1;
+    background-color: var(--dev-opacity-background);
+    --dev-opacity-border-top: var(--dev-border);
+    --dev-opacity-border-top-set: 1;
+    border-top-color: var(--dev-opacity-border-top);
+    --dev-opacity-border-right: var(--dev-border);
+    --dev-opacity-border-right-set: 1;
+    border-right-color: var(--dev-opacity-border-right);
+    --dev-opacity-border-bottom: var(--dev-border);
+    --dev-opacity-border-bottom-set: 1;
+    border-bottom-color: var(--dev-opacity-border-bottom);
+    --dev-opacity-border-left: var(--dev-border);
+    --dev-opacity-border-left-set: 1;
+    border-left-color: var(--dev-opacity-border-left);
+    --dev-opacity-image-tint: var(--dev-muted);
+    --dev-opacity-image-tint-set: 1;
+    -unity-background-image-tint-color: var(--dev-opacity-image-tint);
+}
+
 .floating-settings .setting-row.unity-toggle {
     flex-direction: row;
     align-items: center;
@@ -144,6 +192,81 @@
     height: var(--scrollbar-size);
     min-height: var(--scrollbar-size);
     max-height: var(--scrollbar-size);
+}
+
+/* 滚动条和数值滑条各自提供颜色, 共用原生滑块的状态实现. */
+.dev-desktop .unity-scroller {
+    --control-track: var(--scrollbar-track);
+    --control-thumb: var(--scrollbar-thumb);
+    --control-thumb-border: var(--scrollbar-thumb-border);
+    --control-thumb-hover: var(--scrollbar-thumb-hover);
+    --control-thumb-active: var(--scrollbar-thumb-active);
+    --control-disabled-track: var(--scrollbar-track);
+    --control-disabled-thumb: var(--scrollbar-disabled-thumb);
+    --dev-opacity-background: transparent;
+    --dev-opacity-background-set: 1;
+    background-color: var(--dev-opacity-background);
+}
+
+.dev-desktop .dev-horizontal-slider {
+    --control-track: var(--slider-track);
+    --control-thumb: var(--slider-thumb);
+    --control-thumb-border: var(--slider-thumb-border);
+    --control-thumb-hover: var(--slider-thumb-hover);
+    --control-thumb-active: var(--slider-thumb-active);
+    --control-disabled-track: var(--slider-disabled-track);
+    --control-disabled-thumb: var(--slider-disabled-thumb);
+}
+
+.dev-desktop .unity-base-slider__tracker {
+    --dev-opacity-background: var(--control-track);
+    --dev-opacity-background-set: 1;
+    background-color: var(--dev-opacity-background);
+}
+
+.dev-desktop .unity-base-slider__dragger {
+    --dev-opacity-background: var(--control-thumb);
+    --dev-opacity-background-set: 1;
+    background-color: var(--dev-opacity-background);
+    --dev-opacity-border-top: var(--control-thumb-border);
+    --dev-opacity-border-top-set: 1;
+    border-top-color: var(--dev-opacity-border-top);
+    --dev-opacity-border-right: var(--control-thumb-border);
+    --dev-opacity-border-right-set: 1;
+    border-right-color: var(--dev-opacity-border-right);
+    --dev-opacity-border-bottom: var(--control-thumb-border);
+    --dev-opacity-border-bottom-set: 1;
+    border-bottom-color: var(--dev-opacity-border-bottom);
+    --dev-opacity-border-left: var(--control-thumb-border);
+    --dev-opacity-border-left-set: 1;
+    border-left-color: var(--dev-opacity-border-left);
+}
+
+.dev-desktop .unity-base-slider__dragger:hover {
+    --dev-opacity-background: var(--control-thumb-hover);
+}
+
+.dev-desktop .unity-base-slider:focus .unity-base-slider__dragger {
+    --dev-opacity-border-top: var(--control-thumb-hover);
+    --dev-opacity-border-right: var(--control-thumb-hover);
+    --dev-opacity-border-bottom: var(--control-thumb-hover);
+    --dev-opacity-border-left: var(--control-thumb-hover);
+}
+
+.dev-desktop .unity-base-slider__drag-container:active .unity-base-slider__dragger {
+    --dev-opacity-background: var(--control-thumb-active);
+}
+
+.dev-desktop .unity-base-slider:disabled .unity-base-slider__tracker {
+    --dev-opacity-background: var(--control-disabled-track);
+}
+
+.dev-desktop .unity-base-slider:disabled .unity-base-slider__drag-container .unity-base-slider__dragger {
+    --dev-opacity-background: var(--control-disabled-thumb);
+    --dev-opacity-border-top: var(--dev-border);
+    --dev-opacity-border-right: var(--dev-border);
+    --dev-opacity-border-bottom: var(--dev-border);
+    --dev-opacity-border-left: var(--dev-border);
 }
 
 .console-log-body, .console-log-type, .suggestion-list .list-item-text {
@@ -547,8 +670,20 @@ Button.floating-settings-button.icon-control {
 .context-menu-root .unity-base-dropdown__item {
     min-height: var(--menu-row-height);
     margin: 0;
-    padding: 4px 10px;
-    border-width: 0;
+    padding: 3px 9px;
+    border-width: 1px;
+    --dev-opacity-border-top: transparent;
+    --dev-opacity-border-top-set: 1;
+    border-top-color: var(--dev-opacity-border-top);
+    --dev-opacity-border-right: transparent;
+    --dev-opacity-border-right-set: 1;
+    border-right-color: var(--dev-opacity-border-right);
+    --dev-opacity-border-bottom: transparent;
+    --dev-opacity-border-bottom-set: 1;
+    border-bottom-color: var(--dev-opacity-border-bottom);
+    --dev-opacity-border-left: transparent;
+    --dev-opacity-border-left-set: 1;
+    border-left-color: var(--dev-opacity-border-left);
     --dev-opacity-background: transparent;
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
@@ -558,6 +693,18 @@ Button.floating-settings-button.icon-control {
     --dev-opacity-background: var(--menu-hover-background);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
+    --dev-opacity-border-top: var(--menu-hover-border);
+    --dev-opacity-border-top-set: 1;
+    border-top-color: var(--dev-opacity-border-top);
+    --dev-opacity-border-right: var(--menu-hover-border);
+    --dev-opacity-border-right-set: 1;
+    border-right-color: var(--dev-opacity-border-right);
+    --dev-opacity-border-bottom: var(--menu-hover-border);
+    --dev-opacity-border-bottom-set: 1;
+    border-bottom-color: var(--dev-opacity-border-bottom);
+    --dev-opacity-border-left: var(--menu-hover-border);
+    --dev-opacity-border-left-set: 1;
+    border-left-color: var(--dev-opacity-border-left);
 }
 
 .context-menu-root .unity-base-dropdown__item:hover .unity-base-dropdown__label,
@@ -565,12 +712,16 @@ Button.floating-settings-button.icon-control {
     color: var(--menu-hover-text);
 }
 
-.context-menu-root .unity-base-dropdown__item-content {
+.context-menu-root .unity-base-dropdown__item-content,
+.context-menu-root .unity-base-dropdown__item:hover > .unity-base-dropdown__item-content {
     flex-grow: 1;
     align-items: center;
     margin: 0;
     padding: 0;
     border-width: 0;
+    --dev-opacity-background: transparent;
+    --dev-opacity-background-set: 1;
+    background-color: var(--dev-opacity-background);
 }
 
 .context-menu-root .unity-base-dropdown__label {
@@ -590,8 +741,8 @@ Button.floating-settings-button.icon-control {
 }
 
 .context-menu-root.context-action-menu .unity-base-dropdown__item {
-    padding-left: 6px;
-    padding-right: 6px;
+    padding-left: 5px;
+    padding-right: 5px;
 }
 
 /* 宏的工具区覆盖在卡片内侧, 保持拖动手柄与装饰标记互不挤占正文. */
