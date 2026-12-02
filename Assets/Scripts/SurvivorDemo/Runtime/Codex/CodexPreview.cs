@@ -19,6 +19,9 @@ namespace Sanmon.SurvivorDemo
         private readonly Camera _camera;
         private readonly Material _prototype;
         private readonly Dictionary<Color, Material> _materials = new();
+        private readonly EnemyVisuals _enemyVisuals = new();
+        private EnemySkillVisuals _enemySkillPreview;
+        private float _previewTime;
         private Transform _model;
         private bool _visible;
         private bool _disposed;
@@ -61,6 +64,8 @@ namespace Sanmon.SurvivorDemo
 
         public void Show(CodexEntry entry)
         {
+            _enemySkillPreview?.Dispose();
+            _enemySkillPreview = null;
             if (_model != null)
             {
                 _model.gameObject.SetActive(false);
@@ -98,6 +103,8 @@ namespace Sanmon.SurvivorDemo
         public void Tick(float deltaTime)
         {
             if (!_visible || Texture == null) return;
+            _previewTime += Mathf.Min(deltaTime, 0.1f);
+            _enemySkillPreview?.Tick(_previewTime);
             if (_model != null) _model.Rotate(0, Mathf.Min(deltaTime, 0.1f) * 18, 0, Space.Self);
             var previous = RenderTexture.active;
             try { _camera.Render(); }
@@ -167,6 +174,8 @@ namespace Sanmon.SurvivorDemo
             UnityEngine.Object.Destroy(_root);
             foreach (var material in _materials.Values) UnityEngine.Object.Destroy(material);
             _materials.Clear();
+            _enemyVisuals.Dispose();
+            _enemySkillPreview?.Dispose();
             if (_scene.IsValid() && _scene.isLoaded) SceneManager.UnloadSceneAsync(_scene);
         }
     }

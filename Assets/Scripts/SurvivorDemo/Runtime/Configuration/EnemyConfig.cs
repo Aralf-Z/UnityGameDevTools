@@ -22,7 +22,6 @@ namespace Sanmon.SurvivorDemo
         public int score = 10;
         public float radius = 0.45f;
         public string bodyColor = "#F28673";
-        public string shape = "Capsule";
         [JsonConverter(typeof(Vector3JsonConverter))]
         public Vector3 scaleMin = new(0.64f, 0.73f, 0.64f);
         [JsonConverter(typeof(Vector3JsonConverter))]
@@ -32,7 +31,6 @@ namespace Sanmon.SurvivorDemo
         public float skillDamageMultiplier = 1;
         public string[] skills = { "WarriorSlash" };
         [NonSerialized] public Color color;
-        [NonSerialized] public PrimitiveType primitive;
 
         public float HealthAtWave(int wave) => health * (1 + (Mathf.Max(1, wave) - 1) * healthGrowthPerWave);
     }
@@ -91,8 +89,6 @@ namespace Sanmon.SurvivorDemo
                 Configuration.ValidateNumber(enemy.radius, 0.05f, 5, "碰撞半径");
                 if (!ColorUtility.TryParseHtmlString(enemy.bodyColor, out enemy.color))
                     throw new ArgumentException(enemy.id + " 的外观颜色必须是有效的 HTML 颜色。");
-                if (Array.IndexOf(Enemies.shapes, enemy.shape) < 0 || !Enum.TryParse(enemy.shape, out enemy.primitive))
-                    throw new ArgumentException(enemy.id + " 的形状必须为 Cube、Sphere、Capsule 或 Cylinder。");
                 ValidateScaleRange(enemy);
                 Configuration.ValidateNumber(enemy.preferredDistance, 0, 25, "怪物保持距离");
                 Configuration.ValidateNumber(enemy.skillDamageMultiplier, 0, 100, "怪物技能伤害倍率");
@@ -127,7 +123,6 @@ namespace Sanmon.SurvivorDemo
     public static class Enemies
     {
         public const string ASSET_PATH = Configuration.ASSET_DIRECTORY + "/Enemies.json";
-        public static readonly string[] shapes = { "Cube", "Sphere", "Capsule", "Cylinder" };
         public static readonly string[] archetypes = { "Tank", "Warrior", "Agile", "Ranged" };
 
         public static EnemyCatalog Parse(string json)

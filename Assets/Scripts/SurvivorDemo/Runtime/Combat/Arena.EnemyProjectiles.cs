@@ -25,18 +25,34 @@ namespace Sanmon.SurvivorDemo
                 projectile.radius = skill.projectileRadius;
                 projectile.createdAt = Stats.Elapsed;
                 projectile.expiresAt = Stats.Elapsed + skill.projectileLifetime;
-                projectile.body.sharedMaterial = MaterialFor(skill.color);
-                projectile.root.localScale = Vector3.one * (skill.projectileRadius * 2);
+                SetEnemyProjectileAppearance(projectile, skill);
                 projectile.root.position = projectile.position + Vector3.up * 0.8f;
+                projectile.root.rotation = Quaternion.LookRotation(projectile.direction);
                 projectile.root.gameObject.SetActive(true);
+                projectile.trail.Clear();
+                projectile.trail.emitting = true;
                 _enemyProjectiles.Add(projectile);
             }
         }
 
         private EnemyProjectile CreateEnemyProjectile()
         {
-            var body = Shape("Enemy Projectile", PrimitiveType.Sphere, _world, Vector3.zero, Vector3.one * 0.3f, Palette.Enemy);
-            return new EnemyProjectile { root = body.transform, body = body };
+            var body = _enemyVisuals.CreateProjectile(_world);
+            var trail = body.gameObject.AddComponent<TrailRenderer>();
+            trail.sharedMaterial = _enemySkillVisuals.TrailMaterial;
+            trail.time = 0.20f; trail.minVertexDistance = 0.08f;
+            trail.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            trail.receiveShadows = false;
+            trail.widthCurve = AnimationCurve.Linear(0, 1, 1, 0);
+            return new EnemyProjectile { root = body.transform, body = body, trail = trail };
+        }
+
+        private static void SetEnemyProjectileAppearance(EnemyProjectile projectile, EnemySkillDefinition skill)
+        {
+            projectile.root.localScale = new Vector3(skill.projectileRadius * 2, skill.projectileRadius * 2, skill.projectileRadius * 3.5f);
+            projectile.trail.widthMultiplier = skill.projectileRadius * 1.8f;
+            projectile.trail.startColor = EnemySkillVisuals.HostileColor(skill.color);
+            projectile.trail.endColor = Palette.Alpha(Palette.DangerDark, 0);
         }
 
         private void TickEnemyProjectiles(float deltaTime)
@@ -53,6 +69,7 @@ namespace Sanmon.SurvivorDemo
                 projectile.root.position = projectile.position + Vector3.up * 0.8f;
                 if (!hit && Stats.Elapsed < projectile.expiresAt) continue;
                 if (hit && projectile.damage > 0) HurtPlayer(projectile.damage);
+                if (hit) _enemySkillVisuals.Impact(_enemySkills.Get(projectile.skillId), projectile.position, projectile.direction, projectile.radius + 0.4f, Stats.Elapsed);
                 RecycleEnemyProjectile(i);
                 if (HasEnded) return;
             }
@@ -61,6 +78,8 @@ namespace Sanmon.SurvivorDemo
         private void RecycleEnemyProjectile(int index)
         {
             var projectile = _enemyProjectiles[index];
+            projectile.trail.emitting = false;
+            projectile.trail.Clear();
             projectile.root.gameObject.SetActive(false);
             _enemyProjectilePool.Push(projectile);
             _enemyProjectiles.RemoveAt(index);
@@ -86,8 +105,7 @@ namespace Sanmon.SurvivorDemo
                 projectile.speed = skill.projectileSpeed;
                 projectile.radius = skill.projectileRadius;
                 projectile.expiresAt = projectile.createdAt + skill.projectileLifetime;
-                projectile.root.localScale = Vector3.one * (skill.projectileRadius * 2);
-                projectile.body.sharedMaterial = MaterialFor(skill.color);
+                SetEnemyProjectileAppearance(projectile, skill);
                 if (Stats.Elapsed >= projectile.expiresAt || i >= _enemySkills.projectileLimit) RecycleEnemyProjectile(i);
             }
         }
@@ -96,6 +114,7 @@ namespace Sanmon.SurvivorDemo
         {
             public Transform root;
             public Renderer body;
+            public TrailRenderer trail;
             public string enemyId, skillId;
             public Vector3 position, direction;
             public float damage, speed, radius, createdAt, expiresAt;

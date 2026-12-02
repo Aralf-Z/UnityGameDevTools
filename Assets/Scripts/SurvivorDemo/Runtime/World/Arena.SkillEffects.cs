@@ -147,7 +147,12 @@ namespace Sanmon.SurvivorDemo
             root.SetParent(_world, false);
             root.gameObject.AddComponent<MeshFilter>().sharedMesh = _playerBody.GetComponent<MeshFilter>().sharedMesh;
             var renderer = root.gameObject.AddComponent<MeshRenderer>();
-            renderer.sharedMaterial = EffectMaterial(); renderer.shadowCastingMode = ShadowCastingMode.Off; renderer.receiveShadows = false;
+            if (_afterimageMaterial == null)
+            {
+                _afterimageMaterial = new Material(Resources.Load<Shader>("SurvivorDemo/CharacterAfterimage")) { name = "Player Silhouette Afterimage" };
+                _materials.Add(_afterimageMaterial);
+            }
+            renderer.sharedMaterial = _afterimageMaterial; renderer.shadowCastingMode = ShadowCastingMode.Off; renderer.receiveShadows = false;
             return new DashGhost { root = root, renderer = renderer };
         }
 

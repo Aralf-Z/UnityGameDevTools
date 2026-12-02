@@ -19,6 +19,7 @@ namespace Sanmon.SurvivorDemo
         private void SynchronizeEnemySkills(Enemy enemy, EnemyDefinition definition, EnemySkillCatalog previous, bool reset)
         {
             CancelEnemyCast(enemy);
+            _enemySkillVisuals.ReleaseFollowing(enemy.root);
             enemy.chargeUntil = enemy.guardUntil = enemy.hasteUntil = 0;
             var states = new List<EnemySkillState>();
             foreach (var id in definition.skills)
@@ -82,10 +83,7 @@ namespace Sanmon.SurvivorDemo
             var cast = new EnemyCast { id = skill.id, executeAt = Stats.Elapsed + skill.windup, target = PlayerPosition };
             if (skill.windup > 0)
             {
-                var position = skill.behavior == "Bombard" ? cast.target : enemy.root.position;
-                var radius = skill.radius;
-                if (skill.behavior == "Projectile" || skill.behavior == "Volley" || skill.behavior == "Charge") radius = enemy.radius + 0.4f;
-                cast.telegraph = Burst(position, radius, Palette.Alpha(skill.color, 0.5f), skill.windup, true);
+                cast.telegraph = _enemySkillVisuals.Telegraph(skill, enemy.root.position, cast.target, enemy.radius, Stats.Elapsed);
                 if (cast.telegraph != null) cast.telegraphGeneration = cast.telegraph.generation;
             }
             enemy.cast = cast;
@@ -110,16 +108,16 @@ namespace Sanmon.SurvivorDemo
                 case "Guard":
                     enemy.guardUntil = Stats.Elapsed + skill.duration;
                     enemy.damageReduction = skill.damageReduction;
-                    Burst(enemy.root.position, enemy.radius + 0.5f, skill.color, 0.6f);
+                    _enemySkillVisuals.Impact(skill, enemy.root.position, Vector3.forward, enemy.radius + 0.4f, Stats.Elapsed, enemy.root);
                     break;
                 case "Haste":
                     enemy.hasteUntil = Stats.Elapsed + skill.duration;
                     enemy.hasteMultiplier = skill.moveSpeedMultiplier;
-                    Burst(enemy.root.position, enemy.radius + 0.5f, skill.color, 0.4f);
+                    _enemySkillVisuals.Impact(skill, enemy.root.position, Vector3.forward, enemy.radius + 0.4f, Stats.Elapsed, enemy.root);
                     break;
                 case "Heal":
                     enemy.health = Mathf.Min(enemy.maxHealth, enemy.health + enemy.maxHealth * skill.healPercent);
-                    Burst(enemy.root.position, enemy.radius + 0.5f, skill.color, 0.5f);
+                    _enemySkillVisuals.Impact(skill, enemy.root.position, Vector3.forward, enemy.radius + 0.4f, Stats.Elapsed, enemy.root);
                     break;
             }
         }
@@ -129,14 +127,13 @@ namespace Sanmon.SurvivorDemo
             var delta = PlayerPosition - enemy.root.position;
             var aim = target - enemy.root.position;
             var inArc = aim.sqrMagnitude < 0.001f || delta.sqrMagnitude < 0.001f || Vector3.Dot(aim.normalized, delta.normalized) >= Mathf.Cos(skill.arcAngle * 0.5f * Mathf.Deg2Rad);
-            Burst(enemy.root.position, skill.radius, skill.color, 0.25f);
+            _enemySkillVisuals.Impact(skill, enemy.root.position, aim, skill.radius, Stats.Elapsed);
             if (inArc && delta.sqrMagnitude <= skill.radius * skill.radius && damage > 0) HurtPlayer(damage);
         }
 
         private void EnemyAreaAttack(Vector3 position, EnemySkillDefinition skill, float damage)
         {
-            Burst(position, skill.radius, skill.color, 0.4f);
-            EmitSkillParticles(position, skill.radius, skill.color, false);
+            _enemySkillVisuals.Impact(skill, position, Vector3.forward, skill.radius, Stats.Elapsed);
             if ((PlayerPosition - position).sqrMagnitude <= skill.radius * skill.radius && damage > 0) HurtPlayer(damage);
         }
 
@@ -148,7 +145,7 @@ namespace Sanmon.SurvivorDemo
             enemy.chargeSpeed = skill.chargeSpeed;
             enemy.chargeDamage = damage;
             enemy.chargeHit = false;
-            Burst(enemy.root.position, enemy.radius + 0.5f, skill.color, 0.3f);
+            _enemySkillVisuals.Impact(skill, enemy.root.position, direction, enemy.radius + 0.5f, Stats.Elapsed, enemy.root);
         }
 
         private void CancelEnemyCast(Enemy enemy)
@@ -160,7 +157,7 @@ namespace Sanmon.SurvivorDemo
 
         private void RecycleEnemyTelegraph(EnemyCast cast)
         {
-            if (cast.telegraph != null && cast.telegraph.generation == cast.telegraphGeneration) RecycleRing(cast.telegraph);
+            if (cast.telegraph != null && cast.telegraph.generation == cast.telegraphGeneration) _enemySkillVisuals.Release(cast.telegraph);
         }
 
         private sealed class EnemySkillState
@@ -174,7 +171,7 @@ namespace Sanmon.SurvivorDemo
             public string id;
             public float executeAt;
             public Vector3 target;
-            public RingEffect telegraph;
+            public EnemySkillVisuals.Mark telegraph;
             public int telegraphGeneration;
         }
     }

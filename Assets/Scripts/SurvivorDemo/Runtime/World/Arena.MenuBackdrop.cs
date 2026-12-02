@@ -42,11 +42,18 @@ namespace Sanmon.SurvivorDemo
                 Shape("Closeup Grid Z", PrimitiveType.Cube, parent, new Vector3(0, 0.006f, coordinate), new Vector3(24, 0.012f, 0.025f), Palette.Grid);
             }
             Shape("Closeup Player Marker", PrimitiveType.Cylinder, parent, new Vector3(3, 0.03f, 0), new Vector3(2.1f, 0.03f, 2.1f), Palette.Player);
-            Shape("Closeup Player", PrimitiveType.Capsule, parent, new Vector3(3, 1.4f, 0), new Vector3(1.1f, 1.4f, 1.1f), Palette.Player);
+            var player = _enemyVisuals.CreatePlayer(parent).transform;
+            player.localPosition = new Vector3(3, 0, 0);
+            player.localScale *= 1.4f;
+            player.localRotation = Quaternion.Euler(0, 155, 0);
             Shape("Closeup Pillar", PrimitiveType.Cylinder, parent, new Vector3(5, 2, 4), new Vector3(2.2f, 2, 2.2f), Palette.Violet);
             Shape("Closeup Pillar Left", PrimitiveType.Cylinder, parent, new Vector3(-5, 1.5f, 3), new Vector3(1.8f, 1.5f, 1.8f), Palette.Violet);
             Shape("Closeup Block", PrimitiveType.Cube, parent, new Vector3(-4, 0.8f, -1), new Vector3(1.6f, 1.6f, 1.6f), Palette.Tank);
-            Shape("Closeup Enemy", PrimitiveType.Capsule, parent, new Vector3(-1, 0.9f, 4), new Vector3(0.8f, 0.9f, 0.8f), Palette.Enemy);
+            var enemy = _enemyVisuals.Create(parent);
+            var definition = System.Array.Find(_enemyCatalog.enemies, item => item.archetype == "Warrior") ?? _enemyCatalog.enemies[0];
+            _enemyVisuals.Apply(enemy, definition, EnemyVisuals.ModelScale(definition, 0.5f));
+            enemy.transform.localPosition = new Vector3(-1, 0, 4);
+            enemy.transform.localRotation = Quaternion.Euler(0, 155, 0);
         }
 
         private void RefreshMenuBackdrop()

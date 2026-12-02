@@ -12,7 +12,6 @@ namespace Sanmon.SurvivorDemo
             public Transform root, healthBar, bar;
             public Renderer body;
             public string id;
-            public PrimitiveType shape;
             public int spawnWave;
             public int combatTextIndex = -1;
             public SkillKind freezeSource, slowSource, bleedSource;

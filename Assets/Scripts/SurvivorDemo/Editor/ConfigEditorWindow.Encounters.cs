@@ -175,7 +175,7 @@ namespace Sanmon.SurvivorDemo.Editor
             DrawEnemyIdentity(enemy);
             AddText("怪物名称", path + ".displayName");
             DrawEnemyClassification(path, enemy);
-            DrawEnemyShape(path, enemy);
+            DrawEnemySize(path);
             AddToggle("重型怪物（使用重型击退倍率）", path + ".heavy");
             AddNumber(_content, "基础生命", path + ".health");
             AddNumber(_content, "每波生命增长比例", path + ".healthGrowthPerWave");
@@ -222,7 +222,7 @@ namespace Sanmon.SurvivorDemo.Editor
         {
             var enemy = document.enemies.enemies[selectedEnemy];
             if (_preview != null)
-                _preview.text = "系别: " + enemy.archetype + " / 强度: " + enemy.strength + "\n形状: " + enemy.shape + " / Scale: " + enemy.scaleMin + "–" + enemy.scaleMax + "\n技能: " + string.Join("、", enemy.skills) + "\n第 " + _previewWave + " 波生命: " + enemy.HealthAtWave(_previewWave).ToString("0.##") + "\n移动速度: " + enemy.moveSpeed + "\n接触伤害: " + enemy.contactDamage + " / " + enemy.contactInterval + " 秒\n掉落经验: " + enemy.experience + "\n击杀积分: " + enemy.score;
+                _preview.text = "系别: " + enemy.archetype + " / 强度: " + enemy.strength + "\n固定造型 / Scale: " + enemy.scaleMin + "–" + enemy.scaleMax + "\n技能: " + string.Join("、", enemy.skills) + "\n第 " + _previewWave + " 波生命: " + enemy.HealthAtWave(_previewWave).ToString("0.##") + "\n移动速度: " + enemy.moveSpeed + "\n接触伤害: " + enemy.contactDamage + " / " + enemy.contactInterval + " 秒\n掉落经验: " + enemy.experience + "\n击杀积分: " + enemy.score;
         }
     }
 }

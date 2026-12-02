@@ -20,11 +20,9 @@ namespace Sanmon.SurvivorDemo.Editor
             _content.Add(new HelpBox("ID 可自定义且必须唯一。修改 ID 会同步波次中的引用。删除怪物会移除开局及入场生成组中的引用; 若某波敌人池因此为空, 自动使用剩余第一种怪物。", HelpBoxMessageType.Info));
         }
 
-        private void DrawEnemyShape(string path, EnemyDefinition enemy)
+        private void DrawEnemySize(string path)
         {
-            var shape = new DropdownField("形状", new[] { "立方体", "球体", "胶囊体", "圆柱体" }.ToList(), Mathf.Max(0, Array.IndexOf(Enemies.shapes, enemy.shape)));
-            shape.RegisterValueChangedCallback(_ => Change(path + ".shape", target => target.stringValue = Enemies.shapes[shape.index]));
-            _content.Add(shape);
+            _content.Add(new HelpBox("怪物使用固定造型，随系别与强度自动匹配；可调整颜色和随机大小。", HelpBoxMessageType.Info));
             var minimum = new Vector3Field("最小 Scale");
             minimum.BindProperty(_serialized.FindProperty(path + ".scaleMin"));
             _content.Add(minimum);

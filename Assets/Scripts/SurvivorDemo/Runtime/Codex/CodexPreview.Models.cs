@@ -17,15 +17,17 @@ namespace Sanmon.SurvivorDemo
 
         private void AddPlayer(Vector3 position)
         {
-            AddShape("Player", PrimitiveType.Capsule, _model, position + Vector3.up * 1.05f, new Vector3(0.85f, 1, 0.85f), Palette.Player);
+            var body = _enemyVisuals.CreatePlayer(_model, PREVIEW_LAYER);
+            body.transform.localPosition = position;
+            body.transform.localRotation = Quaternion.Euler(0, 145, 0);
             AddShape("Player marker", PrimitiveType.Cylinder, _model, position + Vector3.up * 0.035f, new Vector3(1.25f, 0.025f, 1.25f), Palette.Shadow);
         }
 
         private void AddEnemy(EnemyDefinition enemy)
         {
-            var scale = Vector3.Lerp(enemy.scaleMin, enemy.scaleMax, 0.5f);
-            var halfHeight = enemy.primitive == PrimitiveType.Capsule || enemy.primitive == PrimitiveType.Cylinder ? scale.y : scale.y * 0.5f;
-            AddShape(enemy.displayName, enemy.primitive, _model, Vector3.up * halfHeight, scale, enemy.color);
+            var body = _enemyVisuals.Create(_model, PREVIEW_LAYER);
+            _enemyVisuals.Apply(body, enemy, EnemyVisuals.ModelScale(enemy, 0.5f));
+            body.transform.localRotation = Quaternion.Euler(0, 145, 0);
         }
 
         private void AddSkill(CodexEntry entry)
@@ -124,24 +126,17 @@ namespace Sanmon.SurvivorDemo
 
         private void AddEnemySkill(EnemySkillDefinition skill)
         {
-            switch (skill.behavior)
+            _enemySkillPreview = new EnemySkillVisuals(_model, PREVIEW_LAYER);
+            var origin = _model.position;
+            var mark = _enemySkillPreview.Telegraph(skill, origin, origin + Vector3.back * 4, 0.6f, _previewTime);
+            if (mark != null) mark.preview = true;
+            if (skill.behavior != "Projectile" && skill.behavior != "Volley") return;
+            for (var i = 0; i < Mathf.Min(skill.projectileCount, 7); i++)
             {
-                case "Projectile":
-                case "Volley": AddProjectiles(skill.projectileCount, skill.color, false); break;
-                case "Charge":
-                case "Haste": AddDash(skill.color); break;
-                case "Guard":
-                    AddShape("Shield", PrimitiveType.Cube, _model, new Vector3(0, 1.2f, 0), new Vector3(1.6f, 2, 0.25f), skill.color);
-                    AddShape("Shield boss", PrimitiveType.Sphere, _model, new Vector3(0, 1.2f, -0.2f), Vector3.one * 0.5f, Palette.Gold);
-                    break;
-                case "Heal":
-                    AddShape("Heal vertical", PrimitiveType.Cube, _model, Vector3.up * 1.3f, new Vector3(0.45f, 2.1f, 0.4f), skill.color);
-                    AddShape("Heal horizontal", PrimitiveType.Cube, _model, Vector3.up * 1.3f, new Vector3(1.7f, 0.45f, 0.4f), skill.color);
-                    break;
-                default:
-                    AddRing(_model, 2, skill.color);
-                    AddShape("Impact core", PrimitiveType.Sphere, _model, Vector3.up * 0.7f, Vector3.one * 0.8f, skill.color);
-                    break;
+                var bolt = _enemyVisuals.CreateProjectile(_model, PREVIEW_LAYER).transform;
+                bolt.localRotation = Quaternion.Euler(0, 180 + (i - (skill.projectileCount - 1) * 0.5f) * skill.projectileSpread, 0);
+                bolt.localPosition = bolt.localRotation * Vector3.forward * 2 + Vector3.up * 0.6f;
+                bolt.localScale = Vector3.one * 0.6f;
             }
         }
     }

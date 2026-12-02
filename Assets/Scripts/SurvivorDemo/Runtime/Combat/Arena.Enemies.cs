@@ -25,7 +25,6 @@ namespace Sanmon.SurvivorDemo
                 enemy.spawnWave = Stats.Wave;
                 enemy.health = enemy.maxHealth = definition.HealthAtWave(enemy.spawnWave);
                 RefreshEnemyHealthBar(enemy);
-                enemy.body.sharedMaterial = MaterialFor(definition.color);
                 enemy.contactAt = enemy.orbitAt = enemy.frozenUntil = enemy.flashUntil = 0;
                 enemy.bleedUntil = enemy.nextBleedAt = 0;
                 enemy.slowUntil = 0;
@@ -35,6 +34,7 @@ namespace Sanmon.SurvivorDemo
                 enemy.knockbackVelocity = Vector3.zero;
                 SynchronizeEnemySkills(enemy, definition, null, true);
                 enemy.body.SetPropertyBlock(null);
+                enemy.body.transform.localRotation = Quaternion.identity;
                 enemy.root.gameObject.SetActive(true);
                 _enemies.Add(enemy);
             }
@@ -47,7 +47,7 @@ namespace Sanmon.SurvivorDemo
             for (var i = _enemies.Count - 1; i >= 0; i--)
             {
                 if (grantExperience) KillEnemy(i);
-                else { var enemy = _enemies[i]; CancelEnemyCast(enemy); enemy.root.gameObject.SetActive(false); _enemyPool[enemy.id].Push(enemy); _enemies.RemoveAt(i); }
+                else { var enemy = _enemies[i]; CancelEnemyCast(enemy); _enemySkillVisuals.ReleaseFollowing(enemy.root); enemy.root.gameObject.SetActive(false); _enemyPool[enemy.id].Push(enemy); _enemies.RemoveAt(i); }
             }
             return count;
         }
@@ -79,6 +79,13 @@ namespace Sanmon.SurvivorDemo
                 enemy.root.position = Constrain(enemy.root.position + (movement + enemy.knockbackVelocity) * dt, enemy.radius);
                 enemy.knockbackVelocity *= Mathf.Exp(-enemy.knockbackDecay * dt);
                 if (!frozen && !knockedBack && delta.sqrMagnitude > 0.01f) enemy.body.transform.rotation = Quaternion.LookRotation(delta);
+                // 只做轻微呼吸/悬浮；不增加骨骼、组件或每帧分配，冰冻时停住。
+                if (!frozen)
+                {
+                    var phase = Stats.Elapsed * 3 + enemy.sizeSample * Mathf.PI * 2;
+                    var amplitude = definition.archetype == "Ranged" ? 0.045f : 0.012f;
+                    enemy.body.transform.localPosition = Vector3.up * ((Mathf.Sin(phase) + 1) * amplitude);
+                }
                 if (Stats.Elapsed >= enemy.flashUntil)
                 {
                     if (frozen) { _flash.SetColor("_Color", Palette.Frost); enemy.body.SetPropertyBlock(_flash); }

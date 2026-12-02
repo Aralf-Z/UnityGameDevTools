@@ -15,6 +15,9 @@ namespace Sanmon.SurvivorDemo
         private MaterialPropertyBlock _flash;
         private Material _surfacePrototype;
         private Material _effectMaterial;
+        private EnemyVisuals _enemyVisuals;
+        private EnemySkillVisuals _enemySkillVisuals;
+        private Material _afterimageMaterial;
         private readonly List<RingEffect> _effects = new();
         private readonly Stack<RingEffect> _effectPool = new();
         private readonly List<ParticleEffect> _particleEffects = new();
@@ -40,15 +43,17 @@ namespace Sanmon.SurvivorDemo
         private void BuildWorld()
         {
             _flash = new MaterialPropertyBlock();
+            _enemyVisuals = new EnemyVisuals();
             _surfacePrototype = Resources.Load<Material>("SurvivorDemo/Surface");
             if (_surfacePrototype == null) throw new System.InvalidOperationException("Missing SurvivorDemo/Surface material resource.");
             _world = new GameObject("Survivor Runtime World").transform;
             _world.SetParent(transform, false);
+            _enemySkillVisuals = new EnemySkillVisuals(_world);
             Shape("Surround", PrimitiveType.Cube, _world, new Vector3(0, -0.6f, 0), new Vector3(180, 0.3f, 180), Palette.Shadow);
             BuildTerrain();
-            _player = new GameObject("Player Capsule").transform;
+            _player = new GameObject("Player Ranger").transform;
             _player.SetParent(_world, false);
-            _playerBody = Shape("Player", PrimitiveType.Capsule, _player, Vector3.up * 1.05f, new Vector3(0.85f, 1, 0.85f), Palette.Player).transform;
+            _playerBody = _enemyVisuals.CreatePlayer(_player).transform;
             Shape("Player Marker", PrimitiveType.Cylinder, _player, Vector3.up * 0.035f, new Vector3(1.25f, 0.025f, 1.25f), Palette.Shadow);
             ConfigureOrbiters();
 
@@ -143,18 +148,10 @@ namespace Sanmon.SurvivorDemo
         private void ApplyEnemyAppearance(Enemy enemy, EnemyDefinition definition)
         {
             var scale = Vector3.Lerp(definition.scaleMin, definition.scaleMax, enemy.sizeSample);
-            if (enemy.body == null || enemy.shape != definition.primitive)
-            {
-                if (enemy.body != null) Destroy(enemy.body.gameObject);
-                enemy.body = Shape("Body", definition.primitive, enemy.root, Vector3.zero, scale, definition.color);
-                enemy.shape = definition.primitive;
-            }
-            var halfHeight = scale.y * 0.5f;
-            if (definition.primitive == PrimitiveType.Capsule || definition.primitive == PrimitiveType.Cylinder) halfHeight = scale.y;
-            enemy.body.transform.localScale = scale;
-            enemy.body.transform.localPosition = Vector3.up * halfHeight;
-            enemy.body.sharedMaterial = MaterialFor(definition.color);
-            enemy.healthBar.localPosition = Vector3.up * (halfHeight * 2 + 0.35f);
+            if (enemy.body == null) enemy.body = _enemyVisuals.Create(enemy.root);
+            _enemyVisuals.Apply(enemy.body, definition, EnemyVisuals.ModelScale(definition, enemy.sizeSample));
+            var meshHeight = enemy.body.GetComponent<MeshFilter>().sharedMesh.bounds.max.y * enemy.body.transform.localScale.y;
+            enemy.healthBar.localPosition = Vector3.up * (meshHeight + 0.35f);
             enemy.root.name = definition.displayName + " (" + definition.id + ")";
             var midpoint = (definition.scaleMin + definition.scaleMax) * 0.5f;
             enemy.radius = definition.radius * Mathf.Max(scale.x, scale.z) / Mathf.Max(midpoint.x, midpoint.z);
@@ -302,6 +299,8 @@ namespace Sanmon.SurvivorDemo
             RenderSettings.ambientMode = _oldAmbientMode;
             RenderSettings.ambientLight = _oldAmbient;
             if (_world != null) Destroy(_world.gameObject);
+            _enemyVisuals?.Dispose();
+            _enemySkillVisuals?.Dispose();
             foreach (var material in _materials) Destroy(material);
             foreach (var clip in _tones) Destroy(clip);
             foreach (var icon in _presetIcons.Values) { Destroy(icon.texture); Destroy(icon); }

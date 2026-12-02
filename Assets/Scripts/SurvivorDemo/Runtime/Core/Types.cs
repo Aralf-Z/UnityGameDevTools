@@ -56,6 +56,9 @@ namespace Sanmon.SurvivorDemo
         public static readonly Color Muted = Hex("94ABB4");
         public static readonly Color Shadow = Hex("0C1B25");
         public static readonly Color Light = Hex("FFE8C5");
+        public static readonly Color Danger = Hex("F0443C");
+        public static readonly Color DangerHot = Hex("FFBC73");
+        public static readonly Color DangerDark = Hex("430F24");
         public static Color Alpha(Color color, float alpha) { color.a = alpha; return color; }
         private static Color Hex(string value) { ColorUtility.TryParseHtmlString("#" + value, out var color); return color; }
     }

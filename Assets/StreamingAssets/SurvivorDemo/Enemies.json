@@ -15,7 +15,6 @@
       "score": 40,
       "radius": 0.85,
       "bodyColor": "#CC668A",
-      "shape": "Cube",
       "scaleMin": {
         "x": 1.38,
         "y": 1.656,
@@ -47,7 +46,6 @@
       "score": 60,
       "radius": 0.95,
       "bodyColor": "#A96086",
-      "shape": "Cube",
       "scaleMin": {
         "x": 1.656,
         "y": 1.84,
@@ -80,7 +78,6 @@
       "score": 150,
       "radius": 1.2,
       "bodyColor": "#9673B3",
-      "shape": "Cylinder",
       "scaleMin": {
         "x": 1.748,
         "y": 1.518,
@@ -113,7 +110,6 @@
       "score": 10,
       "radius": 0.45,
       "bodyColor": "#F28673",
-      "shape": "Capsule",
       "scaleMin": {
         "x": 0.644,
         "y": 0.736,
@@ -145,7 +141,6 @@
       "score": 30,
       "radius": 0.55,
       "bodyColor": "#E87455",
-      "shape": "Capsule",
       "scaleMin": {
         "x": 0.782,
         "y": 0.92,
@@ -178,7 +173,6 @@
       "score": 200,
       "radius": 0.7,
       "bodyColor": "#C85E4D",
-      "shape": "Capsule",
       "scaleMin": {
         "x": 0.966,
         "y": 1.15,
@@ -211,7 +205,6 @@
       "score": 15,
       "radius": 0.45,
       "bodyColor": "#E9CC7B",
-      "shape": "Capsule",
       "scaleMin": {
         "x": 0.598,
         "y": 0.69,
@@ -243,7 +236,6 @@
       "score": 35,
       "radius": 0.43,
       "bodyColor": "#D4B66B",
-      "shape": "Capsule",
       "scaleMin": {
         "x": 0.552,
         "y": 0.782,
@@ -276,7 +268,6 @@
       "score": 180,
       "radius": 0.48,
       "bodyColor": "#B6A16B",
-      "shape": "Capsule",
       "scaleMin": {
         "x": 0.626,
         "y": 0.874,
@@ -309,7 +300,6 @@
       "score": 20,
       "radius": 0.4,
       "bodyColor": "#88BFD0",
-      "shape": "Capsule",
       "scaleMin": {
         "x": 0.598,
         "y": 0.736,
@@ -341,7 +331,6 @@
       "score": 45,
       "radius": 0.46,
       "bodyColor": "#F49A6A",
-      "shape": "Sphere",
       "scaleMin": {
         "x": 0.874,
         "y": 1.15,
@@ -374,7 +363,6 @@
       "score": 70,
       "radius": 0.6,
       "bodyColor": "#B19CCA",
-      "shape": "Cube",
       "scaleMin": {
         "x": 1.012,
         "y": 1.288,

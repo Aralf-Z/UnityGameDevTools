@@ -61,6 +61,7 @@ namespace Sanmon.SurvivorDemo
         {
             var enemy = _enemies[index];
             CancelEnemyCast(enemy);
+            _enemySkillVisuals.ReleaseFollowing(enemy.root);
             var definition = _enemyCatalog.Get(enemy.id);
             var experience = definition.experience;
             EmitCombatText(enemy.root.position + Vector3.up * 2.6f, definition.score, 1);

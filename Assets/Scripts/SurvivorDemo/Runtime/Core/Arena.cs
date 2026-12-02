@@ -183,8 +183,8 @@ namespace Sanmon.SurvivorDemo
             var dashMultiplier = Parameters(SkillKind.Dash).dashSpeedMultiplier;
             _player.position = Constrain(PlayerPosition + (dashing ? _dashDirection * dashMultiplier : direction) * (Stats.MoveSpeed * deltaTime), 0.5f);
             _playerBody.localRotation = Quaternion.Slerp(_playerBody.localRotation, Quaternion.LookRotation(_facing), 1 - Mathf.Exp(-16 * deltaTime));
-            _playerBody.localPosition = new Vector3(0, 1.05f + Mathf.Sin(Stats.Elapsed * (direction.sqrMagnitude > 0 ? 14 : 3)) * 0.055f, 0);
-            _playerBody.localScale = new Vector3(0.85f, dashing ? 0.8f : 1, 0.85f);
+            _playerBody.localPosition = Vector3.up * (0.035f + Mathf.Sin(Stats.Elapsed * (direction.sqrMagnitude > 0 ? 14 : 3)) * 0.025f);
+            _playerBody.localScale = new Vector3(dashing ? 1.08f : 1, dashing ? 1.76f : 2, 1);
 
             var waveIndex = _waves.IndexAt(Stats.Elapsed);
             var wave = _waves.WaveAt(Stats.Elapsed);
