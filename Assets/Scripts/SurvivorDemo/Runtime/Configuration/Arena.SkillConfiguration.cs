@@ -76,6 +76,7 @@ namespace Sanmon.SurvivorDemo
             _dashReadyAt = RescaleDeadline(_dashReadyAt, previous[dash].cooldown, next[dash].cooldown);
             if (_dashUntil > Stats.Elapsed) _dashUntil = RescaleDeadline(_dashUntil, previous[dash].duration, next[dash].duration);
             RefreshBoltVolleys(previous[(int)SkillKind.Bolt], next[(int)SkillKind.Bolt]);
+            if (!HasSkill(SkillKind.Missile)) ClearMissileLaunches();
             RefreshProjectiles(next);
             RefreshFrostConfiguration(next[(int)SkillKind.Frost]);
             RefreshDamageZoneConfiguration(next);
@@ -120,6 +121,7 @@ namespace Sanmon.SurvivorDemo
                 }
                 projectile.damageMultiplier = stats.damageMultiplier;
                 projectile.speed = stats.projectileSpeed;
+                projectile.homingRange = stats.homingRange;
                 projectile.debuffs = stats.debuffs;
                 projectile.explosionRadius = projectile.source == SkillKind.Missile ? stats.radius : 0;
                 projectile.body.sharedMaterial = MaterialFor(stats.color);

@@ -1,5 +1,6 @@
 {
   "entries": [
+    { "key": "macro.name.duplicate", "value": "已存在同名宏“{name}”，请修改名称后保存。" },
     { "key": "macro.syntax.command.title", "value": "命令与参数" },
     { "key": "macro.syntax.command.description", "value": "每行一个已注册命令调用, 参数按声明顺序填写. 尾部可选参数可省略. 宏不能调用其他宏; 普通调用不会等待异步结果." },
     { "key": "macro.syntax.string.title", "value": "字符串与转义" },

@@ -47,8 +47,9 @@ namespace Sanmon.SurvivorDemo
             return new EnemyProjectile { root = body.transform, body = body, trail = trail };
         }
 
-        private static void SetEnemyProjectileAppearance(EnemyProjectile projectile, EnemySkillDefinition skill)
+        private void SetEnemyProjectileAppearance(EnemyProjectile projectile, EnemySkillDefinition skill)
         {
+            _enemyVisuals.ApplyProjectile(projectile.body, skill);
             projectile.root.localScale = new Vector3(skill.projectileRadius * 2, skill.projectileRadius * 2, skill.projectileRadius * 3.5f);
             projectile.trail.widthMultiplier = skill.projectileRadius * 1.8f;
             projectile.trail.startColor = EnemySkillVisuals.HostileColor(skill.color);

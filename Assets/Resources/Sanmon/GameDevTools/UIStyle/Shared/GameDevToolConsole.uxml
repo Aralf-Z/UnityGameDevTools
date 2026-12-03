@@ -10,12 +10,12 @@
             <ui:VisualElement name="consoleMainColumn" class="console-main-column">
                 <ui:VisualElement class="console-filter-toolbar">
                     <ui:Button name="consoleNewLogs" text="@loc:ui.Console.consoleNewLogs.text" class="is-hidden" />
-                    <ui:VisualElement class="console-display-options">
+                    <ui:VisualElement class="console-display-options console-log-functions">
                         <ui:Toggle name="consoleIconsToggle" text="@loc:icon.type" class="icon-button console-display-toggle" />
                         <ui:Toggle name="consoleTimestampsToggle" text="@loc:icon.timestamp" class="icon-button console-display-toggle" />
-                        <ui:Toggle name="consoleCollapseToggle" text="@loc:icon.collapse" class="icon-button console-display-toggle" />
+                        <ui:Button name="consoleCollapse" text="@loc:icon.collapse" class="icon-button icon-switch-button" />
                     </ui:VisualElement>
-                    <ui:VisualElement class="console-command-actions">
+                    <ui:VisualElement class="console-command-actions console-log-functions">
                         <ui:Button name="clearOutput" text="@loc:icon.clear" class="icon-button" />
                         <ui:Button name="consoleFilterDev" text="@loc:icon.dev" class="icon-button" />
                         <ui:Button name="consoleFilterLog" text="@loc:icon.log" class="icon-button" />
@@ -25,7 +25,10 @@
                 </ui:VisualElement>
                 <ui:ScrollView name="outputList" class="output-list" mode="Vertical" horizontal-scroller-visibility="Hidden" />
                 <ui:ListView name="suggestionList" class="suggestion-list is-hidden" fixed-item-height="24" selection-type="None" />
-                <ui:TextField name="commandInput" label="@loc:ui.Console.commandInput.label" class="command-input" />
+                <ui:VisualElement class="console-input-row">
+                    <ui:Button name="consoleInputHistory" text="@loc:icon.searchHistory" tooltip="@loc:ui.inputHistory" class="icon-button search-history-button" />
+                    <ui:TextField name="commandInput" label="@loc:ui.Console.commandInput.label" class="command-input" />
+                </ui:VisualElement>
                 <ui:VisualElement name="consoleBottomBar" class="console-bottom-bar">
                     <ui:Label name="consoleInputHint" text="@loc:ui.Console.consoleInputHint.text" class="muted input-hint" />
                     <dev:SnappingSliderInt name="consoleFontSize" low-value="12" high-value="18" value="15" class="console-font-size dev-horizontal-slider" />

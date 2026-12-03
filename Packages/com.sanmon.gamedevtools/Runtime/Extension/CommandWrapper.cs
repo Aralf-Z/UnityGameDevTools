@@ -12,6 +12,7 @@ namespace Sanmon.GameDevTools.Extension
     {
         public Command Command { get; private set; }
 
+        /// <summary> 显式忽略的命令和已声明内置宏的无参方法不在作弊命令列表重复显示. </summary>
         public bool IsCheatIgnore { get; private set; }
 
         public string Alias { get; private set; }
@@ -58,6 +59,11 @@ namespace Sanmon.GameDevTools.Extension
             if (_parameterInfos == null)
             {
                 HandleAliasInfos(null, command.methodInfo);
+            }
+
+            if (_macro.Count > 0 && _parameterInfos.Count == 0)
+            {
+                IsCheatIgnore = true;
             }
         }
 

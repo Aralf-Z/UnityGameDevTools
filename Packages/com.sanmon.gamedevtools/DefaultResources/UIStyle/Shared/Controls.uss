@@ -19,6 +19,142 @@
     border-width: 1px;
 }
 
+/* 宏功能和历史清空按钮仅在启用时显示悬浮和按下反馈. */
+.dev-desktop Button.macro-action-button,
+.dev-desktop Button.history-clear-button {
+    --dev-opacity-border-top: var(--dev-border);
+    --dev-opacity-border-top-set: 1;
+    border-top-color: var(--dev-opacity-border-top);
+    --dev-opacity-border-right: var(--dev-border);
+    --dev-opacity-border-right-set: 1;
+    border-right-color: var(--dev-opacity-border-right);
+    --dev-opacity-border-bottom: var(--dev-border);
+    --dev-opacity-border-bottom-set: 1;
+    border-bottom-color: var(--dev-opacity-border-bottom);
+    --dev-opacity-border-left: var(--dev-border);
+    --dev-opacity-border-left-set: 1;
+    border-left-color: var(--dev-opacity-border-left);
+    color: var(--dev-text);
+    --dev-opacity-local: 1;
+    opacity: var(--dev-opacity-local);
+    translate: 0 0;
+}
+
+.dev-desktop Button.macro-action-button:hover:enabled,
+.dev-desktop Button.history-clear-button:hover:enabled {
+    --dev-opacity-background: var(--icon-button-hover-background);
+    --dev-opacity-background-set: 1;
+    background-color: var(--dev-opacity-background);
+    --dev-opacity-border-top: var(--icon-button-hover-border);
+    --dev-opacity-border-right: var(--icon-button-hover-border);
+    --dev-opacity-border-bottom: var(--icon-button-hover-border);
+    --dev-opacity-border-left: var(--icon-button-hover-border);
+    color: var(--icon-button-hover-text);
+}
+
+.dev-desktop Button.macro-action-button:active:enabled,
+.dev-desktop Button.history-clear-button:active:enabled {
+    --dev-opacity-background: var(--icon-button-pressed-background);
+    --dev-opacity-background-set: 1;
+    background-color: var(--dev-opacity-background);
+    --dev-opacity-border-top: var(--icon-button-pressed-border);
+    --dev-opacity-border-right: var(--icon-button-pressed-border);
+    --dev-opacity-border-bottom: var(--icon-button-pressed-border);
+    --dev-opacity-border-left: var(--icon-button-pressed-border);
+    color: var(--icon-button-pressed-text);
+}
+
+.dev-desktop Button.macro-action-button:disabled,
+.dev-desktop Button.history-clear-button:disabled {
+    --dev-opacity-background: var(--dev-input);
+    --dev-opacity-background-set: 1;
+    background-color: var(--dev-opacity-background);
+    --dev-opacity-border-top: var(--dev-border);
+    --dev-opacity-border-right: var(--dev-border);
+    --dev-opacity-border-bottom: var(--dev-border);
+    --dev-opacity-border-left: var(--dev-border);
+    color: var(--dev-muted);
+    --dev-opacity-local: .65;
+}
+
+/* 主页签、Tag 和命令按钮共用四态, 按下 > 选中 > 悬浮 > 普通. */
+.dev-desktop Button.tag-filter-button,
+.dev-desktop Button.command-button,
+.dev-desktop Button.side-tab {
+    --dev-opacity-background: var(--dev-surface);
+    --dev-opacity-background-set: 1;
+    background-color: var(--dev-opacity-background);
+    --dev-opacity-border-top: var(--dev-border);
+    --dev-opacity-border-top-set: 1;
+    border-top-color: var(--dev-opacity-border-top);
+    --dev-opacity-border-right: var(--dev-border);
+    --dev-opacity-border-right-set: 1;
+    border-right-color: var(--dev-opacity-border-right);
+    --dev-opacity-border-bottom: var(--dev-border);
+    --dev-opacity-border-bottom-set: 1;
+    border-bottom-color: var(--dev-opacity-border-bottom);
+    --dev-opacity-border-left: var(--dev-border);
+    --dev-opacity-border-left-set: 1;
+    border-left-color: var(--dev-opacity-border-left);
+    color: var(--dev-text);
+    --dev-opacity-local: 1;
+    opacity: var(--dev-opacity-local);
+    translate: 0 0;
+}
+
+.dev-desktop Button.tag-filter-button:hover:enabled,
+.dev-desktop Button.command-button:hover:enabled,
+.dev-desktop Button.side-tab:hover:enabled {
+    --dev-opacity-background: var(--icon-button-hover-background);
+    --dev-opacity-border-top: var(--icon-button-hover-border);
+    --dev-opacity-border-right: var(--icon-button-hover-border);
+    --dev-opacity-border-bottom: var(--icon-button-hover-border);
+    --dev-opacity-border-left: var(--icon-button-hover-border);
+    color: var(--icon-button-hover-text);
+}
+
+.dev-desktop Button.tag-filter-button.selected:enabled,
+.dev-desktop Button.command-button.selected:enabled,
+.dev-desktop Button.side-tab.selected:enabled {
+    --dev-opacity-background: var(--icon-button-selected-background);
+    --dev-opacity-border-top: var(--icon-button-selected-border);
+    --dev-opacity-border-right: var(--icon-button-selected-border);
+    --dev-opacity-border-bottom: var(--icon-button-selected-border);
+    --dev-opacity-border-left: var(--icon-button-selected-border);
+    color: var(--icon-button-selected-text);
+}
+
+.dev-desktop Button.tag-filter-button:active:enabled,
+.dev-desktop Button.command-button:active:enabled,
+.dev-desktop Button.side-tab:active:enabled {
+    --dev-opacity-background: var(--icon-button-pressed-background);
+    --dev-opacity-border-top: var(--icon-button-pressed-border);
+    --dev-opacity-border-right: var(--icon-button-pressed-border);
+    --dev-opacity-border-bottom: var(--icon-button-pressed-border);
+    --dev-opacity-border-left: var(--icon-button-pressed-border);
+    color: var(--icon-button-pressed-text);
+}
+
+.dev-desktop Button.tag-filter-button:disabled,
+.dev-desktop Button.command-button:disabled,
+.dev-desktop Button.side-tab:disabled {
+    --dev-opacity-background: var(--dev-input);
+    --dev-opacity-border-top: var(--dev-border);
+    --dev-opacity-border-right: var(--dev-border);
+    --dev-opacity-border-bottom: var(--dev-border);
+    --dev-opacity-border-left: var(--dev-border);
+    color: var(--dev-muted);
+    --dev-opacity-local: .65;
+}
+
+.dev-desktop Button.side-tab {
+    border-width: 1px;
+}
+
+.dev-desktop .macro-library-deletable > Button.macro-library-button {
+    padding-right: 40px;
+}
+
 .dev-desktop .unity-base-field__label {
     min-height: 0;
     margin: 0;
@@ -1000,4 +1136,83 @@ Button.floating-settings-button.icon-control {
     top: -2px;
     height: 5px;
     --dev-opacity-background: var(--dev-text);
+}
+
+/* 历史列表复用下拉选项, 删除是独立的悬浮 Icon, 不占用文字命中区. */
+.dev-desktop .history-dropdown-row {
+    height: 30px;
+    min-height: 30px;
+    flex-shrink: 0;
+    min-width: 0;
+}
+
+.dev-desktop .history-dropdown-row > Button.search-history-entry {
+    padding-right: 38px;
+}
+
+.dev-desktop Button.history-entry-delete {
+    position: absolute;
+    right: 0;
+    top: 0;
+    margin: 0;
+    visibility: hidden;
+}
+
+.dev-desktop .history-dropdown-row:hover > Button.history-entry-delete,
+.dev-desktop .history-dropdown-row > Button.history-entry-delete:focus {
+    visibility: visible;
+}
+
+.dev-desktop .history-dropdown-row:hover > Button.search-history-entry {
+    --dev-opacity-background: var(--icon-button-hover-background);
+    --dev-opacity-background-set: 1;
+    background-color: var(--dev-opacity-background);
+    color: var(--icon-button-hover-text);
+}
+
+.dev-desktop .history-dropdown-row > Button.search-history-entry:active:enabled {
+    --dev-opacity-background: var(--icon-button-pressed-background);
+    color: var(--icon-button-pressed-text);
+}
+
+.dev-desktop .history-popup-actions {
+    --dev-opacity-background: var(--dev-surface);
+    --dev-opacity-background-set: 1;
+    background-color: var(--dev-opacity-background);
+    color: var(--dev-text);
+    height: 36px;
+    min-height: 36px;
+    max-height: 36px;
+    flex-shrink: 0;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: stretch;
+    padding: 0;
+    border-top-width: 1px;
+    --dev-opacity-border-top: var(--dev-border);
+    --dev-opacity-border-top-set: 1;
+    border-top-color: var(--dev-opacity-border-top);
+}
+
+.dev-desktop .history-popup-actions > Button.history-clear-button {
+    width: auto;
+    height: auto;
+    flex-grow: 0;
+    flex-shrink: 0;
+    margin: -1px -1px -1px 0;
+    border-radius: 0;
+    white-space: nowrap;
+}
+
+.dev-desktop .console-input-row {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    min-width: 0;
+}
+
+.dev-desktop .console-input-row > .command-input {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
 }

@@ -12,7 +12,7 @@ namespace Sanmon.SurvivorDemo
             "冷却时间", "作用半径", "伤害倍率", "弹体数量", "连射次数", "连射间隔",
             "弹体速度", "弹体寿命", "散射角度", "环刃数量", "公转速度", "自转速度",
             "环刃高度", "命中间隔", "持续时间", "伤害间隔", "击退速度", "击退衰减",
-            "重型击退倍率", "冲刺速度倍率", "无敌时间", "回复生命", "索敌范围"
+            "重型击退倍率", "冲刺速度倍率", "无敌时间", "回复生命", "索敌范围", "导弹寻敌范围"
         };
 
         public static List<CodexEntry> Build(Arena arena, CodexCategory category)
@@ -42,6 +42,7 @@ namespace Sanmon.SurvivorDemo
                 description = "以自动攻击抵御敌潮, 收集经验获得技能与改造。\nWASD / 方向键移动, 空格冲刺, ESC 打开暂停菜单。"
             };
             entry.Add("基础形态", "等级 1 / 无改造");
+            entry.Add("角色形象", "青色目镜 / 面罩游侠");
             entry.Add("生命上限", Number(levels.MaxHealthAtLevel(1)));
             entry.Add("生命恢复", Number(levels.HealthRegenerationAtLevel(1)) + " / 秒");
             entry.Add("基础伤害", Number(levels.BaseDamageAtLevel(1)));
@@ -61,6 +62,7 @@ namespace Sanmon.SurvivorDemo
                     (definition.preferredDistance > 0 ? "接近目标后会保持距离作战。" : "持续追击幸存者并发动攻击。")
             };
             entry.Add("职业 / 强度", Archetype(definition.archetype) + " / " + definition.strength);
+            entry.Add("角色形象", EnemyVisuals.FormName(definition));
             entry.Add("第 1 波生命", Number(definition.HealthAtWave(1)));
             entry.Add("每波生命增长", Number(definition.healthGrowthPerWave * 100) + "%");
             entry.Add("移动速度", Number(definition.moveSpeed) + " 米 / 秒");
@@ -107,10 +109,11 @@ namespace Sanmon.SurvivorDemo
             var entry = new CodexEntry
             {
                 id = definition.id, title = definition.displayName, description = definition.description,
-                color = definition.color, category = CodexCategory.EnemySkill, enemySkill = definition
+                color = EnemySkillVisuals.HostileColor(definition.color), category = CodexCategory.EnemySkill, enemySkill = definition
             };
             entry.Add("状态", definition.enabled ? "启用" : "当前配置已停用");
             entry.Add("技能类型", Behavior(definition.behavior));
+            entry.Add("视觉特征", EnemySkillVisuals.LookName(definition));
             entry.Add("冷却时间", Number(definition.cooldown) + " 秒");
             entry.Add("初次冷却", Number(definition.initialCooldown) + " 秒 ± " + Number(definition.initialCooldownJitter));
             entry.Add("施法距离", Number(definition.castRange) + " 米");
@@ -147,7 +150,7 @@ namespace Sanmon.SurvivorDemo
             var unit = parameter switch
             {
                 SkillParameter.Cooldown or SkillParameter.VolleyInterval or SkillParameter.ProjectileLifetime or SkillParameter.HitInterval or SkillParameter.Duration or SkillParameter.TickInterval or SkillParameter.InvulnerabilityDuration => " 秒",
-                SkillParameter.Radius or SkillParameter.OrbitHeight or SkillParameter.TargetRange => " 米",
+                SkillParameter.Radius or SkillParameter.OrbitHeight or SkillParameter.TargetRange or SkillParameter.HomingRange => " 米",
                 SkillParameter.ProjectileSpeed or SkillParameter.Knockback => " 米 / 秒",
                 SkillParameter.ProjectileSpread => "°",
                 SkillParameter.BladeRotationSpeed => "° / 秒",

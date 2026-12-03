@@ -10,8 +10,8 @@
                         <ui:Button name="helpMacroLibrary" text="@loc:icon.help" class="icon-button help-button" />
                     </ui:VisualElement>
                     <ui:VisualElement class="toolbar">
-                        <ui:Button name="newMacro" text="@loc:ui.Macro.newMacro.text" />
-                        <ui:Button name="copyMacro" text="@loc:ui.Macro.copyMacro.text" />
+                        <ui:Button name="newMacro" text="@loc:ui.Macro.newMacro.text" class="macro-action-button" />
+                        <ui:Button name="copyMacro" text="@loc:ui.Macro.copyMacro.text" class="macro-action-button" />
                     </ui:VisualElement>
                     <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" class="macro-library-scroll">
                         <ui:Foldout text="@loc:ui.Macro.label6.text" value="true">
@@ -26,10 +26,16 @@
                 <ui:VisualElement class="macro-editor">
                     <ui:TextField name="macroName" label="@loc:ui.Macro.macroName.label" />
                     <ui:TextField name="macroDescription" label="@loc:ui.Macro.macroDescription.label" />
-                    <ui:VisualElement class="toolbar">
-                        <ui:Label text="@loc:ui.Macro.label10.text" class="section-title" />
-                        <ui:Button name="toggleMacroHelp" text="@loc:ui.Macro.toggleMacroHelp.text" class="is-hidden" />
-                        <ui:Button name="helpMacroEditor" text="@loc:icon.help" class="icon-button help-button" />
+                    <ui:VisualElement class="toolbar macro-editor-toolbar">
+                        <ui:VisualElement class="macro-actions">
+                            <ui:Button name="saveMacro" text="@loc:ui.Macro.saveMacro.text" class="macro-action-button" />
+                            <ui:Button name="runMacro" text="@loc:ui.Macro.runMacro.text" class="macro-action-button" />
+                            <ui:Button name="stopMacroEditor" text="@loc:ui.Macro.stopMacroEditor.text" class="macro-action-button" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="macro-editor-info">
+                            <ui:Label name="macroEditorStatus" text="" class="muted wrap status macro-editor-status" />
+                            <ui:Button name="helpMacroEditor" text="@loc:icon.help" class="icon-button help-button" />
+                        </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:VisualElement class="macro-source-frame">
                         <ui:VisualElement class="macro-source-row">
@@ -46,13 +52,6 @@
                     <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" class="macro-diagnostics-scroll">
                         <ui:Label name="macroDiagnostics" text="" class="wrap macro-diagnostics" />
                     </ui:ScrollView>
-                    <ui:VisualElement class="macro-actions">
-                        <ui:Button name="saveMacro" text="@loc:ui.Macro.saveMacro.text" />
-                        <ui:Button name="deleteMacro" text="@loc:ui.Macro.deleteMacro.text" />
-                        <ui:VisualElement class="macro-action-spacer" />
-                        <ui:Button name="runMacro" text="@loc:ui.Macro.runMacro.text" />
-                        <ui:Button name="stopMacroEditor" text="@loc:ui.Macro.stopMacroEditor.text" />
-                    </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="macroRightGap" class="macro-sidebar-gap" picking-mode="Ignore" />
                 <ui:VisualElement name="macroHelpHost" class="macro-help-host">
@@ -85,8 +84,5 @@
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:ScrollView>
-        <ui:Label name="macroEditorStatus" text="" class="muted wrap status" />
-        <ui:VisualElement name="macroHelpBackdrop" class="macro-help-backdrop is-hidden" />
-        <ui:VisualElement name="macroHelpDrawer" class="macro-help-drawer is-hidden" />
     </ui:VisualElement>
 </ui:UXML>

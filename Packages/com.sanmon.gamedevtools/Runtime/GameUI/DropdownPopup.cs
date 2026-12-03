@@ -14,6 +14,8 @@ namespace Sanmon.GameDevTools.GameUI
 
         private const float EDGE_MARGIN = 4f;
 
+        private const float ACTIONS_HEIGHT = 36f;
+
         internal bool IsOpen => _root != null;
 
         private readonly VisualElement _focusTarget;
@@ -28,11 +30,19 @@ namespace Sanmon.GameDevTools.GameUI
 
         private Action<int> _select;
 
+        private Action<int> _remove;
+
+        private Action _clear;
+
         private readonly TemplateContainer _host;
 
         private readonly VisualElement _popup;
 
         private readonly ScrollView _scroll;
+
+        private readonly VisualElement _actions;
+
+        private readonly Button _btnClear;
 
         private readonly TextDisplay _text = new(); // 只省略展示文字, 选择回调保留完整历史词.
 
@@ -59,6 +69,9 @@ namespace Sanmon.GameDevTools.GameUI
             _host.focusable = true;
             _popup = View.Require<VisualElement>(_host, "searchHistoryPopup");
             _scroll = View.Require<ScrollView>(_host, "searchHistoryScroll");
+            _actions = View.Require<VisualElement>(_host, "historyPopupActions");
+            _btnClear = View.Require<Button>(_host, "clearPopupHistory");
+            _btnClear.clicked += Clear;
             _textUpdate = _host.schedule.Execute(_text.Tick)
                 .Every(16);
             _textUpdate.Pause();
@@ -73,45 +86,16 @@ namespace Sanmon.GameDevTools.GameUI
         }
 
         /// <summary> 保留全部选项, 超出可见行数时通过原生滚动条和滚轮查看. </summary>
-        internal void Show(IReadOnlyList<string> choices, Action<int> select, string emptyMessage = null)
+        internal void Show(IReadOnlyList<string> choices, Action<int> select, string emptyMessage = null, Action<int> remove = null, Action clear = null)
         {
-            emptyMessage ??= Localization.Get("ui.DropdownPopup.Show");
             Close();
             if (_disposed || _trigger.panel == null) return;
 
             _select = select;
-            _count = choices.Count;
-            var revision = ++_revision;
-
-            _scroll.Clear();
-            if (_count == 0)
-            {
-                var empty = new Label(emptyMessage);
-
-                empty.AddToClassList("search-history-empty");
-                _text.Track(empty);
-                _scroll.Add(empty);
-            }
-
-            for (var index = 0; index < choices.Count; index++)
-            {
-                var choice = index;
-                var text = choices[index];
-                var button = new Button(() => Select(choice, revision))
-                { text = text };
-
-                button.AddToClassList("search-history-entry");
-                button.enableRichText = false;
-                button.parseEscapeSequences = false;
-                _text.Track(button);
-                button.RegisterCallback<PointerEnterEvent>(evt => button.AddToClassList("search-history-hovered"));
-                button.RegisterCallback<PointerLeaveEvent>(evt => button.RemoveFromClassList("search-history-hovered"));
-                _scroll.Add(button);
-            }
-
-            _scroll.verticalScrollerVisibility = _count > _visibleCount
-                ? ScrollerVisibility.AlwaysVisible
-                : ScrollerVisibility.Auto;
+            _remove = remove;
+            _clear = clear;
+            _actions.EnableInClassList("is-hidden", clear == null);
+            BuildChoices(choices, emptyMessage);
             _root = View.GetOverlayRoot(_trigger);
             _root.RegisterCallback<GeometryChangedEvent>(OnGeometryChanged);
             _root.Add(_host);
@@ -126,6 +110,19 @@ namespace Sanmon.GameDevTools.GameUI
             _textUpdate.Resume();
         }
 
+        /// <summary> 删除或清空后原位刷新, 保留弹层和滚动位置. </summary>
+        internal void Refresh(IReadOnlyList<string> choices, string emptyMessage)
+        {
+            if (!IsOpen) return;
+
+            var offset = _scroll.scrollOffset;
+
+            _host.Focus();
+            BuildChoices(choices, emptyMessage);
+            UpdateBounds();
+            _scroll.scrollOffset = offset;
+        }
+
         internal void Close(bool restoreFocus = false)
         {
             if (!IsOpen) return;
@@ -135,6 +132,8 @@ namespace Sanmon.GameDevTools.GameUI
             _revision++;
             Application.focusChanged -= OnFocusChanged;
             _select = null;
+            _remove = null;
+            _clear = null;
             _textUpdate.Pause();
             _text.Dispose();
             _host.RemoveFromHierarchy();
@@ -153,6 +152,7 @@ namespace Sanmon.GameDevTools.GameUI
         {
             Close();
             _disposed = true;
+            _btnClear.clicked -= Clear;
             _host.UnregisterCallback<PointerDownEvent>(OnPointerDown, TrickleDown.TrickleDown);
             _host.UnregisterCallback<KeyDownEvent>(OnKeyDown, TrickleDown.TrickleDown);
             _focusTarget.UnregisterCallback<DetachFromPanelEvent>(OnDetached);
@@ -164,11 +164,11 @@ namespace Sanmon.GameDevTools.GameUI
         }
 
         /// <summary> 按用途限制可见行数, 空间不足时上下选择可用空间并保留滚动. </summary>
-        internal static Rect CalculateBounds(Rect viewport, Rect anchor, float preferredWidth, int count, int visibleCount, bool alignLeft)
+        internal static Rect CalculateBounds(Rect viewport, Rect anchor, float preferredWidth, int count, int visibleCount, bool alignLeft, float actionsHeight = 0f)
         {
             var availableWidth = Mathf.Max(0, viewport.width - EDGE_MARGIN * 2);
             var width = Mathf.Min(availableWidth, Mathf.Max(0, preferredWidth));
-            var desiredHeight = Math.Min(Math.Max(1, visibleCount), Math.Max(1, count)) * ROW_HEIGHT + BORDER_WIDTH * 2;
+            var desiredHeight = Math.Min(Math.Max(1, visibleCount), Math.Max(1, count)) * ROW_HEIGHT + BORDER_WIDTH * 2 + actionsHeight;
             var top = Mathf.Clamp(anchor.yMin, viewport.yMin + EDGE_MARGIN, Mathf.Max(viewport.yMin + EDGE_MARGIN, viewport.yMax - EDGE_MARGIN));
             var bottom = Mathf.Clamp(anchor.yMax, viewport.yMin + EDGE_MARGIN, Mathf.Max(viewport.yMin + EDGE_MARGIN, viewport.yMax - EDGE_MARGIN));
             var below = Mathf.Max(0, viewport.yMax - EDGE_MARGIN - bottom);
@@ -204,12 +204,82 @@ namespace Sanmon.GameDevTools.GameUI
                 preferredWidth = field.xMin + field.width * _searchWidthRatio - anchor.xMin;
             }
 
-            var bounds = CalculateBounds(_root.contentRect, anchor, preferredWidth, _count, _visibleCount, _alignToSearch);
+            var actionsHeight = _clear == null ? 0f : ACTIONS_HEIGHT;
+            var bounds = CalculateBounds(_root.contentRect, anchor, preferredWidth, _count, _visibleCount, _alignToSearch, actionsHeight);
 
             _popup.style.left = bounds.x;
             _popup.style.top = bounds.y;
             _popup.style.width = bounds.width;
             _popup.style.height = bounds.height;
+        }
+
+        private void BuildChoices(IReadOnlyList<string> choices, string emptyMessage)
+        {
+            _count = choices.Count;
+            _revision++;
+            _text.Dispose();
+            _scroll.Clear();
+            _btnClear.SetEnabled(_count > 0);
+            if (_count == 0)
+            {
+                var empty = new Label(emptyMessage ?? Localization.Get("ui.DropdownPopup.Show"));
+
+                empty.AddToClassList("search-history-empty");
+                _text.Track(empty);
+                _scroll.Add(empty);
+            }
+
+            for (var index = 0; index < _count; index++)
+            {
+                AddChoice(choices[index], index, _revision);
+            }
+
+            _scroll.verticalScrollerVisibility = _count > _visibleCount
+                ? ScrollerVisibility.AlwaysVisible
+                : ScrollerVisibility.Auto;
+        }
+
+        private void AddChoice(string text, int index, int revision)
+        {
+            var btnChoice = new Button(() => Select(index, revision))
+            { text = text, enableRichText = false, parseEscapeSequences = false };
+
+            btnChoice.AddToClassList("search-history-entry");
+            _text.Track(btnChoice);
+            btnChoice.RegisterCallback<PointerEnterEvent>(evt => btnChoice.AddToClassList("search-history-hovered"));
+            btnChoice.RegisterCallback<PointerLeaveEvent>(evt => btnChoice.RemoveFromClassList("search-history-hovered"));
+            if (_remove == null)
+            {
+                _scroll.Add(btnChoice);
+                return;
+            }
+
+            var row = new VisualElement();
+            var btnDelete = new Button(() => Remove(index, revision));
+
+            row.AddToClassList("history-dropdown-row");
+            btnDelete.AddToClassList("history-entry-delete");
+            btnDelete.AddToClassList("icon-button");
+            btnDelete.tooltip = Localization.Get("history.delete");
+            MixedText.SetText(btnDelete, Localization.Get("icon.close"), MixedTextMode.Control);
+            row.Add(btnChoice);
+            row.Add(btnDelete);
+            _scroll.Add(row);
+            TextOpacity.Track(row);
+        }
+
+        private void Remove(int index, int revision)
+        {
+            if (!IsOpen || revision != _revision) return;
+
+            _remove?.Invoke(index);
+        }
+
+        private void Clear()
+        {
+            if (!IsOpen || !_btnClear.enabledInHierarchy) return;
+
+            _clear?.Invoke();
         }
 
         private void Select(int index, int revision)
@@ -235,7 +305,7 @@ namespace Sanmon.GameDevTools.GameUI
             evt.PreventDefault();
         }
 
-        // Esc 仅关闭当前弹层, 不继续传给下层窗口或说明抽屉.
+        // Esc 仅关闭当前弹层, 不继续传给下层窗口.
         private void OnKeyDown(KeyDownEvent evt)
         {
             if (evt.keyCode != KeyCode.Escape) return;

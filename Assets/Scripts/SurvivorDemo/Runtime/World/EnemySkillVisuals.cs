@@ -8,6 +8,25 @@ namespace Sanmon.SurvivorDemo
     /// <summary>敌方专用预警和冲击：固定伤害边界、进度填充、斜纹与尖锐碎片。</summary>
     internal sealed class EnemySkillVisuals : IDisposable
     {
+        internal enum Appearance { Slash, Stab, Cleave, Slam, Colossus, Charge, Arrow, Knives, Fire, Bombard, HeavyBolt, Rock, Barrage, Guard, Haste, Heal }
+        private static readonly string[] LookNames = { "弧光斩击", "单线突刺", "交叉重劈", "六向震地", "双环裂地", "箭头冲锋", "直射尖矢", "横刃飞刀", "焰核火弹", "靶心轰炸", "双轨重弩", "岩块投射", "密集箭幕", "护盾符记", "加速符记", "回复符记" };
+        internal static string LookName(EnemySkillDefinition skill) => LookNames[(int)Look(skill)];
+
+        public static Appearance Look(EnemySkillDefinition skill)
+        {
+            switch (skill.behavior)
+            {
+                case "Strike": return skill.arcAngle <= 95 ? Appearance.Stab : Appearance.Slash;
+                case "Shockwave": return skill.radius >= 4 ? Appearance.Colossus : skill.radius < 3 ? Appearance.Cleave : Appearance.Slam;
+                case "Charge": return Appearance.Charge;
+                case "Bombard": return Appearance.Bombard;
+                case "Guard": return Appearance.Guard;
+                case "Haste": return Appearance.Haste;
+                case "Heal": return Appearance.Heal;
+                case "Volley": return skill.projectileCount >= 5 ? Appearance.Barrage : skill.color.b > skill.color.g ? Appearance.Knives : Appearance.Fire;
+                default: return skill.projectileRadius >= 0.32f ? Appearance.Rock : skill.projectileSpeed >= 10 ? Appearance.HeavyBolt : Appearance.Arrow;
+            }
+        }
         internal sealed class Mark
         {
             public MeshRenderer renderer;
@@ -17,7 +36,7 @@ namespace Sanmon.SurvivorDemo
             public Color color;
             public float createdAt, lifetime;
             public int generation;
-            public bool impact, preview;
+            public bool impact, preview, previewCyclesImpact;
         }
 
         private readonly Transform _root;
@@ -79,7 +98,7 @@ namespace Sanmon.SurvivorDemo
 
         public static Color HostileColor(Color source) => Color.Lerp(Palette.Danger, source, 0.16f);
 
-        public Mark Telegraph(EnemySkillDefinition skill, Vector3 origin, Vector3 target, float bodyRadius, float time)
+        public Mark Telegraph(EnemySkillDefinition skill, Vector3 origin, Vector3 target, float bodyRadius, float time, bool exhibit = false)
         {
             var direction = target - origin;
             direction.y = 0;
@@ -96,12 +115,14 @@ namespace Sanmon.SurvivorDemo
             {
                 shape = 2; width = bodyRadius + 0.6f;
                 radius = skill.chargeSpeed * skill.duration * 0.5f;
+                if (exhibit) radius = Mathf.Min(radius, 2.2f);
                 center += direction * radius;
             }
             else if (skill.behavior == "Projectile" || skill.behavior == "Volley")
             {
                 shape = 1;
                 radius = Mathf.Min(skill.castRange, skill.projectileSpeed * skill.projectileLifetime);
+                if (exhibit) radius = Mathf.Min(radius, 3);
                 arc = Mathf.Min(360, (skill.projectileCount - 1) * skill.projectileSpread + 10);
                 width = radius;
             }
@@ -148,6 +169,7 @@ namespace Sanmon.SurvivorDemo
             mark.generation++;
             mark.renderer.GetComponent<MeshFilter>().sharedMesh = shape == 2 ? _quad : SectorMesh(shape == 1 ? arc : 360);
             mark.follow = null; mark.preview = false;
+            mark.previewCyclesImpact = skill.behavior == "Strike" || skill.behavior == "Shockwave" || skill.behavior == "Bombard";
             mark.createdAt = time; mark.lifetime = duration; mark.impact = impact; mark.scale = scale;
             mark.color = HostileColor(skill.color);
             mark.renderer.name = "Hostile " + skill.behavior + (impact ? " Impact" : " Warning");
@@ -159,6 +181,9 @@ namespace Sanmon.SurvivorDemo
             mark.tint.SetColor("_Dark", Palette.DangerDark);
             mark.tint.SetFloat("_Shape", shape); mark.tint.SetFloat("_Arc", arc * Mathf.Deg2Rad * 0.5f);
             mark.tint.SetFloat("_Impact", impact ? 1 : 0); mark.tint.SetFloat("_Symbol", symbol);
+            mark.tint.SetFloat("_Style", (int)Look(skill));
+            mark.tint.SetFloat("_Count", skill.projectileCount);
+            mark.tint.SetFloat("_Spread", skill.projectileSpread * Mathf.Deg2Rad);
             mark.tint.SetFloat("_Progress", impact ? 0.05f : 0);
             mark.renderer.SetPropertyBlock(mark.tint);
             mark.renderer.gameObject.SetActive(true);
@@ -192,7 +217,14 @@ namespace Sanmon.SurvivorDemo
             for (var i = _active.Count - 1; i >= 0; i--)
             {
                 var mark = _active[i];
-                var progress = mark.preview ? 0.64f + Mathf.Sin(time * 3) * 0.1f : (time - mark.createdAt) / mark.lifetime;
+                var progress = (time - mark.createdAt) / mark.lifetime;
+                if (mark.preview)
+                {
+                    var phase = Mathf.Repeat(time * 0.4f, 1);
+                    var impact = mark.previewCyclesImpact && phase >= 0.65f;
+                    progress = impact ? (phase - 0.65f) / 0.35f : Mathf.Min(0.98f, phase / 0.65f);
+                    mark.tint.SetFloat("_Impact", impact ? 1 : 0);
+                }
                 if (progress >= 1 || (mark.follow != null && !mark.follow.gameObject.activeInHierarchy)) { Release(mark); continue; }
                 if (mark.follow != null) mark.renderer.transform.position = mark.follow.position + Vector3.up * 0.09f;
                 mark.tint.SetFloat("_Progress", Mathf.Clamp01(progress));

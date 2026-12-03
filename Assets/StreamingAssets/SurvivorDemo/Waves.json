@@ -2,13 +2,30 @@
   "version": 2,
   "waveDuration": 20.0,
   "phases": [
-    { "startWave": 1, "smallWaves": 2, "largeWaves": 1 },
-    { "startWave": 10, "smallWaves": 1, "largeWaves": 1 },
-    { "startWave": 16, "smallWaves": 0, "largeWaves": 1 }
+    {
+      "startWave": 1,
+      "smallWaves": 2,
+      "largeWaves": 1
+    },
+    {
+      "startWave": 10,
+      "smallWaves": 1,
+      "largeWaves": 1
+    },
+    {
+      "startWave": 16,
+      "smallWaves": 0,
+      "largeWaves": 1
+    }
   ],
   "largeWaveCountMultiplier": 2.0,
   "largeWaveIntervalMultiplier": 0.7,
-  "largeWaveEntrySpawns": [{ "enemy": "Colossus", "count": 1 }],
+  "largeWaveEntrySpawns": [
+    {
+      "enemy": "Colossus",
+      "count": 1
+    }
+  ],
   "enemyLimit": 180,
   "firstSpawnDelay": 5.0,
   "spawnDistanceMin": 12.0,

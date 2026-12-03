@@ -11,8 +11,10 @@ namespace Sanmon.SurvivorDemo
         {
             public Transform root, healthBar, bar;
             public Renderer body;
+            public float bodyRestHeight;
             public string id;
             public int spawnWave;
+            public int spawnVersion;
             public int combatTextIndex = -1;
             public SkillKind freezeSource, slowSource, bleedSource;
             public Vector3 knockbackVelocity, chargeDirection, previousPosition;
@@ -22,7 +24,7 @@ namespace Sanmon.SurvivorDemo
             public EnemyCast cast;
             public List<EnemySkillState> skills = new();
         }
-        private sealed class Projectile { public Transform root; public Renderer body; public Vector3 position, direction; public SkillKind source; public Enemy target; public float explosionRadius, damageMultiplier, createdAt, life, speed; public DebuffConfig[] debuffs; public MissileVisual visual; public BoltVisual boltVisual; }
+        private sealed class Projectile { public Transform root; public Renderer body; public Vector3 position, direction; public SkillKind source; public Enemy target; public int targetSpawnVersion; public float homingRange, explosionRadius, damageMultiplier, createdAt, life, speed; public DebuffConfig[] debuffs; public MissileVisual visual; public BoltVisual boltVisual; }
         private sealed class Gem { public Transform root; public int value; }
     }
 }

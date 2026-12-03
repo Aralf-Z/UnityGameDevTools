@@ -49,10 +49,12 @@ namespace Sanmon.SurvivorDemo
             Shape("Closeup Pillar", PrimitiveType.Cylinder, parent, new Vector3(5, 2, 4), new Vector3(2.2f, 2, 2.2f), Palette.Violet);
             Shape("Closeup Pillar Left", PrimitiveType.Cylinder, parent, new Vector3(-5, 1.5f, 3), new Vector3(1.8f, 1.5f, 1.8f), Palette.Violet);
             Shape("Closeup Block", PrimitiveType.Cube, parent, new Vector3(-4, 0.8f, -1), new Vector3(1.6f, 1.6f, 1.6f), Palette.Tank);
-            var enemy = _enemyVisuals.Create(parent);
+            var enemyRoot = new GameObject("Closeup Enemy Piece").transform;
+            enemyRoot.SetParent(parent, false);
+            enemyRoot.localPosition = new Vector3(-1, 0, 4);
+            var enemy = _enemyVisuals.Create(enemyRoot);
             var definition = System.Array.Find(_enemyCatalog.enemies, item => item.archetype == "Warrior") ?? _enemyCatalog.enemies[0];
             _enemyVisuals.Apply(enemy, definition, EnemyVisuals.ModelScale(definition, 0.5f));
-            enemy.transform.localPosition = new Vector3(-1, 0, 4);
             enemy.transform.localRotation = Quaternion.Euler(0, 155, 0);
         }
 

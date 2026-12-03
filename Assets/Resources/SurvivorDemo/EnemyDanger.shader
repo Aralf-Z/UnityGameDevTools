@@ -10,6 +10,9 @@ Shader "Sanmon/Hostile Danger"
         _Progress ("Cast progress", Range(0,1)) = 0
         _Impact ("Impact", Float) = 0
         _Symbol ("Guard / haste / mend", Float) = 0
+        _Style ("Attack signature", Float) = 0
+        _Count ("Projectile lanes", Float) = 1
+        _Spread ("Lane spacing", Float) = 0.2
     }
     SubShader
     {
@@ -27,7 +30,7 @@ Shader "Sanmon/Hostile Danger"
             struct appdata { float4 vertex : POSITION; float2 uv : TEXCOORD0; };
             struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
             fixed4 _Color, _Hot, _Dark;
-            float _Shape, _Arc, _Progress, _Impact, _Symbol;
+            float _Shape, _Arc, _Progress, _Impact, _Symbol, _Style, _Count, _Spread;
             v2f vert(appdata v) { v2f o; o.pos = UnityObjectToClipPos(v.vertex); o.uv = v.uv; return o; }
             fixed4 frag(v2f i) : SV_Target
             {
@@ -47,6 +50,41 @@ Shader "Sanmon/Hostile Danger"
                 color = lerp(color, _Color.rgb, innerEdge);
                 color = lerp(color, lerp(_Color.rgb, _Hot.rgb, pulse * fill), edge);
                 float alpha = 0.26 + stripes * 0.10 + fill * 0.18 + edge * 0.40;
+                float signature = 0;
+                float thetaSigned = atan2(p.x, p.y);
+                if (_Style < 0.5)
+                    signature = 1 - smoothstep(0.018,0.045,abs(r-0.78));
+                else if (_Style < 1.5)
+                    signature = (1 - smoothstep(0.012,0.035,abs(p.x))) * step(0,p.y) * smoothstep(0.1,0.3,r);
+                else if (_Style > 8.5 && _Style < 9.5)
+                {
+                    // 轰炸：靶心与十字；与以施法者为中心的震地圈区分。
+                    signature = (1 - smoothstep(0.025, 0.05, min(abs(p.x),abs(p.y)))) * smoothstep(0.2,0.35,r);
+                    signature = max(signature, 1 - smoothstep(0.02,0.045,abs(r - 0.5)));
+                }
+                else if (_Style > 2.5 && _Style < 4.5)
+                {
+                    float teeth = pow(saturate(cos(thetaSigned * (_Style < 3.5 ? 6 : 12))), 16);
+                    signature = teeth * smoothstep(0.7,0.9,r);
+                    if (_Style > 3.5) signature = max(signature, 1 - smoothstep(0.015,0.04,abs(r-0.72)));
+                }
+                else if (_Style > 1.5 && _Style < 2.5)
+                    signature = (1 - smoothstep(0.025,0.065,abs(abs(p.x)-abs(p.y)))) * smoothstep(0.3,0.5,r);
+                else if (_Style > 5.5 && _Style < 12.5)
+                {
+                    float lane = floor(thetaSigned / max(0.01,_Spread) + 0.5);
+                    float allowed = step(abs(lane), (_Count - 1) * 0.5 + 0.1);
+                    signature = (1 - smoothstep(0.012,0.03,abs(thetaSigned-lane*_Spread)*max(r,0.2))) * allowed;
+                    signature *= smoothstep(0.15,0.3,r);
+                    if (_Style > 9.5 && _Style < 10.5) signature = max(signature, (1-smoothstep(0.025,0.06,abs(abs(p.x)-0.04))) * step(0,p.y));
+                    if (_Style > 10.5 && _Style < 11.5) signature *= step(0.45,frac(r*7));
+                    if (_Style > 7.5 && _Style < 8.5) signature = max(signature, pow(saturate(cos(thetaSigned*10 + r*12)),6) * smoothstep(0.65,0.9,r));
+                }
+                if (_Impact < 0.5)
+                {
+                    color = lerp(color, _Hot.rgb, signature * 0.85);
+                    alpha = max(alpha, signature * 0.85);
+                }
                 if (_Shape > 1.5 && _Impact < 0.5)
                 {
                     float along = frac((p.y + 1) * 2.5 - _Progress * 0.5) - 0.5;
@@ -57,10 +95,18 @@ Shader "Sanmon/Hostile Danger"
                 if (_Impact > 0.5)
                 {
                     float theta = atan2(p.x,p.y);
-                    float jaggedRadius = 0.65 + 0.30 * pow(saturate(cos(theta * 9)), 3);
+                    float points = _Style < 3.5 ? 6 : _Style < 4.5 ? 14 : _Style > 10.5 && _Style < 11.5 ? 5 : 9;
+                    float jaggedRadius = 0.65 + 0.30 * pow(saturate(cos(theta * points)), 3);
                     float blast = 1 - smoothstep(jaggedRadius - 0.045, jaggedRadius, r);
                     float cracks = (1 - smoothstep(0.012, 0.045, abs(sin(theta * 7)) * r)) * smoothstep(0.18, 0.28, r) * blast;
                     float wave = 1 - smoothstep(0.025, 0.065, abs(r - lerp(0.12, 0.98, _Progress)));
+                    if (_Style < 1.5)
+                    {
+                        blast = smoothstep(0.58,0.7,r) * (1-smoothstep(0.88,0.98,r));
+                        cracks = _Style < 0.5 ? 0 : (1-smoothstep(0.015,0.045,abs(p.x))) * step(0,p.y);
+                        wave *= blast;
+                    }
+                    if (_Style > 3.5 && _Style < 4.5) wave = max(wave, 1-smoothstep(0.02,0.055,abs(r-lerp(0.1,0.7,_Progress))));
                     color = lerp(_Dark.rgb, _Color.rgb, blast * 0.60);
                     color = lerp(color, _Hot.rgb, saturate(wave * 0.70 + cracks * 0.65));
                     alpha = (blast * 0.52 + wave * 0.70 + cracks * 0.80 + edge * 0.25) * (1 - _Progress);

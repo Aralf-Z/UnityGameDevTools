@@ -7,6 +7,18 @@ namespace Sanmon.SurvivorDemo
     /// <summary>玩家与怪物的固定低面数造型；战斗和图鉴共用网格。</summary>
     internal sealed class EnemyVisuals : IDisposable
     {
+        private const float PIECE_BASE_HEIGHT = 0.12f;
+        internal static string FormName(EnemyDefinition enemy)
+        {
+            var rank = Mathf.Clamp(enemy.strength, 1, 3) - 1;
+            return enemy.archetype switch
+            {
+                "Tank" => new[] { "矮身岩拳", "塔盾铁卫", "石柱巨像" }[rank],
+                "Warrior" => new[] { "双角斥刃", "宽肩双镰", "披甲重斧" }[rank],
+                "Agile" => new[] { "四足迅兽", "低伏刺客", "展翼影兽" }[rank],
+                _ => new[] { "长弓游魂", "持杖咒师", "矮身魔炮" }[rank]
+            };
+        }
         private readonly Dictionary<(string, int), Mesh> _meshes = new();
         private readonly Dictionary<Color, Material> _materials = new();
         private readonly Shader _shader;
@@ -41,19 +53,26 @@ namespace Sanmon.SurvivorDemo
             return body;
         }
 
-        public MeshRenderer CreateProjectile(Transform parent, int layer = 0)
+        public MeshRenderer CreateProjectile(Transform parent, int layer = 0, EnemySkillDefinition skill = null)
         {
             var body = Create(parent, layer);
             body.name = "Hostile Barbed Bolt";
-            if (!_meshes.TryGetValue(("Projectile", 0), out var mesh))
+            ApplyProjectile(body, skill);
+            return body;
+        }
+
+        public void ApplyProjectile(Renderer body, EnemySkillDefinition skill)
+        {
+            var style = skill == null ? EnemySkillVisuals.Appearance.Arrow : EnemySkillVisuals.Look(skill);
+            var key = ("Projectile", (int)style);
+            if (!_meshes.TryGetValue(key, out var mesh))
             {
                 var form = new Form();
-                form.Projectile();
-                _meshes.Add(("Projectile", 0), mesh = form.Build("Hostile Barbed Bolt"));
+                form.Projectile(style);
+                _meshes.Add(key, mesh = form.Build("Hostile Barbed Bolt / " + style));
             }
             body.GetComponent<MeshFilter>().sharedMesh = mesh;
             body.sharedMaterial = MaterialFor(Palette.Danger);
-            return body;
         }
 
         private Material MaterialFor(Color color)
@@ -77,13 +96,37 @@ namespace Sanmon.SurvivorDemo
                     case "Ranged": builder.Ranged(enemy.strength); break;
                     default: builder.Warrior(enemy.strength); break;
                 }
+                builder.Differentiate(enemy.archetype, enemy.strength);
                 mesh = builder.Build(enemy.archetype + " " + enemy.strength);
                 _meshes.Add(key, mesh);
             }
             renderer.GetComponent<MeshFilter>().sharedMesh = mesh;
             renderer.sharedMaterial = MaterialFor(enemy.color);
             renderer.transform.localScale = scale;
-            renderer.transform.localPosition = Vector3.zero;
+            renderer.transform.localPosition = Vector3.up * (PIECE_BASE_HEIGHT - mesh.bounds.min.y * scale.y);
+            ApplyPieceBase(renderer.transform.parent, renderer.gameObject.layer, enemy.color, Mathf.Max(scale.x, scale.z) * 0.72f);
+        }
+
+        private void ApplyPieceBase(Transform parent, int layer, Color color, float radius)
+        {
+            // 底座是棋子根节点的子物体，身体的朝向和悬浮不会带动底座离地。
+            var root = parent.Find("Enemy Chess Base");
+            if (root == null)
+            {
+                var body = new GameObject("Enemy Chess Base", typeof(MeshFilter), typeof(MeshRenderer));
+                body.layer = layer;
+                root = body.transform;
+                root.SetParent(parent, false);
+            }
+            if (!_meshes.TryGetValue(("Chess Base", 0), out var mesh))
+            {
+                var form = new Form();
+                form.PieceBase();
+                _meshes.Add(("Chess Base", 0), mesh = form.Build("Chess Base"));
+            }
+            root.GetComponent<MeshFilter>().sharedMesh = mesh;
+            root.GetComponent<MeshRenderer>().sharedMaterial = MaterialFor(color);
+            root.localScale = new Vector3(radius, 1, radius);
         }
 
         // 统一以脚底为原点；Scale 仍表示个体大小，不暴露模型形状参数。
@@ -115,6 +158,18 @@ namespace Sanmon.SurvivorDemo
             private static readonly Color Bone = Palette.Alpha(Color.Lerp(Palette.Stone, Palette.Text, 0.70f), 0);
             private static readonly Color Eye = Palette.Alpha(Palette.Gold, 0);
 
+            public void PieceBase()
+            {
+                // 矮圆台、上下倒角和系别色细边；所有怪物共享一份网格。
+                const int sides = 16;
+                Loft(new[] { Vector3.up * 0.012f, Vector3.up * 0.035f, Vector3.up * 0.085f },
+                    new[] { Vector2.one * 0.94f, Vector2.one, Vector2.one }, sides, Mask);
+                Loft(new[] { Vector3.up * 0.085f, Vector3.up * 0.105f },
+                    new[] { Vector2.one, Vector2.one * 0.96f }, sides, Plate);
+                Loft(new[] { Vector3.up * 0.105f, Vector3.up * PIECE_BASE_HEIGHT },
+                    new[] { Vector2.one * 0.96f, Vector2.one * 0.91f }, sides, Mask);
+            }
+
             public void Player()
             {
                 // 短披风、浅色面罩和不对称护肩；脚底原点和单网格也供冲刺残影使用。
@@ -139,12 +194,74 @@ namespace Sanmon.SurvivorDemo
                 Horn(new Vector3(0.34f, 0.37f, 0.11f), new Vector3(0.39f, 0.11f, 0.34f), 0.065f, Bone);
             }
 
-            public void Projectile()
+            public void Projectile(EnemySkillVisuals.Appearance style)
             {
+                if (style == EnemySkillVisuals.Appearance.Rock)
+                {
+                    Blob(Vector3.zero, new Vector3(0.86f, 0.78f, 1), Dark, 6);
+                    Gem(new Vector3(0, 0.18f, 0.34f), new Vector3(0.38f, 0.34f, 0.34f), Shell);
+                    return;
+                }
+                if (style == EnemySkillVisuals.Appearance.Fire)
+                {
+                    Blob(Vector3.zero, new Vector3(0.72f, 0.72f, 0.9f), Shell, 6);
+                    for (var side = -1; side <= 1; side += 2)
+                        Horn(new Vector3(side * 0.20f, 0, -0.2f), new Vector3(side * 0.36f, 0.15f, -0.85f), 0.17f, Shell);
+                    Gem(new Vector3(0, 0.27f, 0.12f), new Vector3(0.3f, 0.18f, 0.36f), Palette.Alpha(Palette.DangerHot, 0));
+                    return;
+                }
                 Tube(new[] { new Vector3(0, 0, -0.62f), Vector3.zero, new Vector3(0, 0, 0.85f) }, new[] { 0.025f, 0.34f, 0.002f }, Shell);
                 for (var side = -1; side <= 1; side += 2)
                     Horn(new Vector3(side * 0.16f, 0, -0.10f), new Vector3(side * 0.48f, 0, -0.62f), 0.12f, Dark);
                 Tube(new[] { new Vector3(0, 0.08f, -0.16f), new Vector3(0, 0.08f, 0.48f) }, new[] { 0.11f, 0.002f }, Palette.Alpha(Palette.DangerHot, 0));
+                if (style == EnemySkillVisuals.Appearance.Knives)
+                    for (var side = -1; side <= 1; side += 2)
+                        Horn(new Vector3(side * 0.15f, 0, 0.2f), new Vector3(side * 0.78f, 0, -0.13f), 0.18f, Shell);
+                if (style == EnemySkillVisuals.Appearance.HeavyBolt)
+                    for (var side = -1; side <= 1; side += 2)
+                        Limb(new Vector3(side * 0.34f, 0, -0.60f), new Vector3(side * 0.34f, 0, 0.50f), 0.09f, Dark);
+            }
+
+            public void Differentiate(string archetype, int rank)
+            {
+                // 改变整副身架，避免同系只靠颜色和几根附加尖刺区分。
+                var proportions = Vector3.one;
+                if (archetype == "Tank") proportions = rank == 1 ? new Vector3(1.22f, 0.82f, 1.1f) : rank == 2 ? new Vector3(0.86f, 1.1f, 0.9f) : new Vector3(0.86f, 1.22f, 0.9f);
+                if (archetype == "Warrior") proportions = rank == 1 ? new Vector3(0.85f, 1.05f, 0.9f) : rank == 2 ? new Vector3(1.38f, 0.84f, 1.15f) : new Vector3(0.92f, 1.2f, 1);
+                if (archetype == "Agile") proportions = rank == 1 ? new Vector3(0.9f, 0.78f, 1.3f) : rank == 2 ? new Vector3(1.1f, 0.88f, 1.1f) : new Vector3(1.18f, 1.08f, 1);
+                if (archetype == "Ranged") proportions = rank == 1 ? new Vector3(0.78f, 1.18f, 0.9f) : rank == 2 ? new Vector3(1.12f, 0.93f, 1) : new Vector3(1.55f, 0.72f, 1.25f);
+                for (var i = 0; i < _vertices.Count; i++) _vertices[i] = Vector3.Scale(_vertices[i], proportions);
+                if (archetype == "Tank" && rank == 2)
+                {
+                    Blob(new Vector3(-0.47f, 0.53f, 0.43f), new Vector3(0.67f, 0.94f, 0.15f), Dark, 6);
+                    Gem(new Vector3(-0.47f, 0.55f, 0.53f), new Vector3(0.16f, 0.37f, 0.08f), Eye);
+                }
+                if (archetype == "Tank" && rank == 3)
+                    for (var side = -1; side <= 1; side += 2)
+                        Horn(new Vector3(side * 0.3f, 0.82f, -0.2f), new Vector3(side * 0.42f, 1.43f, -0.3f), 0.16f, Plate);
+                if (archetype == "Warrior" && rank == 3)
+                    Horn(new Vector3(0.47f, 0.86f, 0.15f), new Vector3(0.86f, 0.95f, 0.35f), 0.28f, Bone);
+                if (archetype == "Agile" && rank == 1)
+                    for (var side = -1; side <= 1; side += 2)
+                        Limb(new Vector3(side * 0.16f, 0.30f, 0.34f), new Vector3(side * 0.28f, 0.045f, 0.56f), 0.06f, Dark);
+                if (archetype == "Agile" && rank == 3)
+                    for (var side = -1; side <= 1; side += 2)
+                    {
+                        var a = new Vector3(side * 0.17f, 0.65f, -0.12f);
+                        var b = new Vector3(side * 1.18f, 0.98f, -0.22f);
+                        var c = new Vector3(side * 0.73f, 0.26f, -0.44f);
+                        Triangle(a, b, c, Dark); Triangle(c, b, a, Dark);
+                    }
+                if (archetype == "Ranged" && rank == 2)
+                {
+                    Limb(new Vector3(0.58f, 0.2f, 0.06f), new Vector3(0.58f, 1.25f, 0.06f), 0.035f, Dark);
+                    Gem(new Vector3(0.58f, 1.31f, 0.06f), new Vector3(0.27f, 0.30f, 0.24f), Eye);
+                }
+                if (archetype == "Ranged" && rank == 3)
+                {
+                    Tube(new[] { new Vector3(0, 0.37f, 0.39f), new Vector3(0, 0.37f, 0.90f) }, new[] { 0.22f, 0.17f }, Dark);
+                    Gem(new Vector3(0, 0.37f, 0.96f), new Vector3(0.22f, 0.22f, 0.12f), Eye);
+                }
             }
 
             public void Tank(int rank)

@@ -53,8 +53,7 @@ namespace Sanmon.GameDevTools.GameUI
             "MacroShortcutHint",
             "PinnedDragPreview",
             "PresetButton",
-            "SearchHistoryPopup",
-            "SearchHistoryWindow"
+            "SearchHistoryPopup"
         };
 
         private static readonly Dictionary<string, AppearanceResources> _appearanceCache = new(StringComparer.Ordinal);

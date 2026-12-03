@@ -6,6 +6,35 @@ namespace Sanmon.SurvivorDemo
 {
     public sealed partial class Arena
     {
+        private static Vector3 MissileCurveTangent(Vector3 first, Vector3 middle, Vector3 last, float t)
+        {
+            var inverse = 1 - t;
+            return 3 * (inverse * inverse * first + 2 * inverse * t * middle + t * t * last);
+        }
+
+        // 三点高斯积分估算弧长, 以配置速度推进曲线, 避免转弯时明显减速.
+        private static float MissileCurveLength(Vector3 first, Vector3 middle, Vector3 last, float t)
+        {
+            var early = MissileCurveTangent(first, middle, last, t * 0.112701665f).magnitude;
+            var center = MissileCurveTangent(first, middle, last, t * 0.5f).magnitude;
+            var late = MissileCurveTangent(first, middle, last, t * 0.887298335f).magnitude;
+            return t * (early * (5f / 18) + center * (4f / 9) + late * (5f / 18));
+        }
+
+        private static float MissileCurveProgress(Vector3 first, Vector3 middle, Vector3 last, float distance)
+        {
+            var initialSpeed = Mathf.Max(0.0001f, 3 * first.magnitude);
+            var t = Mathf.Clamp01(distance / initialSpeed);
+            for (var i = 0; i < 4; i++)
+            {
+                var length = MissileCurveLength(first, middle, last, t);
+                var speed = MissileCurveTangent(first, middle, last, t).magnitude;
+                if (speed < 0.0001f) break;
+                t = Mathf.Clamp01(t + (distance - length) / speed);
+            }
+            return t;
+        }
+
         private void TickBoltFollowUp()
         {
             if (_boltFollowUpAt < 0 || Stats.Elapsed < _boltFollowUpAt) return;
@@ -61,18 +90,60 @@ namespace Sanmon.SurvivorDemo
             if (burst) PlayTone(0);
         }
 
-        private void TickProjectiles(float dt)
+        // 存活目标保持锁定. 代次避免敌人被对象池复用后沿用旧锁定, 寻敌以导弹自身为中心.
+        private void UpdateMissileTarget(Projectile projectile)
+        {
+            var target = projectile.target;
+            if (target != null && target.spawnVersion == projectile.targetSpawnVersion && target.health > 0 && _enemies.Contains(target)) return;
+
+            projectile.target = NearestEnemy(projectile.position, projectile.homingRange);
+            if (projectile.target != null) projectile.targetSpawnVersion = projectile.target.spawnVersion;
+        }
+
+        // 每个物理帧以当前位置和速度方向构造短曲线, 起点切线连续, 不再沿用发射时的控制点.
+        private void MoveMissileAlongCurve(Projectile projectile, float dt)
+        {
+            var start = projectile.position;
+            var end = projectile.target.root.position;
+            var toTarget = end - start;
+            var distance = toTarget.magnitude;
+            var travel = projectile.speed * dt;
+            if (distance <= travel) { projectile.position = end; return; }
+
+            var forward = toTarget / distance;
+            var reach = Mathf.Min(distance * 0.5f, projectile.speed * 0.35f);
+            var control = start + projectile.direction * reach;
+            var behind = Mathf.Max(0, -Vector3.Dot(projectile.direction, forward));
+            var turn = Vector3.Cross(Vector3.up, projectile.direction) * reach * behind;
+            var controlEnd = end - forward * reach * 0.5f + turn;
+            var t = MissileCurveProgress(control - start, controlEnd - control, end - controlEnd, travel);
+            var first = Vector3.Lerp(start, control, t);
+            var second = Vector3.Lerp(control, controlEnd, t);
+            var third = Vector3.Lerp(controlEnd, end, t);
+            var before = Vector3.Lerp(first, second, t);
+            var after = Vector3.Lerp(second, third, t);
+            projectile.position = Vector3.Lerp(before, after, t);
+            var tangent = after - before;
+            if (tangent.sqrMagnitude > 0.000001f) projectile.direction = tangent.normalized;
+        }
+
+        private void TickProjectiles(float dt, bool missilesOnly = false)
         {
             for (var i = _projectiles.Count - 1; i >= 0; i--)
             {
                 var projectile = _projectiles[i];
-                if (projectile.source == SkillKind.Missile && projectile.target != null && _enemies.Contains(projectile.target))
-                {
-                    var targetDirection = projectile.target.root.position - projectile.position;
-                    if (targetDirection.sqrMagnitude > 0.001f) projectile.direction = targetDirection.normalized;
-                }
+                var missile = projectile.source == SkillKind.Missile;
+                if (missile != missilesOnly) continue;
+                if (missile) UpdateMissileTarget(projectile);
                 var before = projectile.position;
-                projectile.position += projectile.direction * projectile.speed * dt;
+                if (missile && projectile.target != null)
+                {
+                    MoveMissileAlongCurve(projectile, dt);
+                }
+                else
+                {
+                    projectile.position += projectile.direction * projectile.speed * dt;
+                }
                 projectile.life -= dt;
                 var hit = false;
                 for (var j = _enemies.Count - 1; j >= 0; j--)

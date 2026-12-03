@@ -131,7 +131,7 @@ namespace Sanmon.GameDevTools.GameUI
             }
             else
             {
-                _popup.Show(Config.CheatSearchHistory);
+                _popup.Show();
             }
         }
 

@@ -121,7 +121,7 @@ Hello("Hello, Game Dev Tools!")
 Cheat 将命令转换为分类列表和参数界面：
 
 - 分类与搜索共同筛选，搜索匹配名称、别名、标签和描述，忽略大小写。
-- `[MethodAlias]` 提供命令及参数显示别名，`[CheatIgnore]` 隐藏不适合面板展示的命令。
+- `[MethodAlias]` 提供命令及参数显示别名，`[CheatIgnore]` 隐藏不适合面板展示的命令。无参方法声明 `[Macro]` 后自动按 `CheatIgnore` 处理，避免与宏入口重复；宏注册和控制台调用不受影响。有参方法即使所有参数都有默认值，也保留原命令入口，除非显式声明 `[CheatIgnore]`。
 - 点击命令后填写参数执行，或选择预设。`ParamDefine.param` 是原始参数文本，字符串应保留引号。
 - `[ParamDefine(typeof(收集类), nameof(收集方法))]` 对应公开静态方法，返回 `List<ParamDefine>`。预设支持名称、描述、标签及可选 `iconAsset` / Sprite 加载回调。
 - 命令与宏可右键置顶，置顶项支持调整顺序；顶部固定宏入口集中展示内置和自定义宏。

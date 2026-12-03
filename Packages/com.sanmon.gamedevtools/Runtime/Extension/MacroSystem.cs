@@ -142,6 +142,9 @@ namespace Sanmon.GameDevTools.Extension
         /// <summary> 保存有效自定义宏, 改名不会改变持久化标识. </summary>
         public bool Save(Macro value, out string error)
         {
+            error = GetNameError(value);
+            if (error.Length > 0) return false;
+
             error = string.Join("\n", Validate(value));
             if (value.IsBuiltIn || error.Length > 0) return false;
 
@@ -159,6 +162,17 @@ namespace Sanmon.GameDevTools.Extension
             value.Id = saved.Id;
             e_onChanged?.Invoke();
             return true;
+        }
+
+        /// <summary> 检查其他宏及可选草稿的名称, 同一 ID 允许原名保存. </summary>
+        internal string GetNameError(Macro value, IEnumerable<Macro> drafts = null)
+        {
+            var conflict = _macros.Concat(drafts ?? Enumerable.Empty<Macro>())
+                .Any(macro => macro.Id != value.Id && string.Equals(macro.name, value.name, StringComparison.OrdinalIgnoreCase));
+
+            return conflict
+                ? Localization.Format("macro.name.duplicate", ("name", (object)value.name))
+                : string.Empty;
         }
 
         /// <summary> 删除成功后才更新库, 内置宏不能删除. </summary>

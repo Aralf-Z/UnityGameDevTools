@@ -324,18 +324,13 @@
           "id": "nova_bleed",
           "enabled": true,
           "displayName": "震荡",
-          "additionalDescription": "击退力度提高，击退持续时间大幅延长。",
+          "additionalDescription": "击退持续时间大幅延长。",
           "effectColor": "",
           "overrides": [
             {
-              "parameter": "Knockback",
-              "operation": "Add",
-              "value": 10.0
-            },
-            {
               "parameter": "KnockbackDecay",
               "operation": "Add",
-              "value": -5.0
+              "value": -2.0
             }
           ],
           "debuffOverrides": []
@@ -703,7 +698,7 @@
         "volleyCount": 1,
         "orbiterCount": 3,
         "volleyInterval": 0.12,
-        "projectileSpeed": 11.0,
+        "projectileSpeed": 4.0,
         "projectileLifetime": 4.0,
         "projectileSpread": 11.0,
         "orbitSpeed": 2.7,
@@ -719,6 +714,7 @@
         "invulnerabilityDuration": 0.24,
         "healing": 0.0,
         "targetRange": 22.0,
+        "homingRange": 12.0,
         "effectColor": "#FFD96B",
         "debuffs": []
       },
@@ -787,18 +783,13 @@
           "id": "missile_speed",
           "enabled": true,
           "displayName": "推进器",
-          "additionalDescription": "导弹飞行速度大幅提高，飞行时间延长。",
+          "additionalDescription": "导弹飞行速度大幅提高。",
           "effectColor": "",
           "overrides": [
             {
               "parameter": "ProjectileSpeed",
               "operation": "Multiply",
               "value": 2.0
-            },
-            {
-              "parameter": "ProjectileLifetime",
-              "operation": "Multiply",
-              "value": 1.5
             }
           ],
           "debuffOverrides": []

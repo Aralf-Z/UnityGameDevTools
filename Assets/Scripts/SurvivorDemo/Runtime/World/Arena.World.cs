@@ -150,8 +150,9 @@ namespace Sanmon.SurvivorDemo
             var scale = Vector3.Lerp(definition.scaleMin, definition.scaleMax, enemy.sizeSample);
             if (enemy.body == null) enemy.body = _enemyVisuals.Create(enemy.root);
             _enemyVisuals.Apply(enemy.body, definition, EnemyVisuals.ModelScale(definition, enemy.sizeSample));
+            enemy.bodyRestHeight = enemy.body.transform.localPosition.y;
             var meshHeight = enemy.body.GetComponent<MeshFilter>().sharedMesh.bounds.max.y * enemy.body.transform.localScale.y;
-            enemy.healthBar.localPosition = Vector3.up * (meshHeight + 0.35f);
+            enemy.healthBar.localPosition = Vector3.up * (enemy.bodyRestHeight + meshHeight + 0.35f);
             enemy.root.name = definition.displayName + " (" + definition.id + ")";
             var midpoint = (definition.scaleMin + definition.scaleMax) * 0.5f;
             enemy.radius = definition.radius * Mathf.Max(scale.x, scale.z) / Mathf.Max(midpoint.x, midpoint.z);

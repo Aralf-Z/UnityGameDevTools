@@ -44,20 +44,14 @@ namespace Sanmon.GameDevTools.GameUI
             _root = root;
             _appearance = appearance;
             _layout = new OptionsLayout(root);
-            BindHistoryActions("clearCheatSearchHistory", "viewCheatSearchHistory", "cheatSearchHistoryCapacity", showInputHistory: false);
-            BindHistoryActions("clearInputHistory", "viewInputHistory", "commandQueryCacheCapacity", showInputHistory: true);
             _rows.AddRange(root.Query<VisualElement>(className: "setting-row").ToList());
             _text.Track(View.Require<Label>(root, "consoleSettingsTitle"));
             _text.Track(View.Require<Label>(root, "interfaceSettingsTitle"));
             _text.Track(View.Require<Label>(root, "toolSettingsTitle"));
             _text.Track(View.Require<Label>(root, "cheatSettingsTitle"));
             _text.Track(View.Require<Label>(root, "floatingSettingsTitle"));
-            _text.Track(View.Require<Label>(root, "searchHistoryActionsLabel"));
-            _text.Track(View.Require<Label>(root, "inputHistoryActionsLabel"));
-            BindInteger(root, "inputHistoryCapacity", () => Config.InputHistoryCapacity, value => Config.InputHistoryCapacity = value);
             BindInteger(root, "commandQueryCacheCapacity", () => Config.CommandQueryCacheCapacity, value => Config.CommandQueryCacheCapacity = value);
             BindInteger(root, "alternativeCommandCount", () => Config.AlternativeCommandCount, value => Config.AlternativeCommandCount = value);
-            BindInteger(root, "cheatSearchHistoryCapacity", () => Config.CheatSearchHistoryCapacity, value => Config.CheatSearchHistoryCapacity = value, Config.MIN_CHEAT_SEARCH_HISTORY_CAPACITY, Config.MAX_CHEAT_SEARCH_HISTORY_CAPACITY, true);
             BindPanelOpacity(root, windowSettings);
             BindWheelScrollSensitivity(root, windowSettings);
             BindUIStyle(root);
@@ -96,8 +90,6 @@ namespace Sanmon.GameDevTools.GameUI
             if (!visible)
             {
                 CloseSelectionMenus();
-                _searchHistoryWindow?.Close();
-                _inputHistoryWindow?.Close();
                 return;
             }
 
@@ -147,10 +139,6 @@ namespace Sanmon.GameDevTools.GameUI
             _shortcutKeyMenu?.Dispose();
             _languageMenu?.Dispose();
             _fontMenu = null;
-            _searchHistoryWindow?.Dispose();
-            _searchHistoryWindow = null;
-            _inputHistoryWindow?.Dispose();
-            _inputHistoryWindow = null;
             _floatingSettings.Dispose();
             _text.Dispose();
             foreach (var unbind in _unbind)

@@ -5,7 +5,11 @@ namespace Sanmon.SurvivorDemo
 {
     public sealed partial class Arena
     {
+        private const float MISSILE_LAUNCH_INTERVAL = 0.12f;
+
         private readonly List<DamageZone> _damageZones = new();
+        private readonly Queue<Vector3> _pendingMissileDirections = new();
+        private float _nextMissileLaunchAt;
 
         private float AutoCastRange(SkillKind skill)
         {
@@ -19,6 +23,7 @@ namespace Sanmon.SurvivorDemo
             var distance = radius * radius;
             foreach (var enemy in _enemies)
             {
+                if (enemy.health <= 0) continue;
                 if (excluded != null && excluded.Contains(enemy)) continue;
                 var next = (enemy.root.position - origin).sqrMagnitude;
                 if (next > distance) continue;
@@ -115,31 +120,69 @@ namespace Sanmon.SurvivorDemo
         {
             var stats = Parameters(SkillKind.Missile);
             var target = NearestEnemy(PlayerPosition, stats.targetRange);
-            if (target == null || _projectiles.Count >= 220) return false;
-            var direction = (target.root.position - PlayerPosition).normalized;
-            var count = Mathf.Min(stats.projectileCount, 220 - _projectiles.Count);
+            var capacity = 220 - _projectiles.Count - _pendingMissileDirections.Count;
+            if (capacity <= 0) return false;
+            var count = Mathf.Min(stats.projectileCount, capacity);
+            var forward = _facing;
+            if (target != null)
+            {
+                var toTarget = target.root.position - PlayerPosition;
+                if (toTarget.sqrMagnitude > 0.001f) forward = toTarget.normalized;
+            }
+            var span = Mathf.Min(180f, (count - 1) * 30f);
+            var step = count > 1 ? span / (count - 1) : 0;
             for (var i = 0; i < count; i++)
             {
-                var projectile = _projectilePool.Count > 0 ? _projectilePool.Pop() : CreateProjectile();
-                projectile.source = SkillKind.Missile;
-                projectile.target = target;
-                projectile.direction = Quaternion.Euler(0, (i - (count - 1) / 2f) * stats.projectileSpread, 0) * direction;
-                projectile.position = PlayerPosition;
-                projectile.damageMultiplier = stats.damageMultiplier;
-                projectile.explosionRadius = stats.radius;
-                projectile.createdAt = Stats.Elapsed;
-                projectile.life = stats.projectileLifetime;
-                projectile.speed = stats.projectileSpeed;
-                projectile.debuffs = stats.debuffs;
-                projectile.body.sharedMaterial = MaterialFor(stats.color);
-                projectile.root.position = PlayerPosition + Vector3.up * 0.9f;
-                projectile.root.rotation = Quaternion.LookRotation(projectile.direction);
-                projectile.root.gameObject.SetActive(true);
-                StartMissileVisual(projectile, stats.color);
-                _projectiles.Add(projectile);
+                // 正向 Y 轴旋转从俯视角看为顺时针. 每轮固定基准朝向, 不随目标移动重算角度.
+                var angle = -span * 0.5f + i * step;
+                _pendingMissileDirections.Enqueue(Quaternion.Euler(0, angle, 0) * forward);
             }
-            PlayTone(0);
+            TickMissileLaunches();
             return true;
+        }
+
+        private void TickMissileLaunches()
+        {
+            if (_pendingMissileDirections.Count == 0) return;
+
+            if (!HasSkill(SkillKind.Missile)) { ClearMissileLaunches(); return; }
+
+            if (Stats.Elapsed < _nextMissileLaunchAt || _projectiles.Count >= 220) return;
+
+            var stats = Parameters(SkillKind.Missile);
+            var direction = _pendingMissileDirections.Dequeue();
+            LaunchMissile(direction, stats);
+            _nextMissileLaunchAt = Stats.Elapsed + MISSILE_LAUNCH_INTERVAL;
+        }
+
+        private void LaunchMissile(Vector3 direction, SkillStats stats)
+        {
+            var projectile = _projectilePool.Count > 0 ? _projectilePool.Pop() : CreateProjectile();
+            projectile.source = SkillKind.Missile;
+            projectile.target = null;
+            projectile.targetSpawnVersion = 0;
+            projectile.homingRange = stats.homingRange;
+            projectile.position = PlayerPosition;
+            projectile.direction = direction;
+            projectile.damageMultiplier = stats.damageMultiplier;
+            projectile.explosionRadius = stats.radius;
+            projectile.createdAt = Stats.Elapsed;
+            projectile.life = stats.projectileLifetime;
+            projectile.speed = stats.projectileSpeed;
+            projectile.debuffs = stats.debuffs;
+            projectile.body.sharedMaterial = MaterialFor(stats.color);
+            projectile.root.position = PlayerPosition + Vector3.up * 0.9f;
+            projectile.root.rotation = Quaternion.LookRotation(projectile.direction);
+            projectile.root.gameObject.SetActive(true);
+            StartMissileVisual(projectile, stats.color);
+            _projectiles.Add(projectile);
+            PlayTone(0);
+        }
+
+        private void ClearMissileLaunches()
+        {
+            _pendingMissileDirections.Clear();
+            _nextMissileLaunchAt = 0;
         }
 
         private void ExplodeMissile(Projectile projectile)

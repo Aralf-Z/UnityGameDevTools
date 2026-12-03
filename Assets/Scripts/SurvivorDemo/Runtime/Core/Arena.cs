@@ -53,6 +53,7 @@ namespace Sanmon.SurvivorDemo
         private LevelCatalog _levels;
         private EnemySkillCatalog _enemySkills;
         private bool _initialized;
+        private bool CanSimulate => _initialized && !IsInMainMenu && !IsPaused && !IsCodexOpen && !IsLeaderboardOpen && !IsChoosingReward && !HasEnded;
         private float _originalTimeScale;
         private float _gameSpeed = 1;
         private float _nextSpawn;
@@ -139,6 +140,7 @@ namespace Sanmon.SurvivorDemo
             _hasAutoSpawned = false;
             _boltFollowUpAt = -1;
             _boltVolleysRemaining = 0;
+            ClearMissileLaunches();
             _invulnerableUntil = _dashUntil = _dashReadyAt = 0;
             _moveOverrideRemaining = 0;
             ResetProgression();
@@ -167,9 +169,16 @@ namespace Sanmon.SurvivorDemo
             RefreshHud(false);
         }
 
+        private void FixedUpdate()
+        {
+            if (!CanSimulate) return;
+
+            TickProjectiles(Time.fixedDeltaTime, true);
+        }
+
         public void TickSimulation(float deltaTime, Vector2 movement)
         {
-            if (!_initialized || IsInMainMenu || IsPaused || IsCodexOpen || IsLeaderboardOpen || IsChoosingReward || HasEnded || deltaTime <= 0) return;
+            if (!CanSimulate || deltaTime <= 0) return;
             deltaTime = FiniteClamp(deltaTime, 0, 0.1f);
             if (!IsFinite(movement.x) || !IsFinite(movement.y)) throw new ArgumentException("Movement must be finite.");
             Stats.Elapsed += deltaTime;
@@ -214,6 +223,7 @@ namespace Sanmon.SurvivorDemo
             }
 
             TickBoltFollowUp();
+            TickMissileLaunches();
             if (AutoAttack)
             {
                 for (var i = 0; i < Skills.COMBAT_SKILL_COUNT; i++)

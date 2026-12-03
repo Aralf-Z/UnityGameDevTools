@@ -17,7 +17,7 @@
     --dev-accent: #4ea8de;
 
     /* 清单内纯 Icon 按钮的统一状态配色. */
-    --icon-button-hover-background: #c39312;
+    --icon-button-hover-background: var(--cel-yellow);
     --icon-button-hover-border: #1a1a2e;
     --icon-button-hover-text: #1a1a2e;
     --icon-button-selected-background: #3e8abb;
@@ -526,34 +526,34 @@ Button:disabled .preset-name {
     border-width: 2px;
 }
 
-.execute-button, #saveMacro, #runMacro {
+.execute-button {
     --dev-opacity-background: var(--cel-green);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
     color: var(--cel-ink);
 }
 
-.execute-button:hover, #saveMacro:hover, #runMacro:hover {
+.execute-button:hover {
     --dev-opacity-background: var(--cel-yellow);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
 }
 
-#deleteMacro, #clearCheatSearchHistory {
+#clearCheatSearchHistory {
     --dev-opacity-background: #b91f32;
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
     color: #ffffff;
 }
 
-#deleteMacro:hover, #clearCheatSearchHistory:hover {
+#clearCheatSearchHistory:hover {
     --dev-opacity-background: var(--cel-yellow);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
     color: var(--cel-ink);
 }
 
-.execute-button:disabled, #saveMacro:disabled, #runMacro:disabled, #deleteMacro:disabled, #clearCheatSearchHistory:disabled {
+.execute-button:disabled, #clearCheatSearchHistory:disabled {
     --dev-opacity-background: #e5e3d9;
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
@@ -933,16 +933,6 @@ Button:disabled .preset-name {
     --dev-opacity-border-left-set: 1;
     border-left-color: var(--dev-opacity-border-left);
     padding: 5px;
-}
-
-.macro-help-drawer {
-    --dev-opacity-background: var(--cel-surface);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-    border-left-width: 3px;
-    --dev-opacity-border-left: var(--cel-ink);
-    --dev-opacity-border-left-set: 1;
-    border-left-color: var(--dev-opacity-border-left);
 }
 
 .macro-keywords-scroll {

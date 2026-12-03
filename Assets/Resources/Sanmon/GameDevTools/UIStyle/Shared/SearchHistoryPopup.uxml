@@ -7,5 +7,8 @@
         <dev:TextureElement class="texture texture-frame texture-dialog-frame" picking-mode="Ignore" />
         <ui:VisualElement class="theme-popup-outline" picking-mode="Ignore" />
         <ui:ScrollView name="searchHistoryScroll" class="search-history-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto" />
+        <ui:VisualElement name="historyPopupActions" class="history-popup-actions is-hidden">
+            <ui:Button name="clearPopupHistory" text="@loc:history.clear" class="history-clear-button" />
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

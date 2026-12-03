@@ -31,8 +31,6 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly Button _save;
 
-        private readonly Button _delete;
-
         private readonly Button _run;
 
         private readonly Button _stop;
@@ -65,6 +63,8 @@ namespace Sanmon.GameDevTools.GameUI
 
         private List<MacroDiagnostic> _errors = new();
 
+        private string _nameError = string.Empty; // 重名仅阻止保存, 不改变正文语法及运行判定.
+
         private bool _visible; // 隐藏时保留表单, 暂停视图刷新.
 
         private bool _listDirty = true;
@@ -84,9 +84,9 @@ namespace Sanmon.GameDevTools.GameUI
             _create = View.Require<Button>(root, "newMacro");
             _copy = View.Require<Button>(root, "copyMacro");
             _save = View.Require<Button>(root, "saveMacro");
-            _delete = View.Require<Button>(root, "deleteMacro");
             _run = View.Require<Button>(root, "runMacro");
             _stop = View.Require<Button>(root, "stopMacroEditor");
+            _stop.SetEnabled(false);
             try
             {
                 _highlight = new MacroHighlight(_body, _lineNumbers, View.Require<ScrollView>(root, "macroSourceScroll"));
@@ -100,7 +100,6 @@ namespace Sanmon.GameDevTools.GameUI
                 _create.clicked += Create;
                 _copy.clicked += Copy;
                 _save.clicked += Save;
-                _delete.clicked += Delete;
                 _run.clicked += Run;
                 _stop.clicked += Stop;
                 foreach (var group in View.Require<VisualElement>(root, "macroContent")
@@ -191,21 +190,30 @@ namespace Sanmon.GameDevTools.GameUI
                 _errors = _selected == null
                     ? new List<MacroDiagnostic>()
                     : _system.Validate(_selected);
+                _nameError = _selected == null || _selected.IsBuiltIn
+                    ? string.Empty
+                    : _system.GetNameError(_selected, _drafts.Values);
+                var hasNameError = !string.IsNullOrEmpty(_nameError);
+                var hasErrors = _errors.Count > 0 || hasNameError;
+                var messages = _errors.Select(error => error.ToString());
+
+                if (hasNameError) messages = messages.Prepend(_nameError);
+
                 _diagnostics.text = _selected == null
                     ? Localization.Get("ui.MacroPanel.Tick")
-                    : _errors.Count == 0
+                    : !hasErrors
                         ? Localization.Get("ui.MacroPanel.Tick.2")
-                        : string.Join("\n", _errors);
-                _diagnostics.EnableInClassList("macro-error", _errors.Count > 0);
+                        : string.Join("\n", messages);
+                _diagnostics.EnableInClassList("macro-error", hasErrors);
                 _highlight.SetDiagnostics(_errors);
-                _name.EnableInClassList("macro-invalid-field", _errors.Any(error => error.Line == 0 && string.IsNullOrWhiteSpace(_name.value)));
+                _name.EnableInClassList("macro-invalid-field", hasNameError || _errors.Any(error => error.Line == 0 && string.IsNullOrWhiteSpace(_name.value)));
                 _validateDirty = false;
             }
 
             _layout.Tick();
             _listText.Tick();
             _highlight.Tick();
-            _save.SetEnabled(_selected != null && !_selected.IsBuiltIn && _errors.Count == 0);
+            _save.SetEnabled(_selected != null && !_selected.IsBuiltIn && _errors.Count == 0 && string.IsNullOrEmpty(_nameError));
             _run.SetEnabled(_selected != null && _errors.Count == 0 && _system.RunningId == null);
             _stop.SetEnabled(_system.RunningId != null);
             _status.text = _system.Status + (_selected != null && _modified.Contains(_selected.Id)
@@ -242,13 +250,16 @@ namespace Sanmon.GameDevTools.GameUI
             _create.clicked -= Create;
             _copy.clicked -= Copy;
             _save.clicked -= Save;
-            _delete.clicked -= Delete;
             _run.clicked -= Run;
             _stop.clicked -= Stop;
         }
 
         // 库变化不会覆盖正在编辑的副本.
-        private void Changed() => _listDirty = true;
+        private void Changed()
+        {
+            _listDirty = true;
+            _validateDirty = true;
+        }
 
         private void RebuildList()
         {
@@ -291,6 +302,8 @@ namespace Sanmon.GameDevTools.GameUI
 
         private void AddRow(VisualElement parent, Macro macro)
         {
+            var row = new VisualElement();
+            row.AddToClassList("macro-library-row");
             var button = new Button
             { text = (_modified.Contains(macro.Id)
                 ? "*"
@@ -309,8 +322,31 @@ namespace Sanmon.GameDevTools.GameUI
                 _contextMenu.Detach(button);
                 _listText.Untrack(button);
             });
-            parent.Add(button);
-            TextOpacity.Track(button);
+            row.Add(button);
+            if (!macro.IsBuiltIn) AddDeleteButton(row, macro);
+            parent.Add(row);
+            TextOpacity.Track(row);
+        }
+
+        // 删除操作独立于选择按钮, 不改变正在编辑的其他宏.
+        private void AddDeleteButton(VisualElement row, Macro macro)
+        {
+            row.AddToClassList("macro-library-deletable");
+            var btnDelete = new Button
+            { text = "@loc:icon.close" };
+
+            btnDelete.AddToClassList("macro-library-delete");
+            btnDelete.AddToClassList("icon-button");
+            LocalizedBindings.Bind(btnDelete);
+            Action remove = () => Delete(macro);
+
+            btnDelete.clicked += remove;
+            _rowUnbind.Add(() =>
+            {
+                btnDelete.clicked -= remove;
+                LocalizedBindings.UnbindText(btnDelete);
+            });
+            row.Add(btnDelete);
         }
 
         // 使用无通知赋值, 切换宏不触发脏标记.
@@ -325,7 +361,6 @@ namespace Sanmon.GameDevTools.GameUI
             _name.isReadOnly = readOnly;
             _description.isReadOnly = readOnly;
             _body.isReadOnly = readOnly;
-            _delete.SetEnabled(!readOnly);
             _copy.SetEnabled(macro != null);
             _listDirty = true;
             _validateDirty = true;
@@ -348,14 +383,56 @@ namespace Sanmon.GameDevTools.GameUI
             _run.SetEnabled(false);
         }
 
-        private void Create() => AddDraft(Localization.Get("ui.MacroPanel.Create"), string.Empty, string.Empty);
+        private void Create()
+        {
+            var name = Localization.Get("ui.MacroPanel.Create");
+            name = GetAvailableName(name);
+            AddDraft(name, string.Empty, string.Empty);
+        }
 
         private void Copy()
         {
-            if (_selected != null)
+            if (_selected == null) return;
+
+            var suffix = Localization.Get("ui.MacroPanel.Copy");
+            var name = GetCopyBaseName(_selected.name, suffix);
+            name += suffix;
+            name = GetAvailableName(name);
+            AddDraft(name, _selected.desc, _selected.macro);
+        }
+
+        // 归并末尾的副本标记及数字序号, 兼容旧的重复标记.
+        private string GetCopyBaseName(string name, string suffix)
+        {
+            if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(suffix)) return name;
+
+            while (true)
             {
-                AddDraft(_selected.name + Localization.Get("ui.MacroPanel.Copy"), _selected.desc, _selected.macro);
+                var index = name.LastIndexOf(suffix, StringComparison.OrdinalIgnoreCase);
+                if (index <= 0) return name;
+
+                var number = name.Substring(index + suffix.Length);
+                if (number.Any(character => character < '0' || character > '9')) return name;
+
+                name = name.Substring(0, index);
             }
+        }
+
+        // 新建与复制共用命名规则, 同时避开已保存宏和会话内草稿.
+        private string GetAvailableName(string name)
+        {
+            var names = new HashSet<string>(_system.Macros.Concat(_drafts.Values)
+                .Select(macro => macro.name), StringComparer.OrdinalIgnoreCase);
+            var uniqueName = name;
+            var suffix = 1;
+
+            while (names.Contains(uniqueName))
+            {
+                uniqueName = name + suffix;
+                suffix++;
+            }
+
+            return uniqueName;
         }
 
         private void UpdateModified(Macro macro)
@@ -390,6 +467,14 @@ namespace Sanmon.GameDevTools.GameUI
         {
             if (_selected == null) return;
 
+            _nameError = _system.GetNameError(_selected, _drafts.Values);
+            if (!string.IsNullOrEmpty(_nameError))
+            {
+                _save.SetEnabled(false);
+                _validateDirty = true;
+                return;
+            }
+
             if (!_system.Save(_selected, out var error))
             {
                 _diagnostics.text = error;
@@ -401,20 +486,27 @@ namespace Sanmon.GameDevTools.GameUI
             _listDirty = true;
         }
 
-        private void Delete()
+        private void Delete(Macro macro)
         {
-            if (_selected == null || _selected.IsBuiltIn) return;
+            if (macro == null || macro.IsBuiltIn) return;
 
-            if (!_system.Delete(_selected, out var error))
+            if (!_system.Delete(macro, out var error))
             {
                 _diagnostics.text = error;
                 return;
             }
 
-            _drafts.Remove(_selected.Id);
-            _modified.Remove(_selected.Id);
-            _savedSnapshots.Remove(_selected.Id);
-            Select(null);
+            _drafts.Remove(macro.Id);
+            _modified.Remove(macro.Id);
+            _savedSnapshots.Remove(macro.Id);
+            if (_selected?.Id == macro.Id)
+            {
+                Select(null);
+            }
+            else
+            {
+                _listDirty = true;
+            }
         }
 
         private void Run()

@@ -120,13 +120,17 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly TextField _input;
 
+        private readonly Button _btnInputHistory;
+
+        private readonly SearchHistoryPopup _inputHistory;
+
         private readonly ScrollView _output; // 直接布局日志行, 首屏不经过动态高度虚拟化的延迟填充.
 
         private readonly ListView _suggestions;
 
         private readonly Label _title;
 
-        private readonly Toggle _collapse;
+        private readonly Button _btnCollapse;
 
         private readonly Toggle _icons; // 仅控制日志类型图标的展示.
 
@@ -189,11 +193,14 @@ namespace Sanmon.GameDevTools.GameUI
         public ConsoleRenderer(VisualElement root)
         {
             _input = View.Require<TextField>(root, "commandInput");
+            _btnInputHistory = View.Require<Button>(root, "consoleInputHistory");
+            _inputHistory = new SearchHistoryPopup(_input, _btnInputHistory, SelectInputHistory, showInputHistory: true);
+            _btnInputHistory.clicked += OpenInputHistory;
             _output = View.Require<ScrollView>(root, "outputList");
             _suggestions = View.Require<ListView>(root, "suggestionList");
             _title = View.Require<Label>(root, "consoleTitle");
-            _collapse = View.Require<Toggle>(root, "consoleCollapseToggle");
-            LocalizedBindings.UnbindText(_collapse.Q<TextElement>(className: Toggle.textUssClassName));
+            _btnCollapse = View.Require<Button>(root, "consoleCollapse");
+            LocalizedBindings.UnbindText(_btnCollapse);
             _icons = View.Require<Toggle>(root, "consoleIconsToggle");
             _timestamps = View.Require<Toggle>(root, "consoleTimestampsToggle");
             _newLogs = View.Require<Button>(root, "consoleNewLogs");
@@ -223,7 +230,7 @@ namespace Sanmon.GameDevTools.GameUI
 
             _configuredCollapse = Config.ConsoleCollapseLogs;
             SyncCollapse();
-            _collapse.RegisterValueChangedCallback(OnCollapse);
+            _btnCollapse.clicked += ToggleCollapse;
             _icons.RegisterValueChangedCallback(OnIcons);
             _timestamps.RegisterValueChangedCallback(OnTimestamps);
             SyncPresentation();
@@ -387,9 +394,11 @@ namespace Sanmon.GameDevTools.GameUI
         public void Dispose()
         {
             _disposed = true;
+            _btnInputHistory.clicked -= OpenInputHistory;
+            _inputHistory.Dispose();
             _viewport.Dispose();
             _details.Dispose();
-            _collapse.UnregisterValueChangedCallback(OnCollapse);
+            _btnCollapse.clicked -= ToggleCollapse;
             _icons.UnregisterValueChangedCallback(OnIcons);
             _timestamps.UnregisterValueChangedCallback(OnTimestamps);
             _newLogs.clicked -= ResetRange;
@@ -425,6 +434,7 @@ namespace Sanmon.GameDevTools.GameUI
             _details.SetVisible(IsVisible);
             if (!IsVisible)
             {
+                _inputHistory.Close();
                 _fontSize.Save();
                 return;
             }
@@ -531,18 +541,24 @@ namespace Sanmon.GameDevTools.GameUI
             ResetRange();
         }
 
-        // 图标和提示表达下一次操作, 勾选状态仍表示当前是否折叠日志.
+        // 双图标表达下一次操作, 不使用开关型的勾选背景.
         private void SyncCollapse()
         {
             var collapsed = Config.ConsoleCollapseLogs;
+            var icon = collapsed
+                ? "icon.expand"
+                : "icon.collapse";
+            var tooltip = collapsed
+                ? "console.logs.expand"
+                : "console.logs.collapse";
 
-            _collapse.SetValueWithoutNotify(collapsed);
-            MixedText.SetText(_collapse.Q<TextElement>(className: Toggle.textUssClassName), Localization.Get(collapsed ? "icon.expand" : "icon.collapse"));
+            MixedText.SetText(_btnCollapse, Localization.Get(icon), MixedTextMode.Control);
+            _btnCollapse.tooltip = Localization.Get(tooltip);
         }
 
-        private void OnCollapse(ChangeEvent<bool> evt)
+        private void ToggleCollapse()
         {
-            Config.ConsoleCollapseLogs = evt.newValue;
+            Config.ConsoleCollapseLogs = !Config.ConsoleCollapseLogs;
             Config.Save();
         }
 
@@ -597,6 +613,27 @@ namespace Sanmon.GameDevTools.GameUI
 
             _viewport.SelectedId = _selectedId;
             _details.Show(index < 0 ? null : _buffer.Store.GetItem(_filter, _configuredCollapse, index));
+        }
+
+        private void OpenInputHistory()
+        {
+            _focusRequested = false;
+            IsAlternativeOptionsActive = false;
+            if (_inputHistory.IsOpen)
+            {
+                _inputHistory.Close(true);
+            }
+            else
+            {
+                _inputHistory.Show();
+            }
+        }
+
+        private void SelectInputHistory(string command)
+        {
+            InputText = command;
+            IsAlternativeOptionsActive = false;
+            SetInputCursorPosition(command.Length);
         }
 
         private void OnTextChanged(ChangeEvent<string> evt)

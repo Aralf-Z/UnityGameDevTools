@@ -12,7 +12,7 @@ namespace Sanmon.SurvivorDemo
         ProjectileSpeed = 6, ProjectileLifetime = 7, ProjectileSpread = 8, OrbiterCount = 9,
         OrbitSpeed = 10, BladeRotationSpeed = 11, OrbitHeight = 12, HitInterval = 13, Duration = 14,
         TickInterval = 15, Knockback = 16, KnockbackDecay = 17, HeavyKnockbackMultiplier = 18,
-        DashSpeedMultiplier = 19, InvulnerabilityDuration = 20, Healing = 21, TargetRange = 22
+        DashSpeedMultiplier = 19, InvulnerabilityDuration = 20, Healing = 21, TargetRange = 22, HomingRange = 23
     }
 
     [Serializable]
@@ -36,6 +36,7 @@ namespace Sanmon.SurvivorDemo
         public float duration = 2, tickInterval = 0.5f, knockback, knockbackDecay = 6, heavyKnockbackMultiplier = 0.55f;
         public float dashSpeedMultiplier = 3.8f, invulnerabilityDuration = 0.24f, healing;
         public float targetRange = 18;
+        public float homingRange = 12;
         public string effectColor = "#FFFFFF";
         public DebuffConfig[] debuffs = Array.Empty<DebuffConfig>();
         [NonSerialized] public Color color;
@@ -62,6 +63,7 @@ namespace Sanmon.SurvivorDemo
             SkillParameter.DashSpeedMultiplier => dashSpeedMultiplier,
             SkillParameter.InvulnerabilityDuration => invulnerabilityDuration,
             SkillParameter.TargetRange => targetRange,
+            SkillParameter.HomingRange => homingRange,
             SkillParameter.Healing => healing, _ => 0
         };
 
@@ -92,6 +94,7 @@ namespace Sanmon.SurvivorDemo
                 case SkillParameter.InvulnerabilityDuration: invulnerabilityDuration = value; break;
                 case SkillParameter.Healing: healing = value; break;
                 case SkillParameter.TargetRange: targetRange = value; break;
+                case SkillParameter.HomingRange: homingRange = value; break;
             }
         }
     }
@@ -120,7 +123,7 @@ namespace Sanmon.SurvivorDemo
             new[] { SkillParameter.Cooldown, SkillParameter.Radius, SkillParameter.DamageMultiplier, SkillParameter.Duration, SkillParameter.TickInterval },
             new[] { SkillParameter.Cooldown, SkillParameter.Radius, SkillParameter.DamageMultiplier, SkillParameter.ProjectileCount },
             new[] { SkillParameter.Cooldown, SkillParameter.Radius, SkillParameter.DamageMultiplier, SkillParameter.Duration, SkillParameter.TickInterval },
-            new[] { SkillParameter.Cooldown, SkillParameter.TargetRange, SkillParameter.Radius, SkillParameter.DamageMultiplier, SkillParameter.ProjectileCount, SkillParameter.ProjectileSpeed, SkillParameter.ProjectileLifetime, SkillParameter.ProjectileSpread },
+            new[] { SkillParameter.Cooldown, SkillParameter.TargetRange, SkillParameter.HomingRange, SkillParameter.Radius, SkillParameter.DamageMultiplier, SkillParameter.ProjectileCount, SkillParameter.ProjectileSpeed, SkillParameter.ProjectileLifetime, SkillParameter.ProjectileSpread },
             new[] { SkillParameter.Cooldown, SkillParameter.TargetRange, SkillParameter.Radius, SkillParameter.DamageMultiplier, SkillParameter.Duration, SkillParameter.TickInterval },
             new[] { SkillParameter.Cooldown, SkillParameter.Duration, SkillParameter.DashSpeedMultiplier, SkillParameter.InvulnerabilityDuration, SkillParameter.Healing, SkillParameter.Radius, SkillParameter.DamageMultiplier }
         };
@@ -141,7 +144,8 @@ namespace Sanmon.SurvivorDemo
             SkillParameter.HeavyKnockbackMultiplier => "重型敌人击退倍率",
             SkillParameter.DashSpeedMultiplier => "冲刺速度倍率",
             SkillParameter.InvulnerabilityDuration => "冲刺无敌时间（秒）",
-            SkillParameter.Healing => "冲刺回复生命", SkillParameter.TargetRange => "自动索敌距离", _ => parameter.ToString()
+            SkillParameter.Healing => "冲刺回复生命", SkillParameter.TargetRange => "自动索敌距离",
+            SkillParameter.HomingRange => "导弹寻敌范围", _ => parameter.ToString()
         };
 
         public static SkillCatalog Load()

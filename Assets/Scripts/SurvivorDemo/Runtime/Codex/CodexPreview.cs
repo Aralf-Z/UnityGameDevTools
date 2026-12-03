@@ -21,6 +21,7 @@ namespace Sanmon.SurvivorDemo
         private readonly Dictionary<Color, Material> _materials = new();
         private readonly EnemyVisuals _enemyVisuals = new();
         private EnemySkillVisuals _enemySkillPreview;
+        private Arena.SkillExhibit _playerSkillPreview;
         private float _previewTime;
         private Transform _model;
         private bool _visible;
@@ -64,6 +65,9 @@ namespace Sanmon.SurvivorDemo
 
         public void Show(CodexEntry entry)
         {
+            _previewTime = 0;
+            _playerSkillPreview?.Dispose();
+            _playerSkillPreview = null;
             _enemySkillPreview?.Dispose();
             _enemySkillPreview = null;
             if (_model != null)
@@ -105,6 +109,7 @@ namespace Sanmon.SurvivorDemo
             if (!_visible || Texture == null) return;
             _previewTime += Mathf.Min(deltaTime, 0.1f);
             _enemySkillPreview?.Tick(_previewTime);
+            _playerSkillPreview?.Tick(_previewTime, deltaTime);
             if (_model != null) _model.Rotate(0, Mathf.Min(deltaTime, 0.1f) * 18, 0, Space.Self);
             var previous = RenderTexture.active;
             try { _camera.Render(); }
@@ -147,8 +152,16 @@ namespace Sanmon.SurvivorDemo
         {
             var renderers = _model.GetComponentsInChildren<Renderer>();
             if (renderers.Length == 0) return;
-            var bounds = renderers[0].bounds;
-            foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
+            var bounds = new Bounds();
+            var hasBounds = false;
+            foreach (var renderer in renderers)
+            {
+                // 未发射粒子的系统可能仍报告世界原点包围盒，不能用它来缩放展台。
+                if (renderer is ParticleSystemRenderer) continue;
+                if (!hasBounds) { bounds = renderer.bounds; hasBounds = true; }
+                else bounds.Encapsulate(renderer.bounds);
+            }
+            if (!hasBounds) return;
             var maxSize = Mathf.Max(bounds.size.x, bounds.size.y, bounds.size.z);
             var scale = Mathf.Min(2, 3.4f / Mathf.Max(0.01f, maxSize));
             var center = bounds.center - PREVIEW_ORIGIN;
@@ -176,6 +189,7 @@ namespace Sanmon.SurvivorDemo
             _materials.Clear();
             _enemyVisuals.Dispose();
             _enemySkillPreview?.Dispose();
+            _playerSkillPreview?.Dispose();
             if (_scene.IsValid() && _scene.isLoaded) SceneManager.UnloadSceneAsync(_scene);
         }
     }

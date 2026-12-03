@@ -16,6 +16,7 @@ namespace Sanmon.SurvivorDemo
             {
                 if (!_enemyPool.TryGetValue(id, out var pool)) _enemyPool[id] = pool = new Stack<Enemy>();
                 var enemy = pool.Count > 0 ? pool.Pop() : CreateEnemy(id);
+                enemy.spawnVersion++;
                 enemy.sizeSample = (float)_random.NextDouble();
                 ApplyEnemyAppearance(enemy, definition);
                 var angle = (float)_random.NextDouble() * Mathf.PI * 2;
@@ -84,7 +85,7 @@ namespace Sanmon.SurvivorDemo
                 {
                     var phase = Stats.Elapsed * 3 + enemy.sizeSample * Mathf.PI * 2;
                     var amplitude = definition.archetype == "Ranged" ? 0.045f : 0.012f;
-                    enemy.body.transform.localPosition = Vector3.up * ((Mathf.Sin(phase) + 1) * amplitude);
+                    enemy.body.transform.localPosition = Vector3.up * (enemy.bodyRestHeight + (Mathf.Sin(phase) + 1) * amplitude);
                 }
                 if (Stats.Elapsed >= enemy.flashUntil)
                 {

@@ -1,5 +1,6 @@
 {
   "entries": [
+    { "key": "macro.name.duplicate", "value": "A macro named \"{name}\" already exists. Rename this macro before saving." },
     { "key": "macro.syntax.command.title", "value": "Commands & parameters" },
     { "key": "macro.syntax.command.description", "value": "One registered command call per line. Supply parameters in declaration order; trailing optional parameters may be omitted. Macros cannot call other macros. Ordinary calls do not await asynchronous results." },
     { "key": "macro.syntax.string.title", "value": "Strings and escaping" },
