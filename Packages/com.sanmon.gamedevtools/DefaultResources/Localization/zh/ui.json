@@ -269,6 +269,7 @@
     { "key": "icon.error", "value": "error" },
     { "key": "icon.expandLeft", "value": "expandLeft" },
     { "key": "icon.log", "value": "log" },
+    { "key": "icon.searchHistory", "value": "searchHistory" },
     { "key": "icon.close", "value": "close" },
     { "key": "icon.minimize", "value": "minimize" },
     { "key": "icon.help", "value": "help" },

@@ -6,8 +6,8 @@
         <ui:VisualElement name="commandTagToolbar" class="cheat-toolbar">
             <ui:VisualElement name="commandTags" class="command-tags" />
             <ui:VisualElement name="commandSearchGroup">
+                <ui:Button name="commandSearchHistory" text="@loc:icon.searchHistory" class="icon-button search-history-button" />
                 <ui:TextField name="commandSearch" class="command-search tag-search-input" />
-                <ui:Button name="commandSearchHistory" text="@loc:icon.log" class="icon-button search-history-button" />
                 <ui:VisualElement class="preset-slider-spacing" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
@@ -31,8 +31,8 @@
                     <ui:VisualElement name="presetToolbar" class="preset-toolbar">
                         <ui:VisualElement name="presetTags" />
                         <ui:VisualElement name="presetSearchGroup">
+                            <ui:Button name="presetSearchHistory" text="@loc:icon.searchHistory" class="icon-button search-history-button" />
                             <ui:TextField name="presetSearch" class="preset-search tag-search-input" />
-                            <ui:Button name="presetSearchHistory" text="@loc:icon.log" class="icon-button search-history-button" />
                             <dev:SnappingSliderInt name="presetButtonSize" class="preset-size-slider dev-horizontal-slider" />
                         </ui:VisualElement>
                     </ui:VisualElement>

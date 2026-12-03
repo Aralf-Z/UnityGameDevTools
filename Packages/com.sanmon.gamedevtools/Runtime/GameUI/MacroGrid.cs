@@ -76,7 +76,7 @@ namespace Sanmon.GameDevTools.GameUI
             _grid = View.Require<VisualElement>(root, "macroGrid");
             _scroll = View.Require<ScrollView>(root, "macroGridScroll");
             _search = View.Require<TextField>(root, "macroGridSearch");
-            _searchField = new SearchField(_search, View.Require<Button>(root, "macroGridSearchHistory"));
+            _searchField = new SearchField(_search, View.Require<Button>(root, "macroGridSearchHistory"), .5f);
             _size = View.Require<SliderInt>(root, "macroButtonSize");
             _size.lowValue = Config.MIN_PRESET_BUTTON_SIZE;
             _size.highValue = Config.MAX_PRESET_BUTTON_SIZE;

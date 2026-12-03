@@ -10,6 +10,8 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly Button _history;
 
+        private readonly float _historyWidthRatio; // 历史列表右边界在搜索框内的相对位置.
+
         private readonly Label _txtPlaceholder;
 
         private readonly IVisualElementScheduledItem _placeholderUpdate;
@@ -20,10 +22,11 @@ namespace Sanmon.GameDevTools.GameUI
 
         private bool _pending; // 只提交编辑后的词, 未修改的输入不会因反复失焦重新记录.
 
-        internal SearchField(TextField field, Button history)
+        internal SearchField(TextField field, Button history, float historyWidthRatio = 1f)
         {
             _field = field;
             _history = history;
+            _historyWidthRatio = historyWidthRatio;
             _field.AddToClassList("search-field");
             _txtPlaceholder = new Label { pickingMode = PickingMode.Ignore, focusable = false, enableRichText = false };
             _txtPlaceholder.AddToClassList("search-placeholder");
@@ -121,7 +124,7 @@ namespace Sanmon.GameDevTools.GameUI
             Commit();
             if (_disposed) return;
 
-            _popup ??= new SearchHistoryPopup(_field, _history, SelectHistory);
+            _popup ??= new SearchHistoryPopup(_field, _history, SelectHistory, _historyWidthRatio);
             if (_popup.IsOpen)
             {
                 _popup.Close(true);

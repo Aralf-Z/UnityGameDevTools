@@ -217,6 +217,8 @@ Style.languages 手动维护 code、name、path. 路径如 Localization/zh, 每�
 
 Icon 表示可插入工具文案的语义图标. 文件名只使用英文字母、数字、下划线和连字符, 区分大小写. 语言包中的 icon.* 值是文件键, 不是图片路径或翻译.
 
+命令、预设和宏网格的搜索历史入口使用 icon.searchHistory, 图形为历史列表和放大镜; 控制台日志筛选与日志行继续使用 icon.log. Shared、Terminal、Cyberpunk、CelShaded 均提供独立的 searchHistory.png, zh 和 en 的图标登记及帮助说明同步维护.
+
 置顶后的命令和宏拖动手柄及拖动预览使用 icon.dragHandle; 浮标设置按钮使用 icon.moreVertical. 稳定的 ui.* 文案键通过 {icon.dragHandle} 和 {icon.moreVertical} 引用图标, zh 和 en 同步登记. 手柄和预览使用 icon-indicator 的 24 x 24 图标框, 浮标设置使用 icon-control 的 32 x 30 按钮和 24 x 24 图标框, 在浮标内按 0.65 的局部比例缩小显示, 隐藏常态边框并保持右上对齐和悬停反馈.
 
 例如主题 UIStyle/Terminal 的 pin 查找顺序是 Icon/Terminal/pin.png、Icon/Shared/pin.png, 均缺失时显示 pin 文本. 不跨主题借图.

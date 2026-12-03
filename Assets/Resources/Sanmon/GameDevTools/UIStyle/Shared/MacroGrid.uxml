@@ -4,8 +4,8 @@
     <ui:VisualElement name="macroGridBox" class="presets-box is-hidden">
         <ui:Label text="@loc:ui.MacroGrid.label1.text" class="muted wrap" />
         <ui:VisualElement class="preset-toolbar">
+            <ui:Button name="macroGridSearchHistory" text="@loc:icon.searchHistory" class="icon-button search-history-button" />
             <ui:TextField name="macroGridSearch" class="preset-search" />
-            <ui:Button name="macroGridSearchHistory" text="@loc:icon.log" class="icon-button search-history-button" />
             <dev:SnappingSliderInt name="macroButtonSize" class="preset-size-slider dev-horizontal-slider" />
         </ui:VisualElement>
         <ui:ScrollView name="macroGridScroll" mode="Vertical" horizontal-scroller-visibility="Hidden" class="preset-scroll">
