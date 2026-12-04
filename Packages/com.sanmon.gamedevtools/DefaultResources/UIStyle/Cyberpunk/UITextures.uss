@@ -15,11 +15,11 @@
     --texture-header-tile-height: 48;
     --texture-header-fade: 48;
     --texture-header-decoration-image: none;
-    --texture-header-tint: white;
+    --texture-header-tint: rgba(255, 255, 255, 0.86);
     --texture-floating-badge-image: none;
     --texture-floating-badge-tint: white;
     --texture-floating-badge-hover-tint: white;
     --texture-floating-badge-docked-tint: white;
     --texture-window-resize-image: url("WindowResize.png");
-    --texture-window-resize-tint: white;
+    --texture-window-resize-tint: rgba(255, 255, 255, 0.76);
 }

@@ -21,5 +21,5 @@
     --texture-floating-badge-hover-tint: white;
     --texture-floating-badge-docked-tint: white;
     --texture-window-resize-image: url("WindowResize.png");
-    --texture-window-resize-tint: white;
+    --texture-window-resize-tint: #82c9e6;
 }

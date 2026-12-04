@@ -8,6 +8,7 @@
     --dev-text: #e2e8f0;
     --dev-muted: #a5b3c5;
     --dev-accent: #396fa3;
+    --dev-focus: #8cc6ff;
 
     /* 清单内纯 Icon 按钮的统一状态配色. */
     --icon-button-hover-background: #334b66;

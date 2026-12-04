@@ -40,6 +40,14 @@
     translate: 0 0;
 }
 
+.dev-desktop Button.macro-action-button:focus:enabled,
+.dev-desktop Button.history-clear-button:focus:enabled {
+    --dev-opacity-border-top: var(--dev-focus);
+    --dev-opacity-border-right: var(--dev-focus);
+    --dev-opacity-border-bottom: var(--dev-focus);
+    --dev-opacity-border-left: var(--dev-focus);
+}
+
 .dev-desktop Button.macro-action-button:hover:enabled,
 .dev-desktop Button.history-clear-button:hover:enabled {
     --dev-opacity-background: var(--icon-button-hover-background);
@@ -100,6 +108,15 @@
     --dev-opacity-local: 1;
     opacity: var(--dev-opacity-local);
     translate: 0 0;
+}
+
+.dev-desktop Button.tag-filter-button:focus:enabled,
+.dev-desktop Button.command-button:focus:enabled,
+.dev-desktop Button.side-tab:focus:enabled {
+    --dev-opacity-border-top: var(--dev-focus);
+    --dev-opacity-border-right: var(--dev-focus);
+    --dev-opacity-border-bottom: var(--dev-focus);
+    --dev-opacity-border-left: var(--dev-focus);
 }
 
 .dev-desktop Button.tag-filter-button:hover:enabled,
@@ -218,7 +235,7 @@
     -unity-background-image-tint-color: var(--dev-opacity-image-tint);
 }
 
-.dev-desktop .unity-toggle:checked:hover .unity-toggle__checkmark {
+.dev-desktop .unity-toggle:checked:hover:enabled .unity-toggle__checkmark {
     --dev-opacity-background: var(--toggle-checked-hover-background);
 }
 
@@ -589,6 +606,7 @@
 }
 
 /* 紧凑控件的几何在风格之后应用, 通用 Button padding 不参与图标排版. */
+.dev-desktop Button.icon-button, .dev-desktop Toggle.icon-button,
 .dev-desktop Button.icon-control, .dev-desktop Toggle.icon-control, .floating-settings-button.icon-control {
     width: var(--icon-button-width);
     min-width: var(--icon-button-width);
@@ -609,6 +627,7 @@
 /* 固定清单共用同一状态规则. 按下优先于激活, 激活优先于悬停. */
 .dev-desktop Button.icon-button,
 .dev-desktop Toggle.icon-button {
+    translate: 0 0;
     --dev-opacity-background: transparent;
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
@@ -672,6 +691,17 @@
     --dev-opacity-border-bottom: transparent;
     --dev-opacity-border-left: transparent;
     color: var(--dev-muted);
+    --dev-opacity-local: .65;
+    opacity: var(--dev-opacity-local);
+}
+
+.dev-desktop Button.icon-button.selected:disabled,
+.dev-desktop Toggle.icon-button:checked:disabled {
+    --dev-opacity-background: var(--dev-input);
+    --dev-opacity-border-top: var(--dev-muted);
+    --dev-opacity-border-right: var(--dev-muted);
+    --dev-opacity-border-bottom: var(--dev-muted);
+    --dev-opacity-border-left: var(--dev-muted);
 }
 
 /* 浮标内的设置入口缩小显示, 右上锚点和悬停反馈保持不变. */
@@ -1163,14 +1193,18 @@ Button.floating-settings-button.icon-control {
     visibility: visible;
 }
 
-.dev-desktop .history-dropdown-row:hover > Button.search-history-entry {
-    --dev-opacity-background: var(--icon-button-hover-background);
+.dev-desktop .history-dropdown-row:hover > Button.search-history-entry:enabled,
+.dev-desktop .history-dropdown-row > Button.search-history-entry:focus:enabled,
+.dev-desktop .history-dropdown-row > Button.search-history-entry.search-history-hovered:enabled {
+    --dev-opacity-background: var(--menu-hover-background);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
-    color: var(--icon-button-hover-text);
+    color: var(--menu-hover-text);
 }
 
-.dev-desktop .history-dropdown-row > Button.search-history-entry:active:enabled {
+.dev-desktop .history-dropdown-row:hover > Button.search-history-entry:active:enabled,
+.dev-desktop .history-dropdown-row > Button.search-history-entry:active:enabled,
+.dev-desktop .history-dropdown-row > Button.search-history-entry.search-history-hovered:active:enabled {
     --dev-opacity-background: var(--icon-button-pressed-background);
     color: var(--icon-button-pressed-text);
 }

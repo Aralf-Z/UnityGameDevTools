@@ -1,53 +1,61 @@
 @import url("UITextures.uss");
 :root {
-    --cel-ink: #1a1a2e;
-    --cel-paper: #d4cfc5;
-    --cel-surface: #dfdad0;
-    --cel-input: #e7e2d8;
-    --cel-red: #e63946;
-    --cel-blue: #4ea8de;
-    --cel-green: #2ecc71;
-    --cel-yellow: #f1c40f;
+    --cel-ink: #242338;
+    --cel-paper: #e2d8c6;
+    --cel-surface: #f0e5d1;
+    --cel-input: #fff3dc;
+    --cel-red: #a52f49;
+    --cel-blue: #97bdd4;
+    --cel-green: #8fb89b;
+    --cel-yellow: #e6b956;
+    --cel-hover: #c8ba92;
+    --cel-selected: #83b4d2;
+    --cel-pressed: #c59652;
+    --cel-focus: #3d6594;
+    --cel-code: #2c2c41;
+    --cel-code-text: #f7efdf;
+    --cel-code-hover: #40445e;
+    --cel-code-selected: #465b82;
     --dev-background: var(--cel-paper);
     --dev-surface: var(--cel-surface);
     --dev-input: var(--cel-input);
-    --dev-border: #1a1a2e;
-    --dev-text: #1a1a2e;
-    --dev-muted: #4f5062;
-    --dev-accent: #4ea8de;
+    --dev-border: var(--cel-ink);
+    --dev-text: var(--cel-ink);
+    --dev-muted: #525163;
+    --dev-accent: var(--cel-blue);
+    --dev-focus: var(--cel-focus);
 
-    /* 清单内纯 Icon 按钮的统一状态配色. */
-    --icon-button-hover-background: var(--cel-yellow);
-    --icon-button-hover-border: #1a1a2e;
-    --icon-button-hover-text: #1a1a2e;
-    --icon-button-selected-background: #3e8abb;
-    --icon-button-selected-border: #1a1a2e;
-    --icon-button-selected-text: #1a1a2e;
-    --icon-button-pressed-background: #27965a;
-    --icon-button-pressed-border: #1a1a2e;
-    --icon-button-pressed-text: #1a1a2e;
-    --menu-hover-background: var(--cel-yellow);
+    /* 通用反馈配色用于图标按钮、页签、Tag 和命令行. */
+    --icon-button-hover-background: var(--cel-hover);
+    --icon-button-hover-border: var(--cel-ink);
+    --icon-button-hover-text: var(--cel-ink);
+    --icon-button-selected-background: var(--cel-selected);
+    --icon-button-selected-border: var(--cel-ink);
+    --icon-button-selected-text: var(--cel-ink);
+    --icon-button-pressed-background: var(--cel-pressed);
+    --icon-button-pressed-border: var(--cel-ink);
+    --icon-button-pressed-text: var(--cel-ink);
+    --menu-hover-background: var(--cel-hover);
     --menu-hover-text: var(--cel-ink);
     --menu-hover-border: var(--cel-ink);
     --toggle-checked-background: var(--cel-green);
     --toggle-checked-border: var(--cel-ink);
     --toggle-checkmark: var(--cel-ink);
-    --toggle-checked-hover-background: #64da98;
+    --toggle-checked-hover-background: #a4c9a9;
     --slider-track: var(--cel-ink);
     --slider-thumb: var(--cel-blue);
     --slider-thumb-border: var(--cel-ink);
-    --slider-thumb-hover: var(--cel-yellow);
-    --slider-thumb-active: #e4ac18;
+    --slider-thumb-hover: var(--cel-hover);
+    --slider-thumb-active: var(--cel-pressed);
     --slider-disabled-track: #747482;
     --slider-disabled-thumb: #c6c3b9;
-    --scrollbar-track: #c7c4bd;
-    --scrollbar-thumb: #7aa6bb;
+    --scrollbar-track: #d7cab4;
+    --scrollbar-thumb: #a3a8b5;
     --scrollbar-thumb-border: var(--cel-ink);
-    --scrollbar-thumb-hover: var(--cel-blue);
-    --scrollbar-thumb-active: var(--cel-yellow);
+    --scrollbar-thumb-hover: var(--cel-selected);
+    --scrollbar-thumb-active: var(--cel-pressed);
     --scrollbar-disabled-thumb: #aaa79f;
     color: var(--cel-ink);
-    -unity-font-style: bold;
 }
 
 .dev-window {
@@ -129,11 +137,10 @@
 }
 
 .muted, .help-area-title, .help-page-info, .settings-section-hint {
-    color: #4f5062;
+    color: var(--dev-muted);
 }
 
 Button {
-    border-width: 3px;
     --dev-opacity-border-top: var(--cel-ink);
     --dev-opacity-border-top-set: 1;
     border-top-color: var(--dev-opacity-border-top);
@@ -151,79 +158,31 @@ Button {
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
     color: var(--cel-ink);
-    padding: 3px 10px;
-    -unity-font-style: bold;
 }
 
-Button:hover{
-    --dev-opacity-background: var(--cel-yellow);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-    --dev-opacity-border-top: var(--cel-ink);
-    --dev-opacity-border-top-set: 1;
-    border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: var(--cel-ink);
-    --dev-opacity-border-right-set: 1;
-    border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: var(--cel-ink);
-    --dev-opacity-border-bottom-set: 1;
-    border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: var(--cel-ink);
-    --dev-opacity-border-left-set: 1;
-    border-left-color: var(--dev-opacity-border-left);
-    color: var(--cel-ink);
+Button:hover:enabled {
+    --dev-opacity-background: var(--cel-hover);
 }
 
-Button:active{
-    --dev-opacity-background: var(--cel-green);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-    --dev-opacity-border-top: var(--cel-ink);
-    --dev-opacity-border-top-set: 1;
-    border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: var(--cel-ink);
-    --dev-opacity-border-right-set: 1;
-    border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: var(--cel-ink);
-    --dev-opacity-border-bottom-set: 1;
-    border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: var(--cel-ink);
-    --dev-opacity-border-left-set: 1;
-    border-left-color: var(--dev-opacity-border-left);
-    color: var(--cel-ink);
-    translate: 1px 1px;
+Button.selected:enabled {
+    --dev-opacity-background: var(--cel-selected);
 }
 
-Button.selected{
-    --dev-opacity-background: var(--cel-yellow);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-    --dev-opacity-border-top: var(--cel-ink);
-    --dev-opacity-border-top-set: 1;
-    border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: var(--cel-ink);
-    --dev-opacity-border-right-set: 1;
-    border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: var(--cel-ink);
-    --dev-opacity-border-bottom-set: 1;
-    border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: var(--cel-ink);
-    --dev-opacity-border-left-set: 1;
-    border-left-color: var(--dev-opacity-border-left);
-    color: var(--cel-ink);
+Button:active:enabled {
+    --dev-opacity-background: var(--cel-pressed);
 }
 
-Button:focus {
-    --dev-opacity-border-top: var(--cel-red);
+Button:focus:enabled {
+    --dev-opacity-border-top: var(--cel-focus);
     --dev-opacity-border-top-set: 1;
     border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: var(--cel-red);
+    --dev-opacity-border-right: var(--cel-focus);
     --dev-opacity-border-right-set: 1;
     border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: var(--cel-red);
+    --dev-opacity-border-bottom: var(--cel-focus);
     --dev-opacity-border-bottom-set: 1;
     border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: var(--cel-red);
+    --dev-opacity-border-left: var(--cel-focus);
     --dev-opacity-border-left-set: 1;
     border-left-color: var(--dev-opacity-border-left);
 }
@@ -247,26 +206,9 @@ Button:disabled {
     border-left-color: var(--dev-opacity-border-left);
 }
 
-Button.help-button {
-    --dev-opacity-background: var(--cel-yellow);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-    border-width: 2px;
-    padding: 0 2px;
-}
-
 .side-tab {
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
-    --dev-opacity-background: var(--cel-paper);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-}
-
-.side-tab.selected {
-    --dev-opacity-background: var(--cel-yellow);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
 }
 
 .unity-base-field__input {
@@ -274,7 +216,6 @@ Button.help-button {
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
     color: var(--cel-ink);
-    border-width: 3px;
     --dev-opacity-border-top: var(--cel-ink);
     --dev-opacity-border-top-set: 1;
     border-top-color: var(--dev-opacity-border-top);
@@ -288,24 +229,31 @@ Button.help-button {
     --dev-opacity-border-left-set: 1;
     border-left-color: var(--dev-opacity-border-left);
     border-radius: 0;
-    padding: 4px 6px;
+}
+
+.unity-base-text-field__input, .help-body, .search-history-record-text {
+    --unity-selection-color: var(--cel-selected);
 }
 
 .unity-base-text-field__input {
     --unity-cursor-color: var(--cel-ink);
 }
 
+.console-stack-text {
+    --unity-selection-color: #526591;
+}
+
 .unity-base-field__input:focus {
-    --dev-opacity-border-top: var(--cel-blue);
+    --dev-opacity-border-top: var(--cel-focus);
     --dev-opacity-border-top-set: 1;
     border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: var(--cel-blue);
+    --dev-opacity-border-right: var(--cel-focus);
     --dev-opacity-border-right-set: 1;
     border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: var(--cel-blue);
+    --dev-opacity-border-bottom: var(--cel-focus);
     --dev-opacity-border-bottom-set: 1;
     border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: var(--cel-blue);
+    --dev-opacity-border-left: var(--cel-focus);
     --dev-opacity-border-left-set: 1;
     border-left-color: var(--dev-opacity-border-left);
 }
@@ -399,95 +347,15 @@ Button.help-button {
 }
 
 .unity-collection-view__item:hover {
-    --dev-opacity-background: #d8effb;
+    --dev-opacity-background: var(--cel-hover);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
 }
 
-.unity-collection-view__item--selected {
-    --dev-opacity-background: var(--cel-blue);
+.unity-collection-view__item--selected, .unity-collection-view__item--selected:hover {
+    --dev-opacity-background: var(--cel-selected);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
-}
-
-.command-button {
-    --dev-opacity-background: var(--cel-surface);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-    padding: 2px 8px;
-}
-
-.fixed-macro-entry {
-    border-width: 3px;
-    --dev-opacity-border-top: var(--cel-ink);
-    --dev-opacity-border-top-set: 1;
-    border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: var(--cel-ink);
-    --dev-opacity-border-right-set: 1;
-    border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: var(--cel-ink);
-    --dev-opacity-border-bottom-set: 1;
-    border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: var(--cel-ink);
-    --dev-opacity-border-left-set: 1;
-    border-left-color: var(--dev-opacity-border-left);
-    border-radius: 0;
-    --dev-opacity-background: var(--cel-green);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-    color: var(--cel-ink);
-}
-
-.fixed-macro-entry:hover {
-    --dev-opacity-background: var(--cel-yellow);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-    --dev-opacity-border-top: var(--cel-ink);
-    --dev-opacity-border-top-set: 1;
-    border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: var(--cel-ink);
-    --dev-opacity-border-right-set: 1;
-    border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: var(--cel-ink);
-    --dev-opacity-border-bottom-set: 1;
-    border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: var(--cel-ink);
-    --dev-opacity-border-left-set: 1;
-    border-left-color: var(--dev-opacity-border-left);
-}
-
-.fixed-macro-entry:active, .fixed-macro-entry.selected {
-    --dev-opacity-background: var(--cel-yellow);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-    color: var(--cel-ink);
-    --dev-opacity-border-top: var(--cel-ink);
-    --dev-opacity-border-top-set: 1;
-    border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: var(--cel-ink);
-    --dev-opacity-border-right-set: 1;
-    border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: var(--cel-ink);
-    --dev-opacity-border-bottom-set: 1;
-    border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: var(--cel-ink);
-    --dev-opacity-border-left-set: 1;
-    border-left-color: var(--dev-opacity-border-left);
-}
-
-.fixed-macro-entry:focus {
-    --dev-opacity-border-top: var(--cel-red);
-    --dev-opacity-border-top-set: 1;
-    border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: var(--cel-red);
-    --dev-opacity-border-right-set: 1;
-    border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: var(--cel-red);
-    --dev-opacity-border-bottom-set: 1;
-    border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: var(--cel-red);
-    --dev-opacity-border-left-set: 1;
-    border-left-color: var(--dev-opacity-border-left);
 }
 
 .pin-drag-handle {
@@ -495,7 +363,7 @@ Button.help-button {
 }
 
 .pin-drag-handle:hover {
-    --dev-opacity-background: var(--cel-yellow);
+    --dev-opacity-background: var(--cel-hover);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
     color: var(--cel-ink);
@@ -533,8 +401,8 @@ Button:disabled .preset-name {
     color: var(--cel-ink);
 }
 
-.execute-button:hover {
-    --dev-opacity-background: var(--cel-yellow);
+.execute-button:hover:enabled {
+    --dev-opacity-background: var(--cel-hover);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
 }
@@ -546,10 +414,15 @@ Button:disabled .preset-name {
     color: #ffffff;
 }
 
-#clearCheatSearchHistory:hover {
-    --dev-opacity-background: var(--cel-yellow);
+#clearCheatSearchHistory:hover:enabled {
+    --dev-opacity-background: var(--cel-hover);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
+    color: var(--cel-ink);
+}
+
+.execute-button:active:enabled, #clearCheatSearchHistory:active:enabled {
+    --dev-opacity-background: var(--cel-pressed);
     color: var(--cel-ink);
 }
 
@@ -687,7 +560,7 @@ Button:disabled .preset-name {
 }
 
 .resize-handle:hover {
-    --dev-opacity-background: var(--cel-yellow);
+    --dev-opacity-background: var(--cel-hover);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
 }
@@ -721,20 +594,22 @@ Button:disabled .preset-name {
     --dev-opacity-border-left: var(--cel-ink);
     --dev-opacity-border-left-set: 1;
     border-left-color: var(--dev-opacity-border-left);
-    --dev-opacity-background: var(--cel-ink);
+    --dev-opacity-background: var(--cel-code);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
-    color: #e2e8f0;
+    color: var(--cel-code-text);
 }
 
-.console-log-row:hover {
-    --dev-opacity-background: #243b59;
+.console-log-row:hover, .suggestion-list .unity-collection-view__item:hover {
+    --dev-opacity-background: var(--cel-code-hover);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
 }
 
-.console-log-row.selected, .suggestion-selected, .suggestion-list .unity-collection-view__item--selected {
-    --dev-opacity-background: #173f67;
+.console-log-row.selected, .console-log-row.selected:hover,
+.suggestion-selected, .suggestion-list .unity-collection-view__item--selected,
+.suggestion-list .unity-collection-view__item--selected:hover {
+    --dev-opacity-background: var(--cel-code-selected);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
     color: #ffffff;
@@ -746,106 +621,6 @@ Button:disabled .preset-name {
     background-color: var(--dev-opacity-background);
     color: var(--cel-ink);
     border-radius: 0;
-}
-
-.console-display-toggle {
-    border-width: 3px;
-    --dev-opacity-border-top: var(--cel-ink);
-    --dev-opacity-border-top-set: 1;
-    border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: var(--cel-ink);
-    --dev-opacity-border-right-set: 1;
-    border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: var(--cel-ink);
-    --dev-opacity-border-bottom-set: 1;
-    border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: var(--cel-ink);
-    --dev-opacity-border-left-set: 1;
-    border-left-color: var(--dev-opacity-border-left);
-    border-radius: 0;
-    --dev-opacity-background: var(--cel-surface);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-}
-
-.console-display-toggle:hover{
-    --dev-opacity-background: var(--cel-yellow);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-    --dev-opacity-border-top: var(--cel-ink);
-    --dev-opacity-border-top-set: 1;
-    border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: var(--cel-ink);
-    --dev-opacity-border-right-set: 1;
-    border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: var(--cel-ink);
-    --dev-opacity-border-bottom-set: 1;
-    border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: var(--cel-ink);
-    --dev-opacity-border-left-set: 1;
-    border-left-color: var(--dev-opacity-border-left);
-}
-
-.console-display-toggle:checked{
-    --dev-opacity-background: var(--cel-blue);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-    --dev-opacity-border-top: var(--cel-ink);
-    --dev-opacity-border-top-set: 1;
-    border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: var(--cel-ink);
-    --dev-opacity-border-right-set: 1;
-    border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: var(--cel-ink);
-    --dev-opacity-border-bottom-set: 1;
-    border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: var(--cel-ink);
-    --dev-opacity-border-left-set: 1;
-    border-left-color: var(--dev-opacity-border-left);
-}
-
-.console-display-toggle:checked:hover{
-    --dev-opacity-background: var(--cel-green);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-    --dev-opacity-border-top: var(--cel-ink);
-    --dev-opacity-border-top-set: 1;
-    border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: var(--cel-ink);
-    --dev-opacity-border-right-set: 1;
-    border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: var(--cel-ink);
-    --dev-opacity-border-bottom-set: 1;
-    border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: var(--cel-ink);
-    --dev-opacity-border-left-set: 1;
-    border-left-color: var(--dev-opacity-border-left);
-}
-
-.console-display-toggle:focus {
-    --dev-opacity-border-top: var(--cel-red);
-    --dev-opacity-border-top-set: 1;
-    border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: var(--cel-red);
-    --dev-opacity-border-right-set: 1;
-    border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: var(--cel-red);
-    --dev-opacity-border-bottom-set: 1;
-    border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: var(--cel-red);
-    --dev-opacity-border-left-set: 1;
-    border-left-color: var(--dev-opacity-border-left);
-}
-
-.console-display-toggle .unity-toggle__input {
-    border-width: 0;
-    --dev-opacity-background: transparent;
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-}
-
-.console-display-toggle .unity-toggle__text, .console-display-toggle:checked .unity-toggle__text {
-    color: var(--cel-ink);
 }
 
 .console-log-details {
@@ -869,7 +644,7 @@ Button:disabled .preset-name {
 }
 
 .console-stack-scroll {
-    --dev-opacity-background: var(--cel-ink);
+    --dev-opacity-background: var(--cel-code);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
     border-width: 2px;
@@ -889,13 +664,13 @@ Button:disabled .preset-name {
 }
 
 .console-stack-entry-selected {
-    --dev-opacity-background: #173f67;
+    --dev-opacity-background: var(--cel-code-selected);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
 }
 
 .cheat-log-preview {
-    --dev-opacity-background: var(--cel-ink);
+    --dev-opacity-background: var(--cel-code);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
     border-width: 3px;
@@ -943,13 +718,13 @@ Button:disabled .preset-name {
 }
 
 .macro-keyword.selected {
-    --dev-opacity-background: var(--cel-yellow);
+    --dev-opacity-background: var(--cel-selected);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
 }
 
 .macro-source-frame {
-    --dev-opacity-background: var(--cel-ink);
+    --dev-opacity-background: var(--cel-code);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
     border-width: 3px;
@@ -969,32 +744,33 @@ Button:disabled .preset-name {
 
 .macro-source > .unity-base-field__input {
     border-width: 0;
-    --dev-opacity-background: var(--cel-ink);
+    --dev-opacity-background: var(--cel-code);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
-    color: #e2e8f0;
-    padding: 8px;
+    color: var(--cel-code-text);
+    --unity-cursor-color: var(--cel-code-text);
+    --unity-selection-color: #526591;
 }
 
 .macro-native-text.macro-composing, .macro-line-numbers {
-    color: #e2e8f0;
+    color: var(--cel-code-text);
 }
 
 .macro-highlight {
-    color: #e2e8f0;
+    color: var(--cel-code-text);
 }
 
 .macro-gutter {
-    --dev-opacity-background: var(--cel-ink);
+    --dev-opacity-background: var(--cel-code);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
 }
 
 .macro-help-example {
-    --dev-opacity-background: var(--cel-ink);
+    --dev-opacity-background: var(--cel-code);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
-    color: #e2e8f0;
+    color: var(--cel-code-text);
     border-width: 2px;
     --dev-opacity-border-top: var(--cel-ink);
     --dev-opacity-border-top-set: 1;
@@ -1012,7 +788,7 @@ Button:disabled .preset-name {
 }
 
 .macro-diagnostics-scroll {
-    --dev-opacity-background: var(--cel-ink);
+    --dev-opacity-background: var(--cel-code);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
     border-width: 2px;
@@ -1031,7 +807,7 @@ Button:disabled .preset-name {
 }
 
 .macro-diagnostics {
-    color: #e2e8f0;
+    color: var(--cel-code-text);
 }
 
 .macro-invalid-field .unity-base-field__input {
@@ -1110,7 +886,7 @@ Button:disabled .preset-name {
 }
 
 .macro-color-palette .macro-color-white {
-    color: #e2e8f0;
+    color: var(--cel-code-text);
 }
 
 .settings-section {
@@ -1162,6 +938,8 @@ Button:disabled .preset-name {
     --dev-opacity-border-left-set: 1;
     border-left-color: var(--dev-opacity-border-left);
     border-radius: 0;
+    border-right-width: 6px;
+    border-bottom-width: 6px;
 }
 
 .floating-tool:hover, .floating-tool.docked {
@@ -1179,10 +957,6 @@ Button:disabled .preset-name {
     border-left-color: var(--dev-opacity-border-left);
 }
 
-.floating-icon {
-    color: var(--cel-ink);
-}
-
 .floating-settings-button {
     --dev-opacity-background: transparent;
     --dev-opacity-background-set: 1;
@@ -1191,8 +965,8 @@ Button:disabled .preset-name {
     border-width: 0;
 }
 
-.floating-settings-button:hover{
-    --dev-opacity-background: var(--cel-green);
+.floating-settings-button:hover {
+    --dev-opacity-background: var(--cel-hover);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
     color: var(--cel-ink);
@@ -1282,25 +1056,6 @@ Button:disabled .preset-name {
     color: var(--cel-ink);
 }
 
-Button.help-tree-entry.selected {
-    --dev-opacity-background: var(--cel-yellow);
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-    color: var(--cel-ink);
-    --dev-opacity-border-top: var(--cel-ink);
-    --dev-opacity-border-top-set: 1;
-    border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: var(--cel-ink);
-    --dev-opacity-border-right-set: 1;
-    border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: var(--cel-ink);
-    --dev-opacity-border-bottom-set: 1;
-    border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: var(--cel-ink);
-    --dev-opacity-border-left-set: 1;
-    border-left-color: var(--dev-opacity-border-left);
-}
-
 .search-history-record {
     --dev-opacity-background: var(--cel-surface);
     --dev-opacity-background-set: 1;
@@ -1385,7 +1140,7 @@ Button.search-history-entry {
 }
 
 Button.search-history-entry:hover, Button.search-history-entry.search-history-hovered, Button.search-history-entry:focus {
-    --dev-opacity-background: var(--cel-yellow);
+    --dev-opacity-background: var(--cel-hover);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
     color: var(--cel-ink);
@@ -1435,21 +1190,11 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
     -unity-font-style: bold;
 }
 
-.floating-tool {
-    border-width: 3px;
-    border-radius: 0;
-    --dev-opacity-background: #f1c40f;
-    --dev-opacity-background-set: 1;
-    background-color: var(--dev-opacity-background);
-    border-right-width: 6px;
-    border-bottom-width: 6px;
-}
-
 .floating-badge-frame {
     border-width: 0;
     border-radius: 0;
     border-top-width: 2px;
-    --dev-opacity-border-top: #1a1a2e;
+    --dev-opacity-border-top: var(--cel-ink);
     --dev-opacity-border-top-set: 1;
     border-top-color: var(--dev-opacity-border-top);
     top: 9px;
@@ -1464,7 +1209,7 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
     left: 7px;
     width: 9px;
     height: 7px;
-    --dev-opacity-background: #e63946;
+    --dev-opacity-background: var(--cel-red);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
 }
@@ -1474,42 +1219,38 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
     bottom: 5px;
     width: 21px;
     height: 7px;
-    --dev-opacity-background: #4ea8de;
+    --dev-opacity-background: var(--cel-blue);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
 }
 
 .floating-icon {
-    color: #1a1a2e;
+    color: var(--cel-ink);
     padding-bottom: 5px;
 }
 
 .floating-log-preview {
-    --floating-log-background: #1a1a2e;
+    --floating-log-background: var(--cel-code);
     border-width: 2px;
     border-right-width: 4px;
     border-bottom-width: 4px;
-    --dev-opacity-border-top: #f1c40f;
+    --dev-opacity-border-top: var(--cel-yellow);
     --dev-opacity-border-top-set: 1;
     border-top-color: var(--dev-opacity-border-top);
-    --dev-opacity-border-right: #f1c40f;
+    --dev-opacity-border-right: var(--cel-yellow);
     --dev-opacity-border-right-set: 1;
     border-right-color: var(--dev-opacity-border-right);
-    --dev-opacity-border-bottom: #f1c40f;
+    --dev-opacity-border-bottom: var(--cel-yellow);
     --dev-opacity-border-bottom-set: 1;
     border-bottom-color: var(--dev-opacity-border-bottom);
-    --dev-opacity-border-left: #f1c40f;
+    --dev-opacity-border-left: var(--cel-yellow);
     --dev-opacity-border-left-set: 1;
     border-left-color: var(--dev-opacity-border-left);
     border-radius: 0;
 }
 
-#helpHeader {
-    background-image: none;
-}
-
 .help-navigation {
-    --help-hover-background: #c9c4b9;
-    --help-selected-background: #95bed0;
-    --help-selected-text: #1a1a2e;
+    --help-hover-background: var(--cel-hover);
+    --help-selected-background: var(--cel-selected);
+    --help-selected-text: var(--cel-ink);
 }
