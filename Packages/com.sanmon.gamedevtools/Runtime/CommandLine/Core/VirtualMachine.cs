@@ -255,9 +255,9 @@ namespace RedSaw.CommandLineInterface
         /// <summary> indicate the target of execute one node, it would affect the behavior of Execute method. </summary>
         public enum CallTarget
         {
-            Unset,
-            RequireCallable,
-            RequireValue,
+            Unset = 0,
+            RequireCallable = 1,
+            RequireValue = 2,
         }
 
         /// <summary> pass to Execute method to indicate the target and required type of execute one node. </summary>

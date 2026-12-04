@@ -18,7 +18,7 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly ScrollView _details;
 
-        private readonly Button _reset;
+        private readonly Button _btnReset;
 
         private readonly List<Button> _keywords = new();
 
@@ -49,7 +49,7 @@ namespace Sanmon.GameDevTools.GameUI
             _example = View.Require<Label>(root, "macroHelpExample");
             _colors = View.Require<VisualElement>(root, "macroColorOptions");
             _details = View.Require<ScrollView>(root, "macroHelpDetailsScroll");
-            _reset = View.Require<Button>(root, "resetMacroColor");
+            _btnReset = View.Require<Button>(root, "resetMacroColor");
             var list = View.Require<VisualElement>(root, "macroKeywords");
 
             try
@@ -86,7 +86,7 @@ namespace Sanmon.GameDevTools.GameUI
                     _palette.Add(button);
                 }
 
-                _reset.clicked += Reset;
+                _btnReset.clicked += Reset;
                 Config.e_onChanged += Refresh;
                 Refresh();
             }
@@ -112,7 +112,7 @@ namespace Sanmon.GameDevTools.GameUI
         public void Dispose()
         {
             Config.e_onChanged -= Refresh;
-            _reset.clicked -= Reset;
+            _btnReset.clicked -= Reset;
             foreach (var unbind in _unbind)
             {
                 unbind();
@@ -146,7 +146,7 @@ namespace Sanmon.GameDevTools.GameUI
             });
         }
 
-        private void Reset() => SetColor(_entries[_selected].colorGroup == "WaitFor" ? MacroSyntaxColors.defaultWait : MacroSyntaxColors.defaultRepeat);
+        private void Reset() => SetColor(_entries[_selected].colorGroup == "WaitFor" ? MacroSyntaxColors.DEFAULT_WAIT : MacroSyntaxColors.DEFAULT_REPEAT);
 
         private void Refresh()
         {

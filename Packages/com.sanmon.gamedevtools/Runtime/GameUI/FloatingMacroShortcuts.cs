@@ -1,8 +1,8 @@
 using System;
 using System.Linq;
-using Sanmon.GameDevTools.Extension;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Sanmon.GameDevTools.Extension;
 
 namespace Sanmon.GameDevTools.GameUI
 {
@@ -19,7 +19,7 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly VisualElement _root;
 
-        private readonly Button[] _buttons;
+        private readonly Button[] _btnShortcuts;
 
         private readonly Macro[] _macros = new Macro[Config.FLOATING_MACRO_SHORTCUT_COUNT];
 
@@ -38,17 +38,17 @@ namespace Sanmon.GameDevTools.GameUI
         internal FloatingMacroShortcuts(VisualElement root)
         {
             _root = View.Require<VisualElement>(root, "floatingMacroShortcuts");
-            _buttons = new[] { View.Require<Button>(_root, "floatingMacroShortcut1"), View.Require<Button>(_root, "floatingMacroShortcut2") };
-            for (var index = 0; index < _buttons.Length; index++)
+            _btnShortcuts = new[] { View.Require<Button>(_root, "floatingMacroShortcut1"), View.Require<Button>(_root, "floatingMacroShortcut2") };
+            for (var index = 0; index < _btnShortcuts.Length; index++)
             {
                 var slot = index;
 
                 _clicks[index] = () => Run(slot);
-                _buttons[index].clicked += _clicks[index];
-                _buttons[index].enableRichText = false;
-                _buttons[index].parseEscapeSequences = false;
-                _buttons[index].style.height = ROW_HEIGHT;
-                _text.Track(_buttons[index]);
+                _btnShortcuts[index].clicked += _clicks[index];
+                _btnShortcuts[index].enableRichText = false;
+                _btnShortcuts[index].parseEscapeSequences = false;
+                _btnShortcuts[index].style.height = ROW_HEIGHT;
+                _text.Track(_btnShortcuts[index]);
             }
 
             Config.e_onChanged += Refresh;
@@ -74,7 +74,7 @@ namespace Sanmon.GameDevTools.GameUI
             // 内置快捷宏独立于 Cheat/Macro 页加载, 快速最小化也要启动共享命令收集.
             if (visible && _system != null && !_system.IsReady)
             {
-                var hasBuiltIn = Enumerable.Range(0, _buttons.Length)
+                var hasBuiltIn = Enumerable.Range(0, _btnShortcuts.Length)
                     .Any(slot => Macro.IsBuiltInId(Config.GetFloatingMacroShortcutId(slot)));
 
                 if (hasBuiltIn)
@@ -101,7 +101,7 @@ namespace Sanmon.GameDevTools.GameUI
             Unbind();
             Config.e_onChanged -= Refresh;
             Localization.e_onChanged -= Refresh;
-            for (var index = 0; index < _buttons.Length; index++) _buttons[index].clicked -= _clicks[index];
+            for (var index = 0; index < _btnShortcuts.Length; index++) _btnShortcuts[index].clicked -= _clicks[index];
 
             _text.Dispose();
             _root.AddToClassList("is-hidden");
@@ -120,21 +120,21 @@ namespace Sanmon.GameDevTools.GameUI
         private void Refresh()
         {
             var count = 0;
-            for (var index = 0; index < _buttons.Length; index++)
+            for (var index = 0; index < _btnShortcuts.Length; index++)
             {
                 var id = Config.GetFloatingMacroShortcutId(index);
                 var macro = _system?.Macros.FirstOrDefault(value => value.Id == id);
 
                 _macros[index] = macro;
-                _buttons[index].EnableInClassList("is-hidden", macro == null);
-                _text.SetText(_buttons[index], macro?.name ?? string.Empty);
-                _buttons[index].tooltip = macro == null ? string.Empty : Localization.Format("macro.shortcut.run", ("slot", index + 1), ("name", macro.name));
+                _btnShortcuts[index].EnableInClassList("is-hidden", macro == null);
+                _text.SetText(_btnShortcuts[index], macro?.name ?? string.Empty);
+                _btnShortcuts[index].tooltip = macro == null ? string.Empty : Localization.Format("macro.shortcut.run", ("slot", index + 1), ("name", macro.name));
                 if (macro != null) count++;
             }
 
             var changed = _count != count;
             _count = count;
-            _buttons[0].style.marginBottom = count == 2 ? GAP : 0f;
+            _btnShortcuts[0].style.marginBottom = count == 2 ? GAP : 0f;
             SetVisible(_visible);
             RefreshState();
             Layout(_icon);
@@ -143,9 +143,9 @@ namespace Sanmon.GameDevTools.GameUI
 
         private void RefreshState()
         {
-            for (var index = 0; index < _buttons.Length; index++)
+            for (var index = 0; index < _btnShortcuts.Length; index++)
             {
-                _buttons[index].SetEnabled(_macros[index] != null && _system?.RunningId == null);
+                _btnShortcuts[index].SetEnabled(_macros[index] != null && _system?.RunningId == null);
             }
         }
 

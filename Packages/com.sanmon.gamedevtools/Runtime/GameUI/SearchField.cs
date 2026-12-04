@@ -8,7 +8,7 @@ namespace Sanmon.GameDevTools.GameUI
     {
         private readonly TextField _field; // 原生输入控件, 保留输入法和编辑行为.
 
-        private readonly Button _history;
+        private readonly Button _btnHistory;
 
         private readonly float _historyWidthRatio; // 历史列表右边界在搜索框内的相对位置.
 
@@ -25,7 +25,7 @@ namespace Sanmon.GameDevTools.GameUI
         internal SearchField(TextField field, Button history, float historyWidthRatio = 1f)
         {
             _field = field;
-            _history = history;
+            _btnHistory = history;
             _historyWidthRatio = historyWidthRatio;
             _field.AddToClassList("search-field");
             _txtPlaceholder = new Label { pickingMode = PickingMode.Ignore, focusable = false, enableRichText = false };
@@ -39,7 +39,7 @@ namespace Sanmon.GameDevTools.GameUI
             _field.RegisterCallback<FocusOutEvent>(OnFocusOut);
             _field.RegisterValueChangedCallback(OnChanged);
             _field.RegisterCallback<KeyDownEvent>(OnKeyDown, TrickleDown.TrickleDown);
-            _history.clicked += OpenHistory;
+            _btnHistory.clicked += OpenHistory;
             RefreshLanguage();
         }
 
@@ -55,7 +55,7 @@ namespace Sanmon.GameDevTools.GameUI
             _disposed = true;
             _popup?.Dispose();
             _popup = null;
-            _history.clicked -= OpenHistory;
+            _btnHistory.clicked -= OpenHistory;
             _placeholderUpdate.Pause();
             Localization.e_onChanged -= RefreshLanguage;
             _txtPlaceholder.RemoveFromHierarchy();
@@ -124,7 +124,7 @@ namespace Sanmon.GameDevTools.GameUI
             Commit();
             if (_disposed) return;
 
-            _popup ??= new SearchHistoryPopup(_field, _history, SelectHistory, _historyWidthRatio);
+            _popup ??= new SearchHistoryPopup(_field, _btnHistory, SelectHistory, _historyWidthRatio);
             if (_popup.IsOpen)
             {
                 _popup.Close(true);

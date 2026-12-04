@@ -29,9 +29,9 @@ namespace Sanmon.GameDevTools.GameUI
 
     public static partial class Factory
     {
-        private const string _mainSheetName = "GameDevToolUIStyles"; // 工厂挂载的风格外观入口, 其他样式保留原位.
+        private const string MAIN_SHEET_NAME = "GameDevToolUIStyles"; // 工厂挂载的风格外观入口, 其他样式保留原位.
 
-        private const string _layoutSheetName = "GameDevToolLayout"; // 公共模板的布局标记, 外观必须在其后挂载.
+        private const string LAYOUT_SHEET_NAME = "GameDevToolLayout"; // 公共模板的布局标记, 外观必须在其后挂载.
 
         private static readonly string[] _templateNames =
         {
@@ -376,12 +376,12 @@ namespace Sanmon.GameDevTools.GameUI
 
             for (var i = 0; i < root.styleSheets.count; i++)
             {
-                if (root.styleSheets[i] != null && root.styleSheets[i].name == _mainSheetName)
+                if (root.styleSheets[i] != null && root.styleSheets[i].name == MAIN_SHEET_NAME)
                 {
                     themed.Add(i);
                 }
 
-                if (root.styleSheets[i] != null && root.styleSheets[i].name == _layoutSheetName)
+                if (root.styleSheets[i] != null && root.styleSheets[i].name == LAYOUT_SHEET_NAME)
                 {
                     layout = i;
                 }

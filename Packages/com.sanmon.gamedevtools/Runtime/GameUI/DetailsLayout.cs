@@ -13,7 +13,7 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly Label _title;
 
-        private readonly Image _icon;
+        private readonly Image _imgIcon;
 
         private readonly Label[] _labels;
 
@@ -34,7 +34,7 @@ namespace Sanmon.GameDevTools.GameUI
             _root = View.Require<VisualElement>(root, "commandHoverDetails");
             _window = View.Require<VisualElement>(root, "window");
             _title = View.Require<Label>(root, "hoverDetailsTitle");
-            _icon = View.Require<Image>(root, "hoverDetailIcon");
+            _imgIcon = View.Require<Image>(root, "hoverDetailIcon");
             _labels = new[]
             { View.Require<Label>(root, "hoverDetailName"), View.Require<Label>(root, "hoverDetailKind"), View.Require<Label>(root, "hoverDetailBody") };
         }
@@ -64,9 +64,9 @@ namespace Sanmon.GameDevTools.GameUI
             _lastFontKey = fontKey;
             _dirty = false;
             var shell = _root.resolvedStyle.paddingTop + _root.resolvedStyle.paddingBottom + _root.resolvedStyle.borderTopWidth + _root.resolvedStyle.borderBottomWidth + Mathf.Max(24f, TextEllipsis.Measure(_title, _title.text, width, false).y) + 8f;
-            var showIcon = _icon.sprite != null && available >= shell + 72f + fontSize;
+            var showIcon = _imgIcon.sprite != null && available >= shell + 72f + fontSize;
 
-            _icon.EnableInClassList("is-hidden", !showIcon);
+            _imgIcon.EnableInClassList("is-hidden", !showIcon);
             shell += showIcon ? 72f : 0;
             var natural = shell;
 

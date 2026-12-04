@@ -132,11 +132,11 @@ namespace Sanmon.GameDevTools.GameUI
                 ? formattable.ToString(format, CultureInfo.InvariantCulture)
                 : value?.ToString() ?? string.Empty;
 
-            return alignment > 0
-                ? text.PadLeft(alignment)
-                : alignment < 0
-                    ? text.PadRight(-alignment)
-                    : text;
+            if (alignment > 0) return text.PadLeft(alignment);
+
+            return alignment < 0
+                ? text.PadRight(-alignment)
+                : text;
         }
 
         internal static IEnumerator PrepareAsync(string code, Action<LanguagePack> ready)

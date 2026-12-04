@@ -34,7 +34,7 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly VisualElement _pagerRoot;
 
-        private readonly Button _close;
+        private readonly Button _btnClose;
 
         private readonly HelpNavigation _navigation;
 
@@ -76,13 +76,13 @@ namespace Sanmon.GameDevTools.GameUI
             _body = View.Require<Label>(_host, "helpBody");
             _pagerRoot = View.Require<VisualElement>(_host, "helpPager");
             _pager = new Pager(_pagerRoot, ChangePage, submitWithEnter: false);
-            _close = View.Require<Button>(_host, "closeHelp");
+            _btnClose = View.Require<Button>(_host, "closeHelp");
             _navigation = new HelpNavigation(View.Require<ScrollView>(_host, "helpNavigation"), SelectTopic);
             _placement = new HelpPlacement(_backdrop, _dialog, View.Require<VisualElement>(_host, "helpHeader"));
             _body.enableRichText = false;
             _body.parseEscapeSequences = false;
             _body.selection.isSelectable = true;
-            _close.clicked += CloseFromButton;
+            _btnClose.clicked += CloseFromButton;
             _viewport.RegisterCallback<GeometryChangedEvent>(Geometry);
             _backdrop.RegisterCallback<PointerDownEvent>(Outside, TrickleDown.TrickleDown);
             _root.RegisterCallback<FocusInEvent>(FocusIn, TrickleDown.TrickleDown);
@@ -157,7 +157,7 @@ namespace Sanmon.GameDevTools.GameUI
             }
 
             _unbind.Clear();
-            _close.clicked -= CloseFromButton;
+            _btnClose.clicked -= CloseFromButton;
             _pager.Dispose();
             _navigation.Dispose();
             _placement.Dispose();
@@ -226,7 +226,7 @@ namespace Sanmon.GameDevTools.GameUI
             CancelPagination();
             _pages = new List<HelpPage>();
             SelectTopic(topic, 0);
-            _close.Focus();
+            _btnClose.Focus();
         }
 
         private void SelectTopic(HelpTopic topic, int featureIndex)
@@ -312,7 +312,7 @@ namespace Sanmon.GameDevTools.GameUI
             {
                 if (IsOpen && !_disposed)
                 {
-                    _close.Focus();
+                    _btnClose.Focus();
                 }
             });
         }

@@ -127,8 +127,8 @@ namespace Sanmon.GameDevTools
             cheatPinnedCommands = new List<string>();
             cheatPinnedMacros = new List<string>();
             floatingMacroShortcuts = new List<string> { string.Empty, string.Empty };
-            macroWaitForColor = MacroSyntaxColors.defaultWait;
-            macroRepeatColor = MacroSyntaxColors.defaultRepeat;
+            macroWaitForColor = MacroSyntaxColors.DEFAULT_WAIT;
+            macroRepeatColor = MacroSyntaxColors.DEFAULT_REPEAT;
             mainTagger = Config.defaultMainTagger;
         }
     }

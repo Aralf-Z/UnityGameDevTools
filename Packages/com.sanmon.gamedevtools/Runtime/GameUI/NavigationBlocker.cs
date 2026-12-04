@@ -6,7 +6,7 @@ namespace Sanmon.GameDevTools.GameUI
     /// <summary> 在开发工具独占的面板入口阻止导航操作, 保留鼠标和原生键盘事件. </summary>
     internal sealed class NavigationBlocker : IDisposable
     {
-        private const string _menuCloseClass = "dev-menu-close-requested"; // 仅程序发出的菜单关闭请求允许通过取消导航.
+        private const string MENU_CLOSE_CLASS = "dev-menu-close-requested"; // 仅程序发出的菜单关闭请求允许通过取消导航.
 
         private readonly VisualElement _documentRoot;
 
@@ -26,7 +26,7 @@ namespace Sanmon.GameDevTools.GameUI
         {
             var target = menu.contentContainer;
 
-            target.AddToClassList(_menuCloseClass);
+            target.AddToClassList(MENU_CLOSE_CLASS);
             using var cancel = NavigationCancelEvent.GetPooled();
 
             cancel.target = target;
@@ -52,9 +52,9 @@ namespace Sanmon.GameDevTools.GameUI
         // 程序关闭菜单不属于输入导航, 仅放行对应目标的一次取消请求.
         private static void OnNavigationCancel(NavigationCancelEvent evt)
         {
-            if (evt.target is VisualElement target && target.ClassListContains(_menuCloseClass))
+            if (evt.target is VisualElement target && target.ClassListContains(MENU_CLOSE_CLASS))
             {
-                target.RemoveFromClassList(_menuCloseClass);
+                target.RemoveFromClassList(MENU_CLOSE_CLASS);
                 return;
             }
 

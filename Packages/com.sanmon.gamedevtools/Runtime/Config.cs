@@ -293,8 +293,8 @@ namespace Sanmon.GameDevTools
             data.uiLanguage = string.IsNullOrWhiteSpace(data.uiLanguage)
                 ? string.Empty
                 : data.uiLanguage.Trim();
-            data.macroWaitForColor = MacroSyntaxColors.Normalize(data.macroWaitForColor, MacroSyntaxColors.defaultWait);
-            data.macroRepeatColor = MacroSyntaxColors.Normalize(data.macroRepeatColor, MacroSyntaxColors.defaultRepeat);
+            data.macroWaitForColor = MacroSyntaxColors.Normalize(data.macroWaitForColor, MacroSyntaxColors.DEFAULT_WAIT);
+            data.macroRepeatColor = MacroSyntaxColors.Normalize(data.macroRepeatColor, MacroSyntaxColors.DEFAULT_REPEAT);
             data.cheatPinnedCommands = (data.cheatPinnedCommands ?? new List<string>()).Where(id => !string.IsNullOrEmpty(id))
                 .Distinct()
                 .ToList();

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Diagnostics;
+using PageKey = System.ValueTuple<Sanmon.GameDevTools.GameUI.HelpTopic, UnityEngine.Vector2, int, UnityEngine.KeyCode, Sanmon.GameDevTools.ShortcutModifier>;
 using UnityEngine;
 using UnityEngine.UIElements;
-using PageKey = System.ValueTuple<Sanmon.GameDevTools.GameUI.HelpTopic, UnityEngine.Vector2, int, UnityEngine.KeyCode, Sanmon.GameDevTools.ShortcutModifier>;
 
 namespace Sanmon.GameDevTools.GameUI
 {

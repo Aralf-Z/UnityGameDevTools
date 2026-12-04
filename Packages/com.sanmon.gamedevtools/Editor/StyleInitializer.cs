@@ -4,11 +4,11 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
-using Sanmon.GameDevTools.GameUI;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
+using Sanmon.GameDevTools.GameUI;
 
 namespace Sanmon.GameDevTools.Editor
 {
@@ -16,7 +16,7 @@ namespace Sanmon.GameDevTools.Editor
     [InitializeOnLoad]
     public sealed class StyleInitializer : AssetPostprocessor, IPreprocessBuildWithReport
     {
-        internal const string AssetRoot = "Assets/Resources/Sanmon/GameDevTools";
+        internal const string ASSET_ROOT = "Assets/Resources/Sanmon/GameDevTools";
 
         private const string TEMPLATE_FOLDER = "DefaultResources";
 
@@ -61,7 +61,7 @@ namespace Sanmon.GameDevTools.Editor
         {
             try
             {
-                Initialize(GetTemplateRoot(), AssetRoot);
+                Initialize(GetTemplateRoot(), ASSET_ROOT);
             }
             catch (Exception exception)
             {
@@ -70,7 +70,7 @@ namespace Sanmon.GameDevTools.Editor
         }
 
         /// <summary> 从默认模板覆盖项目中的同路径资源并补齐遗漏, 保留项目 GUID. </summary>
-        internal static void ReimportProjectResources() => Reimport(GetTemplateRoot(), AssetRoot);
+        internal static void ReimportProjectResources() => Reimport(GetTemplateRoot(), ASSET_ROOT);
 
         private static string GetTemplateRoot()
         {

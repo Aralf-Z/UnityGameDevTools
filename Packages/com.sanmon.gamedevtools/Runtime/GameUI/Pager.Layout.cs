@@ -57,7 +57,7 @@ namespace Sanmon.GameDevTools.GameUI
 
         private float LayoutNavigation(float available, float captionWidth)
         {
-            var elements = new VisualElement[] { _buttons[0], _buttons[1], _txtPage, _buttons[2], _buttons[3] };
+            var elements = new VisualElement[] { _btnNavigation[0], _btnNavigation[1], _txtPage, _btnNavigation[2], _btnNavigation[3] };
             var widths = new[] { CONTROL_WIDTH, CONTROL_WIDTH, captionWidth, CONTROL_WIDTH, CONTROL_WIDTH };
             var first = 0;
             var used = 0f;
@@ -89,12 +89,12 @@ namespace Sanmon.GameDevTools.GameUI
             if (inputWidth + GAP + CONTROL_WIDTH <= available + .01f)
             {
                 SetRect(_inputJump, 0, 0, inputWidth, CONTROL_HEIGHT);
-                SetRect(_buttons[4], available - CONTROL_WIDTH, 0, CONTROL_WIDTH, CONTROL_HEIGHT);
+                SetRect(_btnNavigation[4], available - CONTROL_WIDTH, 0, CONTROL_WIDTH, CONTROL_HEIGHT);
                 return CONTROL_HEIGHT;
             }
 
             SetRect(_inputJump, 0, 0, available, CONTROL_HEIGHT);
-            SetRect(_buttons[4], Mathf.Max(0, available - CONTROL_WIDTH), CONTROL_HEIGHT + GAP, Mathf.Min(available, CONTROL_WIDTH), CONTROL_HEIGHT);
+            SetRect(_btnNavigation[4], Mathf.Max(0, available - CONTROL_WIDTH), CONTROL_HEIGHT + GAP, Mathf.Min(available, CONTROL_WIDTH), CONTROL_HEIGHT);
             return CONTROL_HEIGHT * 2 + GAP;
         }
 

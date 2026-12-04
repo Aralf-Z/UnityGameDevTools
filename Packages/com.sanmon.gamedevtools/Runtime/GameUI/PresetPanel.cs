@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
-using Sanmon.GameDevTools.Extension;
 using RedSaw.CommandLineInterface;
+using Sanmon.GameDevTools.Extension;
 
 namespace Sanmon.GameDevTools.GameUI
 {

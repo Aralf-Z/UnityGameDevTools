@@ -5,11 +5,11 @@ namespace RedSaw.CommandLineInterface
     /// <summary> Unity 日志保留实际类型, 工具输出统一为 Dev. </summary>
     public enum ConsoleLogType
     {
-        Log,
-        Warning,
-        Error,
-        Exception,
-        Assert,
+        Log = 0,
+        Warning = 1,
+        Error = 2,
+        Exception = 3,
+        Assert = 4,
         Dev = 5
     }
 

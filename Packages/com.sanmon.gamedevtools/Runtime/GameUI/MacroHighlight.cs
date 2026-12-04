@@ -10,6 +10,27 @@ namespace Sanmon.GameDevTools.GameUI
     /// <summary> 原生输入负责编辑, 显式 ScrollView 负责唯一有效滚动范围. </summary>
     internal sealed class MacroHighlight : IDisposable
     {
+        // 仅移动保持光标可见所需距离.
+        private static float RevealAxis(float offset, float start, float length, float viewport)
+        {
+            if (start < offset) return start;
+
+            return start + length > offset + viewport ? start + length - viewport : offset;
+        }
+
+        private static bool Valid(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
+
+        private static string GetLineColor(string keyword, bool error)
+        {
+            if (error) return MacroSyntaxColors.ERROR;
+
+            if (keyword == "WaitFor") return Config.MacroWaitForColor;
+
+            if (keyword == "Repeat" || keyword == "EndRepeat") return Config.MacroRepeatColor;
+
+            return MacroSyntaxColors.TEXT;
+        }
+
         private readonly TextField _body;
 
         private readonly TextElement _text; // 仅依赖原生文字节点, 不要求内部 ScrollView 存在.
@@ -309,14 +330,6 @@ namespace Sanmon.GameDevTools.GameUI
             _caretPending = false;
         }
 
-        private static float RevealAxis(float offset, float start, float length, float viewport) => start < offset
-            ? start
-            : start + length > offset + viewport
-                ? start + length - viewport
-                : offset; // 仅移动保持光标可见所需距离.
-
-        private static bool Valid(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
-
         private void Align()
         {
             var rect = _text.contentRect;
@@ -377,13 +390,7 @@ namespace Sanmon.GameDevTools.GameUI
                     ? lines[index]
                     : string.Empty;
                 var keyword = MacroText.Keyword(line);
-                var color = error
-                    ? MacroSyntaxColors.error
-                    : keyword == "WaitFor"
-                        ? Config.MacroWaitForColor
-                        : keyword == "Repeat" || keyword == "EndRepeat"
-                            ? Config.MacroRepeatColor
-                            : MacroSyntaxColors.text;
+                var color = GetLineColor(keyword, error);
 
                 body.Append("<color=")
                     .Append(color)
@@ -393,7 +400,7 @@ namespace Sanmon.GameDevTools.GameUI
                 if (error)
                 {
                     numbers.Append("<color=")
-                        .Append(MacroSyntaxColors.error)
+                        .Append(MacroSyntaxColors.ERROR)
                         .Append('>');
                 }
 

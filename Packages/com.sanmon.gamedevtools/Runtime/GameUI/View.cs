@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
-using Sanmon.GameDevTools.Extension;
 using RedSaw.CommandLineInterface;
+using Sanmon.GameDevTools.Extension;
 
 namespace Sanmon.GameDevTools.GameUI
 {

@@ -25,15 +25,15 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly Label _status;
 
-        private readonly Button _create;
+        private readonly Button _btnCreate;
 
-        private readonly Button _copy;
+        private readonly Button _btnCopy;
 
-        private readonly Button _save;
+        private readonly Button _btnSave;
 
-        private readonly Button _run;
+        private readonly Button _btnRun;
 
-        private readonly Button _stop;
+        private readonly Button _btnStop;
 
         private readonly MacroHighlight _highlight;
 
@@ -81,12 +81,12 @@ namespace Sanmon.GameDevTools.GameUI
             _lineNumbers = View.Require<Label>(root, "macroLineNumbers");
             _diagnostics = View.Require<Label>(root, "macroDiagnostics");
             _status = View.Require<Label>(root, "macroEditorStatus");
-            _create = View.Require<Button>(root, "newMacro");
-            _copy = View.Require<Button>(root, "copyMacro");
-            _save = View.Require<Button>(root, "saveMacro");
-            _run = View.Require<Button>(root, "runMacro");
-            _stop = View.Require<Button>(root, "stopMacroEditor");
-            _stop.SetEnabled(false);
+            _btnCreate = View.Require<Button>(root, "newMacro");
+            _btnCopy = View.Require<Button>(root, "copyMacro");
+            _btnSave = View.Require<Button>(root, "saveMacro");
+            _btnRun = View.Require<Button>(root, "runMacro");
+            _btnStop = View.Require<Button>(root, "stopMacroEditor");
+            _btnStop.SetEnabled(false);
             try
             {
                 _highlight = new MacroHighlight(_body, _lineNumbers, View.Require<ScrollView>(root, "macroSourceScroll"));
@@ -97,11 +97,11 @@ namespace Sanmon.GameDevTools.GameUI
                 _description.RegisterValueChangedCallback(Edit);
                 _body.RegisterValueChangedCallback(Edit);
                 _diagnostics.RegisterCallback<PointerDownEvent>(LocateError);
-                _create.clicked += Create;
-                _copy.clicked += Copy;
-                _save.clicked += Save;
-                _run.clicked += Run;
-                _stop.clicked += Stop;
+                _btnCreate.clicked += Create;
+                _btnCopy.clicked += Copy;
+                _btnSave.clicked += Save;
+                _btnRun.clicked += Run;
+                _btnStop.clicked += Stop;
                 foreach (var group in View.Require<VisualElement>(root, "macroContent")
                     .Query<Foldout>()
                     .ToList())
@@ -199,11 +199,17 @@ namespace Sanmon.GameDevTools.GameUI
 
                 if (hasNameError) messages = messages.Prepend(_nameError);
 
-                _diagnostics.text = _selected == null
-                    ? Localization.Get("ui.MacroPanel.Tick")
-                    : !hasErrors
-                        ? Localization.Get("ui.MacroPanel.Tick.2")
-                        : string.Join("\n", messages);
+                if (_selected == null)
+                {
+                    _diagnostics.text = Localization.Get("ui.MacroPanel.Tick");
+                }
+                else
+                {
+                    _diagnostics.text = hasErrors
+                        ? string.Join("\n", messages)
+                        : Localization.Get("ui.MacroPanel.Tick.2");
+                }
+
                 _diagnostics.EnableInClassList("macro-error", hasErrors);
                 _highlight.SetDiagnostics(_errors);
                 _name.EnableInClassList("macro-invalid-field", hasNameError || _errors.Any(error => error.Line == 0 && string.IsNullOrWhiteSpace(_name.value)));
@@ -213,9 +219,9 @@ namespace Sanmon.GameDevTools.GameUI
             _layout.Tick();
             _listText.Tick();
             _highlight.Tick();
-            _save.SetEnabled(_selected != null && !_selected.IsBuiltIn && _errors.Count == 0 && string.IsNullOrEmpty(_nameError));
-            _run.SetEnabled(_selected != null && _errors.Count == 0 && _system.RunningId == null);
-            _stop.SetEnabled(_system.RunningId != null);
+            _btnSave.SetEnabled(_selected != null && !_selected.IsBuiltIn && _errors.Count == 0 && string.IsNullOrEmpty(_nameError));
+            _btnRun.SetEnabled(_selected != null && _errors.Count == 0 && _system.RunningId == null);
+            _btnStop.SetEnabled(_system.RunningId != null);
             _status.text = _system.Status + (_selected != null && _modified.Contains(_selected.Id)
                 ? Localization.Get("ui.MacroPanel.Tick.3")
                 : string.Empty);
@@ -247,11 +253,11 @@ namespace Sanmon.GameDevTools.GameUI
             _description.UnregisterValueChangedCallback(Edit);
             _body.UnregisterValueChangedCallback(Edit);
             _diagnostics.UnregisterCallback<PointerDownEvent>(LocateError);
-            _create.clicked -= Create;
-            _copy.clicked -= Copy;
-            _save.clicked -= Save;
-            _run.clicked -= Run;
-            _stop.clicked -= Stop;
+            _btnCreate.clicked -= Create;
+            _btnCopy.clicked -= Copy;
+            _btnSave.clicked -= Save;
+            _btnRun.clicked -= Run;
+            _btnStop.clicked -= Stop;
         }
 
         // 库变化不会覆盖正在编辑的副本.
@@ -361,11 +367,11 @@ namespace Sanmon.GameDevTools.GameUI
             _name.isReadOnly = readOnly;
             _description.isReadOnly = readOnly;
             _body.isReadOnly = readOnly;
-            _copy.SetEnabled(macro != null);
+            _btnCopy.SetEnabled(macro != null);
             _listDirty = true;
             _validateDirty = true;
-            _save.SetEnabled(false);
-            _run.SetEnabled(false);
+            _btnSave.SetEnabled(false);
+            _btnRun.SetEnabled(false);
         }
 
         // 立即保存草稿字段, 即使关闭窗口也不会丢失本次会话内容.
@@ -379,8 +385,8 @@ namespace Sanmon.GameDevTools.GameUI
             UpdateModified(_selected);
             _listDirty = true;
             _validateDirty = true;
-            _save.SetEnabled(false);
-            _run.SetEnabled(false);
+            _btnSave.SetEnabled(false);
+            _btnRun.SetEnabled(false);
         }
 
         private void Create()
@@ -421,8 +427,9 @@ namespace Sanmon.GameDevTools.GameUI
         // 新建与复制共用命名规则, 同时避开已保存宏和会话内草稿.
         private string GetAvailableName(string name)
         {
-            var names = new HashSet<string>(_system.Macros.Concat(_drafts.Values)
-                .Select(macro => macro.name), StringComparer.OrdinalIgnoreCase);
+            var macroNames = _system.Macros.Concat(_drafts.Values)
+                .Select(macro => macro.name);
+            var names = new HashSet<string>(macroNames, StringComparer.OrdinalIgnoreCase);
             var uniqueName = name;
             var suffix = 1;
 
@@ -470,7 +477,7 @@ namespace Sanmon.GameDevTools.GameUI
             _nameError = _system.GetNameError(_selected, _drafts.Values);
             if (!string.IsNullOrEmpty(_nameError))
             {
-                _save.SetEnabled(false);
+                _btnSave.SetEnabled(false);
                 _validateDirty = true;
                 return;
             }

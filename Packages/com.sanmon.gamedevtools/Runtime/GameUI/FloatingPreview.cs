@@ -1,7 +1,7 @@
 using System;
-using Sanmon.GameDevTools.Extension;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Sanmon.GameDevTools.Extension;
 
 namespace Sanmon.GameDevTools.GameUI
 {
@@ -28,9 +28,9 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly VisualElement _popup;
 
-        private readonly Button _settingsButton;
+        private readonly Button _btnSettings;
 
-        private readonly Button _closeButton;
+        private readonly Button _btnClose;
 
         private readonly VisualElement[] _rows = new VisualElement[Config.MAX_FLOATING_LOG_COUNT];
 
@@ -71,8 +71,8 @@ namespace Sanmon.GameDevTools.GameUI
             _icon = View.Require<VisualElement>(root, "floatingTool");
             _preview = View.Require<VisualElement>(root, "floatingLogPreview");
             _popup = View.Require<VisualElement>(root, "floatingSettings");
-            _settingsButton = View.Require<Button>(_icon, "floatingSettingsButton");
-            _closeButton = View.Require<Button>(_popup, "closeFloatingSettings");
+            _btnSettings = View.Require<Button>(_icon, "floatingSettingsButton");
+            _btnClose = View.Require<Button>(_popup, "closeFloatingSettings");
             var lines = View.Require<VisualElement>(_preview, "floatingPreviewLines");
             var template = Factory.RequireTemplate("FloatingLog");
 
@@ -89,8 +89,8 @@ namespace Sanmon.GameDevTools.GameUI
             _performance = new FloatingPerformance(root, settings);
             _shortcuts = new FloatingMacroShortcuts(root);
             _shortcuts.e_onLayoutChanged += OnShortcutLayoutChanged;
-            _settingsButton.clicked += ToggleSettings;
-            _closeButton.clicked += CloseSettings;
+            _btnSettings.clicked += ToggleSettings;
+            _btnClose.clicked += CloseSettings;
             _icon.RegisterCallback<PointerUpEvent>(OnIconPointerUp);
             _popup.RegisterCallback<GeometryChangedEvent>(OnPopupGeometryChanged);
             _settings.e_onChanged += OnSettingsChanged;
@@ -193,8 +193,8 @@ namespace Sanmon.GameDevTools.GameUI
             _settings.e_onChanged -= OnSettingsChanged;
             _preview.UnregisterCallback<CustomStyleResolvedEvent>(OnPaletteResolved);
             _preview.UnregisterCallback<GeometryChangedEvent>(OnPreviewGeometryChanged);
-            _settingsButton.clicked -= ToggleSettings;
-            _closeButton.clicked -= CloseSettings;
+            _btnSettings.clicked -= ToggleSettings;
+            _btnClose.clicked -= CloseSettings;
             _icon.UnregisterCallback<PointerUpEvent>(OnIconPointerUp);
             _popup.UnregisterCallback<GeometryChangedEvent>(OnPopupGeometryChanged);
             _controls.Dispose();
@@ -360,7 +360,15 @@ namespace Sanmon.GameDevTools.GameUI
             for (var i = 0; i < _labels.Length; i++)
             {
                 _rows[i].EnableInClassList("is-hidden", i >= rowCount);
-                var text = i < logCount ? logs[start + i] : i == 0 ? Localization.Get("ui.FloatingPreview.RefreshLogs") : string.Empty;
+                var text = string.Empty;
+                if (i < logCount)
+                {
+                    text = logs[start + i];
+                }
+                else if (i == 0)
+                {
+                    text = Localization.Get("ui.FloatingPreview.RefreshLogs");
+                }
 
                 _text.SetText(_labels[i], text);
             }

@@ -10,11 +10,46 @@ namespace Sanmon.GameDevTools.GameUI
     /// <summary> 在主窗口外侧统一显示命令, 参数预设与宏的字段信息, 缓存图标解析结果. </summary>
     internal sealed class CommandDetails
     {
+        internal static string DisplayName(ParamDefine define) => string.IsNullOrWhiteSpace(define.name)
+            ? define.param ?? string.Empty
+            : define.name;
+
+        // 参数按声明顺序展示, 优先使用别名.
+        private static string FormatCommandFields(CommandWrapper command)
+        {
+            var name = command.Command.name;
+            var tags = command.Command.tag;
+            var description = command.Command.description;
+            var parameterNames = command.ParameterInfos.Select(info => string.IsNullOrWhiteSpace(info.alias)
+                ? info.name
+                : info.alias);
+            var parameters = string.Join(", ", parameterNames);
+
+            return FormatFields(("ui.CommandDetails.field.command", name), ("ui.CommandDetails.field.tags", tags), ("ui.CommandDetails.field.description", description), ("ui.CommandDetails.field.parameters", parameters));
+        }
+
+        // 空白字段使用占位文案, 其他内容保留原始换行和空格.
+        private static string FormatFields(params (string labelKey, string value)[] fields)
+        {
+            var empty = Localization.Get("ui.CommandDetails.field.empty");
+            var lines = fields.Select(field =>
+            {
+                var label = Localization.Get(field.labelKey);
+                var value = string.IsNullOrWhiteSpace(field.value)
+                    ? empty
+                    : field.value;
+
+                return Localization.Format("ui.CommandDetails.field.format", ("label", label), ("value", value));
+            });
+
+            return string.Join("\n", lines);
+        }
+
         private readonly VisualElement _root;
 
         private readonly DetailsLayout _layout;
 
-        private readonly Image _icon;
+        private readonly Image _imgIcon;
 
         private readonly Label _name;
 
@@ -35,7 +70,7 @@ namespace Sanmon.GameDevTools.GameUI
         internal CommandDetails(VisualElement root)
         {
             _root = View.Require<VisualElement>(root, "commandHoverDetails");
-            _icon = View.Require<Image>(root, "hoverDetailIcon");
+            _imgIcon = View.Require<Image>(root, "hoverDetailIcon");
             _name = View.Require<Label>(root, "hoverDetailName");
             _kind = View.Require<Label>(root, "hoverDetailKind");
             _body = View.Require<Label>(root, "hoverDetailBody");
@@ -79,8 +114,8 @@ namespace Sanmon.GameDevTools.GameUI
             _name.text = DisplayName(define);
             _kind.text = Localization.Get("ui.CommandDetails.Hover");
             _body.text = FormatFields(("ui.CommandDetails.field.parameters", define.param), ("ui.CommandDetails.field.tags", define.tag), ("ui.CommandDetails.field.description", define.desc));
-            _icon.sprite = ResolveIcon(define);
-            _icon.EnableInClassList("is-hidden", _icon.sprite == null);
+            _imgIcon.sprite = ResolveIcon(define);
+            _imgIcon.EnableInClassList("is-hidden", _imgIcon.sprite == null);
             _layout.SetText(_name.text, _kind.text, _body.text);
         }
 
@@ -89,8 +124,8 @@ namespace Sanmon.GameDevTools.GameUI
             if (!_visible || macro == null || ReferenceEquals(_hovered, macro)) return;
 
             _hovered = macro;
-            _icon.sprite = null;
-            _icon.AddToClassList("is-hidden");
+            _imgIcon.sprite = null;
+            _imgIcon.AddToClassList("is-hidden");
             _name.text = macro.name;
             _kind.text = macro.IsBuiltIn
                 ? Localization.Get("ui.CommandDetails.Hover.4")
@@ -117,11 +152,16 @@ namespace Sanmon.GameDevTools.GameUI
             {
                 if (!string.IsNullOrWhiteSpace(define.iconAsset))
                 {
-                    sprite = define.iconLoader != null
-                        ? define.Icon
-                        : _iconLoader != null
+                    if (define.iconLoader != null)
+                    {
+                        sprite = define.Icon;
+                    }
+                    else
+                    {
+                        sprite = _iconLoader != null
                             ? _iconLoader(define.iconAsset)
                             : Resources.Load<Sprite>(define.iconAsset);
+                    }
                 }
             }
             catch (Exception)
@@ -133,16 +173,12 @@ namespace Sanmon.GameDevTools.GameUI
             return sprite;
         }
 
-        internal static string DisplayName(ParamDefine define) => string.IsNullOrWhiteSpace(define.name)
-            ? define.param ?? string.Empty
-            : define.name;
-
         /// <summary> 加载器保留图标所有权, 此处只释放引用. </summary>
         internal void Clear()
         {
             SetVisible(false);
             _selected = null;
-            _icon.sprite = null;
+            _imgIcon.sprite = null;
             _icons.Clear();
         }
 
@@ -179,27 +215,18 @@ namespace Sanmon.GameDevTools.GameUI
             }
         }
 
-        // 参数只展示别名或声明名, 顺序沿用方法定义, 不改变执行元数据.
         private void RenderCommand(CommandWrapper command)
         {
-            _icon.sprite = null;
-            _icon.AddToClassList("is-hidden");
+            _imgIcon.sprite = null;
+            _imgIcon.AddToClassList("is-hidden");
             _name.text = command?.Alias ?? Localization.Get("ui.CommandDetails.RenderCommand");
             _kind.text = command == null
                 ? Localization.Get("ui.CommandDetails.RenderCommand.2")
                 : Localization.Get("ui.CommandDetails.RenderCommand.3");
             _body.text = command == null
                 ? string.Empty
-                : FormatFields(("ui.CommandDetails.field.command", command.Command.name), ("ui.CommandDetails.field.tags", command.Command.tag), ("ui.CommandDetails.field.description", command.Command.description), ("ui.CommandDetails.field.parameters", string.Join(", ", command.ParameterInfos.Select(info => string.IsNullOrWhiteSpace(info.alias) ? info.name : info.alias))));
+                : FormatCommandFields(command);
             _layout.SetText(_name.text, _kind.text, _body.text);
-        }
-
-        // 所有字段使用同一冒号格式, 空白值显示占位, 非空内容保留原始换行与空格.
-        private static string FormatFields(params (string labelKey, string value)[] fields)
-        {
-            var empty = Localization.Get("ui.CommandDetails.field.empty");
-
-            return string.Join("\n", fields.Select(field => Localization.Format("ui.CommandDetails.field.format", ("label", (object)Localization.Get(field.labelKey)), ("value", (object)(string.IsNullOrWhiteSpace(field.value) ? empty : field.value)))));
         }
     }
 }

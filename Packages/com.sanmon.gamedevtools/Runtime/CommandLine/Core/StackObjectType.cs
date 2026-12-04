@@ -5,11 +5,11 @@ namespace RedSaw.CommandLineInterface
     public enum StackObjectType
     {
         /// <summary> an object which maintain a value and provide only getter </summary>
-        ValueGetter,
+        ValueGetter = 0,
         /// <summary> an object which maintain a value and provide only setter </summary>
-        ValueSetter,
-        ValueProperty,
-        Callable,
-        Any
+        ValueSetter = 1,
+        ValueProperty = 2,
+        Callable = 3,
+        Any = 4
     }
 }

@@ -15,9 +15,9 @@ namespace Sanmon.GameDevTools.GameUI
 
         private const int REFERENCE_HEIGHT = 1080;
 
-        private const string _catalogPath = "Style";
+        private const string CATALOG_PATH = "Style";
 
-        private const string _sharedRoot = "UIStyle/Shared/";
+        private const string SHARED_ROOT = "UIStyle/Shared/";
 
         /// <summary> 当前已提交的风格资源路径, 准备中的选择不会改变此值. </summary>
         public static string ActiveUIStyle { get; private set; } = string.Empty;
@@ -60,7 +60,7 @@ namespace Sanmon.GameDevTools.GameUI
         {
             if (!Application.isPlaying || owner == null) return null;
 
-            var catalog = ResourceLoader.Load<Style>(_catalogPath);
+            var catalog = ResourceLoader.Load<Style>(CATALOG_PATH);
             if (catalog == null)
             {
                 const string fallback = "[GameDevTools] Failed to load Style. Ensure Resources/Sanmon/GameDevTools/Style.asset exists and is a valid Style asset.";
@@ -157,7 +157,7 @@ namespace Sanmon.GameDevTools.GameUI
         {
             if (_templates.TryGetValue(name, out var cached) && cached != null) return cached;
 
-            var template = ResourceLoader.Load<VisualTreeAsset>(_sharedRoot + name);
+            var template = ResourceLoader.Load<VisualTreeAsset>(SHARED_ROOT + name);
 
             if (template == null)
             {
@@ -381,22 +381,22 @@ namespace Sanmon.GameDevTools.GameUI
             tree = RequireTemplate("GameDevTool");
             if (_sharedTheme == null)
             {
-                _sharedTheme = ResourceLoader.Load<ThemeStyleSheet>(_sharedRoot + "GameDevToolTheme");
+                _sharedTheme = ResourceLoader.Load<ThemeStyleSheet>(SHARED_ROOT + "GameDevToolTheme");
             }
 
             if (_sharedPanel == null)
             {
-                _sharedPanel = ResourceLoader.Load<PanelSettings>(_sharedRoot + "GameDevToolPanel");
+                _sharedPanel = ResourceLoader.Load<PanelSettings>(SHARED_ROOT + "GameDevToolPanel");
             }
 
             if (_layoutSheet == null)
             {
-                _layoutSheet = ResourceLoader.Load<StyleSheet>(_sharedRoot + "GameDevToolLayout");
+                _layoutSheet = ResourceLoader.Load<StyleSheet>(SHARED_ROOT + "GameDevToolLayout");
             }
 
             if (_controlsSheet == null)
             {
-                _controlsSheet = ResourceLoader.Load<StyleSheet>(_sharedRoot + "Controls");
+                _controlsSheet = ResourceLoader.Load<StyleSheet>(SHARED_ROOT + "Controls");
             }
 
             theme = _sharedTheme;
@@ -436,8 +436,16 @@ namespace Sanmon.GameDevTools.GameUI
             ActiveFont = string.Empty;
         }
 
-        private static IEnumerable<string> FontCandidates(string selected) => CandidatePaths(ResolveFontPath(selected), _fonts.Select(entry => entry.path)
-            .Concat(_externalFonts.Where(entry => entry.Value != null).Select(entry => entry.Key)));
+        private static IEnumerable<string> FontCandidates(string selected)
+        {
+            var selectedPath = ResolveFontPath(selected);
+            var configuredPaths = _fonts.Select(entry => entry.path);
+            var externalPaths = _externalFonts.Where(entry => entry.Value != null)
+                .Select(entry => entry.Key);
+            var paths = configuredPaths.Concat(externalPaths);
+
+            return CandidatePaths(selectedPath, paths);
+        }
 
         // 所选项优先, 失败后从配置首项开始, 每个路径只尝试一次且不引入固定后备.
         private static IEnumerable<string> CandidatePaths(string selected, IEnumerable<string> configured) => new[]

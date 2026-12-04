@@ -176,7 +176,19 @@ namespace Sanmon.GameDevTools.GameUI
                 _after = _macros
                     ? _position.x > item.worldBound.center.x
                     : _position.y > item.worldBound.center.y;
-                item.AddToClassList(_macros ? (_after ? "drop-right" : "drop-left") : (_after ? "drop-bottom" : "drop-top"));
+                if (_macros)
+                {
+                    item.AddToClassList(_after
+                        ? "drop-right"
+                        : "drop-left");
+                }
+                else
+                {
+                    item.AddToClassList(_after
+                        ? "drop-bottom"
+                        : "drop-top");
+                }
+
                 break;
             }
         }
@@ -211,9 +223,15 @@ namespace Sanmon.GameDevTools.GameUI
             if (maximum > 0 && rect.Contains(_position))
             {
                 var edge = Mathf.Min(24f, rect.height * .25f);
-                var delta = _position.y < rect.yMin + edge
-                    ? -8
-                    : _position.y > rect.yMax - edge ? 8 : 0;
+                var delta = 0;
+                if (_position.y < rect.yMin + edge)
+                {
+                    delta = -8;
+                }
+                else if (_position.y > rect.yMax - edge)
+                {
+                    delta = 8;
+                }
 
                 next = Mathf.Clamp(next + delta, 0, maximum);
             }

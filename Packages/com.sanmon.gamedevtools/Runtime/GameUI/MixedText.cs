@@ -11,9 +11,9 @@ namespace Sanmon.GameDevTools.GameUI
     /// <summary> Auto 识别纯图标按钮, Inline 跟随字号, Control 使用固定图标框. </summary>
     internal enum MixedTextMode
     {
-        Auto,
-        Inline,
-        Control
+        Auto = 0,
+        Inline = 1,
+        Control = 2
     }
 
     /// <summary> 在原文本控件内组合 Image 和 Label, 保留按钮及字段标签的原有交互. </summary>

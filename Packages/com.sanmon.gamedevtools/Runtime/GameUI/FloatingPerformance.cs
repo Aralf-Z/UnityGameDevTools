@@ -121,7 +121,8 @@ namespace Sanmon.GameDevTools.GameUI
         {
             if (icon.width <= 0 || icon.height <= 0 || !showValues && !showGraph) return default;
 
-            var valuesWidth = showValues ? METRICS_WIDTH + (showGraph ? PANEL_GAP : 0f) : 0f;
+            var gap = showGraph ? PANEL_GAP : 0f;
+            var valuesWidth = showValues ? METRICS_WIDTH + gap : 0f;
             var ideal = valuesWidth + (showGraph ? GRAPH_WIDTH : 0f);
             var minimum = valuesWidth + (showGraph ? MIN_GRAPH_WIDTH : 0f);
             var leftSpace = icon.xMin - PANEL_GAP;

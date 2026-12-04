@@ -15,7 +15,7 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly VisualElement _details;
 
-        private readonly Button[] _buttons;
+        private readonly Button[] _btnTabs;
 
         private Rect _bounds;
 
@@ -27,7 +27,7 @@ namespace Sanmon.GameDevTools.GameUI
             _header = View.Require<VisualElement>(root, "windowHeader");
             _tabs = View.Require<VisualElement>(root, "windowSideTabs");
             _details = View.Require<VisualElement>(root, "commandHoverDetails");
-            _buttons = new[]
+            _btnTabs = new[]
             { View.Require<Button>(root, "consoleTab"), View.Require<Button>(root, "cheatTab"), View.Require<Button>(root, "macroTab"), View.Require<Button>(root, "optionTab") };
             _header.RegisterCallback<GeometryChangedEvent>(OnHeaderGeometry);
         }
@@ -50,19 +50,19 @@ namespace Sanmon.GameDevTools.GameUI
 
             var top = bounds.y + headerHeight;
             var height = Mathf.Max(0, bounds.height - headerHeight);
-            var tabHeight = Mathf.Min(34f, height / _buttons.Length);
+            var tabHeight = Mathf.Min(34f, height / _btnTabs.Length);
 
             _root.style.width = width;
             _root.style.height = height;
             _root.style.translate = new Translate(bounds.x - width, top, 0);
-            foreach (var button in _buttons)
+            foreach (var button in _btnTabs)
             {
                 button.style.width = Mathf.Min(96f, width);
                 button.style.height = tabHeight;
             }
 
-            _details.style.maxHeight = Mathf.Max(0, height - tabHeight * _buttons.Length - 8f);
-            _root.EnableInClassList("rail-no-details", height - tabHeight * _buttons.Length < 88f);
+            _details.style.maxHeight = Mathf.Max(0, height - tabHeight * _btnTabs.Length - 8f);
+            _root.EnableInClassList("rail-no-details", height - tabHeight * _btnTabs.Length < 88f);
             _tabs.style.flexShrink = 0;
         }
 

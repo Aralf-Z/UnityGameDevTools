@@ -28,7 +28,7 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly Label _status;
 
-        private readonly Button _stop;
+        private readonly Button _btnStop;
 
         private readonly CommandDetails _details; // 外侧共享详情.
 
@@ -83,7 +83,7 @@ namespace Sanmon.GameDevTools.GameUI
             _size.SetValueWithoutNotify(Config.DEFAULT_MACRO_BUTTON_SIZE);
             _pager = new Pager(View.Require<VisualElement>(root, "macroPager"), ChangePage);
             _status = View.Require<Label>(root, "macroGridStatus");
-            _stop = View.Require<Button>(root, "stopMacroGrid");
+            _btnStop = View.Require<Button>(root, "stopMacroGrid");
             _details = details;
             _contextMenu = contextMenu;
             _template = Factory.RequireTemplate("MacroButton");
@@ -91,7 +91,7 @@ namespace Sanmon.GameDevTools.GameUI
             _search.RegisterValueChangedCallback(OnSearch);
             _size.RegisterValueChangedCallback(OnSize);
             _scroll.contentViewport.RegisterCallback<GeometryChangedEvent>(OnGeometry);
-            _stop.clicked += Stop;
+            _btnStop.clicked += Stop;
             var pins = Config.GetPins(true);
 
             _pinsSnapshot = string.Join("\n", pins);
@@ -211,7 +211,7 @@ namespace Sanmon.GameDevTools.GameUI
             }
 
             _status.text = _system.Status;
-            _stop.SetEnabled(_system.RunningId != null);
+            _btnStop.SetEnabled(_system.RunningId != null);
             foreach (var item in _pool)
             {
                 if (item.macro != null)
@@ -258,7 +258,7 @@ namespace Sanmon.GameDevTools.GameUI
             _size.UnregisterValueChangedCallback(OnSize);
             _scroll.contentViewport.UnregisterCallback<GeometryChangedEvent>(OnGeometry);
             _pager.Dispose();
-            _stop.clicked -= Stop;
+            _btnStop.clicked -= Stop;
         }
 
         private void CreateItem()

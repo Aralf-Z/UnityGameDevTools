@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
-using Sanmon.GameDevTools.GameUI;
 using RedSaw.CommandLineInterface;
+using Sanmon.GameDevTools.GameUI;
 
 namespace Sanmon.GameDevTools
 {

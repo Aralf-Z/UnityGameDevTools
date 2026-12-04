@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
+using RedSaw.CommandLineInterface;
 using Sanmon.GameDevTools.Extension;
 using Sanmon.GameDevTools.GameUI;
-using RedSaw.CommandLineInterface;
 
 namespace Sanmon.GameDevTools
 {

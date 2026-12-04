@@ -49,21 +49,21 @@ namespace Sanmon.GameDevTools.GameUI
     /// <summary> 帮助入口使用的稳定标识, 不依赖显示标题. </summary>
     internal enum HelpTopic
     {
-        Window,
-        Console,
-        Stack,
-        CheatCommands,
-        CheatParameters,
-        CheatPresets,
-        CheatMacros,
-        MacroLibrary,
-        MacroEditor,
-        MacroSyntax,
-        ConsoleSettings,
-        FloatingSettings,
-        CheatSettings,
-        InterfaceSettings,
-        ToolSettings
+        Window = 0,
+        Console = 1,
+        Stack = 2,
+        CheatCommands = 3,
+        CheatParameters = 4,
+        CheatPresets = 5,
+        CheatMacros = 6,
+        MacroLibrary = 7,
+        MacroEditor = 8,
+        MacroSyntax = 9,
+        ConsoleSettings = 10,
+        FloatingSettings = 11,
+        CheatSettings = 12,
+        InterfaceSettings = 13,
+        ToolSettings = 14
     }
 
     /// <summary> 一个主题及其按阅读顺序排列的特性. </summary>

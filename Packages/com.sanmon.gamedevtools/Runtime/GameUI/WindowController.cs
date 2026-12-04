@@ -1,7 +1,7 @@
 using System;
-using Sanmon.GameDevTools.Extension;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Sanmon.GameDevTools.Extension;
 
 namespace Sanmon.GameDevTools.GameUI
 {
@@ -41,7 +41,7 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly VisualElement _resizePreview;
 
-        private readonly Button _minimize;
+        private readonly Button _btnMinimize;
 
         private readonly WindowRail _rail;
 
@@ -85,7 +85,7 @@ namespace Sanmon.GameDevTools.GameUI
             _header = View.Require<VisualElement>(root, "windowHeader");
             _resize = View.Require<VisualElement>(root, "windowResizeHandle");
             _resizePreview = View.Require<VisualElement>(root, "windowResizePreview");
-            _minimize = View.Require<Button>(root, "minimizeWindow");
+            _btnMinimize = View.Require<Button>(root, "minimizeWindow");
             _rail = new WindowRail(root);
             _floatingPreview = new FloatingPreview(root, renderer, settings);
             _floatingPreview.e_onSettingsVisibilityChanged += OnFloatingSettingsChanged;
@@ -96,7 +96,7 @@ namespace Sanmon.GameDevTools.GameUI
             _header.AddManipulator(_drag);
             _resize.AddManipulator(_scale);
             _floating.AddManipulator(_floatDrag);
-            _minimize.clicked += Minimize;
+            _btnMinimize.clicked += Minimize;
             _root.RegisterCallback<GeometryChangedEvent>(OnViewportChanged);
             SetVisible(false);
         }
@@ -144,7 +144,7 @@ namespace Sanmon.GameDevTools.GameUI
             _header.RemoveManipulator(_drag);
             _resize.RemoveManipulator(_scale);
             _floating.RemoveManipulator(_floatDrag);
-            _minimize.clicked -= Minimize;
+            _btnMinimize.clicked -= Minimize;
             _root.UnregisterCallback<GeometryChangedEvent>(OnViewportChanged);
             _floatingPreview.e_onSettingsVisibilityChanged -= OnFloatingSettingsChanged;
             _floatingPreview.e_onShortcutLayoutChanged -= OnShortcutLayoutChanged;

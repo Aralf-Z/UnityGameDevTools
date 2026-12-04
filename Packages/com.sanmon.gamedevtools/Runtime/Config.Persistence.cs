@@ -5,8 +5,8 @@ using System.Linq;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
-using Sanmon.GameDevTools.Extension;
 using RedSaw.CommandLineInterface;
+using Sanmon.GameDevTools.Extension;
 
 namespace Sanmon.GameDevTools
 {

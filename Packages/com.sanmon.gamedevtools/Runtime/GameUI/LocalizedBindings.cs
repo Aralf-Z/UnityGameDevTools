@@ -7,7 +7,7 @@ namespace Sanmon.GameDevTools.GameUI
     /// <summary> 模板固定文案的弱引用绑定, 不扫描或替换用户输入值. </summary>
     internal static class LocalizedBindings
     {
-        private const string _prefix = "@loc:";
+        private const string PREFIX = "@loc:";
 
         private static readonly List<Binding> _bindings = new(); // 不延长回收节点或整个窗口的生命周期.
 
@@ -16,14 +16,14 @@ namespace Sanmon.GameDevTools.GameUI
         {
             if (root == null) return;
 
-            if (root is TextElement text && !IsEditableText(text) && text.text?.StartsWith(_prefix, StringComparison.Ordinal) == true)
+            if (root is TextElement text && !IsEditableText(text) && text.text?.StartsWith(PREFIX, StringComparison.Ordinal) == true)
             {
-                Add(root, text.text.Substring(_prefix.Length), false);
+                Add(root, text.text.Substring(PREFIX.Length), false);
             }
 
-            if (root.tooltip?.StartsWith(_prefix, StringComparison.Ordinal) == true)
+            if (root.tooltip?.StartsWith(PREFIX, StringComparison.Ordinal) == true)
             {
-                Add(root, root.tooltip.Substring(_prefix.Length), true);
+                Add(root, root.tooltip.Substring(PREFIX.Length), true);
             }
 
             for (var index = 0; index < root.hierarchy.childCount; index++)

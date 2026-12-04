@@ -33,7 +33,7 @@ namespace Sanmon.GameDevTools.GameUI
 
             private readonly Color[] _raw = new Color[6];
 
-            private readonly Image _image;
+            private readonly Image _imgElement;
 
             private readonly Color _imageTint;
 
@@ -76,9 +76,9 @@ namespace Sanmon.GameDevTools.GameUI
                 _selection = (target as TextElement)?.selection;
                 _originalSelection = _selection?.selectionColor ?? Color.clear;
                 _originalCursor = _selection?.cursorColor ?? Color.clear;
-                _image = target as Image;
-                _imageTint = _image != null
-                    ? _image.tintColor
+                _imgElement = target as Image;
+                _imageTint = _imgElement != null
+                    ? _imgElement.tintColor
                     : Color.white;
                 var style = target.style;
 
@@ -138,9 +138,9 @@ namespace Sanmon.GameDevTools.GameUI
                     element.MarkDirtyRepaint();
                 }
 
-                if (_image != null)
+                if (_imgElement != null)
                 {
-                    _image.tintColor = Weight(_imageTint, surface);
+                    _imgElement.tintColor = Weight(_imageTint, surface);
                 }
 
                 if (_selection != null)
@@ -176,9 +176,9 @@ namespace Sanmon.GameDevTools.GameUI
                 style.borderBottomColor = _original[3];
                 style.borderLeftColor = _original[4];
                 style.unityBackgroundImageTintColor = _original[5];
-                if (_image != null)
+                if (_imgElement != null)
                 {
-                    _image.tintColor = _imageTint;
+                    _imgElement.tintColor = _imageTint;
                 }
 
                 if (_selection != null)

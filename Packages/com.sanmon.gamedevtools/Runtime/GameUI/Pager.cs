@@ -20,7 +20,7 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly VisualElement _jumpGroup;
 
-        private readonly Button[] _buttons;
+        private readonly Button[] _btnNavigation;
 
         private readonly Label _txtPage;
 
@@ -54,21 +54,21 @@ namespace Sanmon.GameDevTools.GameUI
             _root.AddToClassList("unified-pager");
             _navigation = CreateGroup("pageNavigation");
             _jumpGroup = CreateGroup("pageJumpGroup");
-            _buttons = new[] { CreateButton("pagePreviousTen", () => Move(-10)), CreateButton("pagePrevious", () => Move(-1)), CreateButton("pageNext", () => Move(1)), CreateButton("pageNextTen", () => Move(10)), CreateButton("pageJump", Jump) };
+            _btnNavigation = new[] { CreateButton("pagePreviousTen", () => Move(-10)), CreateButton("pagePrevious", () => Move(-1)), CreateButton("pageNext", () => Move(1)), CreateButton("pageNextTen", () => Move(10)), CreateButton("pageJump", Jump) };
             _txtPage = new Label { name = "pageInfo", pickingMode = PickingMode.Ignore, enableRichText = false };
             _txtPage.AddToClassList("unified-page-info");
-            _navigation.Add(_buttons[0]);
-            _navigation.Add(_buttons[1]);
+            _navigation.Add(_btnNavigation[0]);
+            _navigation.Add(_btnNavigation[1]);
             _navigation.Add(_txtPage);
-            _navigation.Add(_buttons[2]);
-            _navigation.Add(_buttons[3]);
+            _navigation.Add(_btnNavigation[2]);
+            _navigation.Add(_btnNavigation[3]);
             _inputJump = new TextField { name = "pageJumpInput", value = "1" };
             _inputJump.AddToClassList("unified-page-input");
             _inputJump.RegisterValueChangedCallback(InputChanged);
             _inputJump.RegisterCallback<KeyDownEvent>(InputKeyDown, TrickleDown.TrickleDown);
             _inputJump.RegisterCallback<FocusOutEvent>(InputFocusOut);
             _jumpGroup.Add(_inputJump);
-            _jumpGroup.Add(_buttons[4]);
+            _jumpGroup.Add(_btnNavigation[4]);
             _root.Add(_navigation);
             _root.Add(_jumpGroup);
             _update = _root.schedule.Execute(Tick).Every(16);
@@ -99,7 +99,7 @@ namespace Sanmon.GameDevTools.GameUI
             _page = page;
             _pages = pages;
             _txtPage.text = $"{page + 1} / {pages}";
-            foreach (var button in _buttons)
+            foreach (var button in _btnNavigation)
             {
                 button.SetEnabled(pages > 1);
             }
@@ -139,7 +139,7 @@ namespace Sanmon.GameDevTools.GameUI
 
         private void RefreshLanguage()
         {
-            foreach (var button in _buttons)
+            foreach (var button in _btnNavigation)
             {
                 MixedText.SetText(button, Localization.Get("icon." + button.name), MixedTextMode.Control);
             }

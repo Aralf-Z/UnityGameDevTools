@@ -11,7 +11,7 @@ namespace Sanmon.GameDevTools.GameUI
     {
         private readonly WindowSettings _settings;
 
-        private readonly Toggle _show;
+        private readonly Toggle _togShowLogs;
 
         private readonly SliderInt _count;
 
@@ -47,7 +47,7 @@ namespace Sanmon.GameDevTools.GameUI
         public FloatingSettingsControls(VisualElement root, WindowSettings settings, string prefix)
         {
             _settings = settings;
-            _show = View.Require<Toggle>(root, prefix + "ShowLogs");
+            _togShowLogs = View.Require<Toggle>(root, prefix + "ShowLogs");
             _count = View.Require<SliderInt>(root, prefix + "LogLines");
             _background = View.Require<SliderInt>(root, prefix + "BackgroundOpacity");
             _text = View.Require<SliderInt>(root, prefix + "TextOpacity");
@@ -61,14 +61,14 @@ namespace Sanmon.GameDevTools.GameUI
             _countTitle = SettingTitle(_count.label);
             _backgroundTitle = SettingTitle(_background.label);
             _textTitle = SettingTitle(_text.label);
-            _labels.Track(_show.labelElement);
+            _labels.Track(_togShowLogs.labelElement);
             _labels.Track(_count.labelElement);
             _labels.Track(_background.labelElement);
             _labels.Track(_text.labelElement);
             EventCallback<ChangeEvent<bool>> changed = evt => _settings.ShowLatestLogs = evt.newValue;
 
-            _show.RegisterValueChangedCallback(changed);
-            _unbind.Add(() => _show.UnregisterValueChangedCallback(changed));
+            _togShowLogs.RegisterValueChangedCallback(changed);
+            _unbind.Add(() => _togShowLogs.UnregisterValueChangedCallback(changed));
             var realtimeFps = root.Q<Toggle>("floatingRealtimeFps");
 
             if (realtimeFps != null)
@@ -116,7 +116,7 @@ namespace Sanmon.GameDevTools.GameUI
         // 使用无通知同步, 不因配置刷新再次写入 JSON.
         private void Refresh()
         {
-            _show.SetValueWithoutNotify(_settings.ShowLatestLogs);
+            _togShowLogs.SetValueWithoutNotify(_settings.ShowLatestLogs);
             var metrics = _settings.FrameMetrics;
 
             foreach (var (toggle, metric) in _frameToggles)

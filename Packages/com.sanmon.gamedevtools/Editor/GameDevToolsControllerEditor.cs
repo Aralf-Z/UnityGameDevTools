@@ -157,7 +157,7 @@ namespace Sanmon.GameDevTools.Editor
             try
             {
                 StyleInitializer.ReimportProjectResources();
-                Debug.Log("[GameDevTools] " + Text("资源重新导入完成: ", "Resources reimported: ") + StyleInitializer.AssetRoot);
+                Debug.Log("[GameDevTools] " + Text("资源重新导入完成: ", "Resources reimported: ") + StyleInitializer.ASSET_ROOT);
             }
             catch (Exception exception)
             {
@@ -190,11 +190,15 @@ namespace Sanmon.GameDevTools.Editor
                 return;
             }
 
-            _status.text = !controller.IsViewCreated
-                ? Text("界面尚未创建, 首次打开时加载.", "UI not created. It loads when first opened.")
-                : controller.IsOpen
-                    ? Text("界面已创建, 工具已打开.", "UI created. The tool is open.")
-                    : Text("界面已创建, 工具已关闭.", "UI created. The tool is closed.");
+            if (!controller.IsViewCreated)
+            {
+                _status.text = Text("界面尚未创建, 首次打开时加载.", "UI not created. It loads when first opened.");
+                return;
+            }
+
+            _status.text = controller.IsOpen
+                ? Text("界面已创建, 工具已打开.", "UI created. The tool is open.")
+                : Text("界面已创建, 工具已关闭.", "UI created. The tool is closed.");
         }
 
         // 编辑单个字段时合并最新内存数据, 不覆盖 Options 刚修改的其他字段.

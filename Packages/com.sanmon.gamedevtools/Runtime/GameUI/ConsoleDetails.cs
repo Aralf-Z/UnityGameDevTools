@@ -18,7 +18,7 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly VisualElement _panel;
 
-        private readonly Button _toggle; // 右边界中央的独立箭头.
+        private readonly Button _btnToggleDetails; // 右边界中央的独立箭头.
 
         private readonly Label _metadata;
 
@@ -26,7 +26,7 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly ScrollView _stackScroll;
 
-        private readonly Button _copyStack; // 复制实际堆栈, 不包含占位提示或元数据.
+        private readonly Button _btnCopyStack; // 复制实际堆栈, 不包含占位提示或元数据.
 
         private string _stackText = string.Empty;
 
@@ -59,11 +59,11 @@ namespace Sanmon.GameDevTools.GameUI
         {
             _columns = View.Require<VisualElement>(root, "consoleColumns");
             _panel = View.Require<VisualElement>(root, "consoleLogDetails");
-            _toggle = View.Require<Button>(root, "toggleConsoleLogDetails");
+            _btnToggleDetails = View.Require<Button>(root, "toggleConsoleLogDetails");
             _metadata = View.Require<Label>(root, "consoleLogMetadata");
             _stack = View.Require<VisualElement>(root, "consoleLogStack");
             _stackScroll = View.Require<ScrollView>(root, "consoleStackScroll");
-            _copyStack = View.Require<Button>(root, "copyConsoleLogStack");
+            _btnCopyStack = View.Require<Button>(root, "copyConsoleLogStack");
             _stack.RegisterCallback<PointerDownEvent>(StackPointerDown, TrickleDown.TrickleDown);
             _stack.RegisterCallback<PointerMoveEvent>(StackPointerMove, TrickleDown.TrickleDown);
             _stack.RegisterCallback<PointerCancelEvent>(StackPointerCancel, TrickleDown.TrickleDown);
@@ -72,8 +72,8 @@ namespace Sanmon.GameDevTools.GameUI
             _stackScroll.verticalScrollerVisibility = ScrollerVisibility.AlwaysVisible;
             _stackScroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
             _stackScroll.touchScrollBehavior = ScrollView.TouchScrollBehavior.Clamped;
-            _copyStack.clicked += CopyStack;
-            _toggle.clicked += Toggle;
+            _btnCopyStack.clicked += CopyStack;
+            _btnToggleDetails.clicked += Toggle;
             _columns.RegisterCallback<GeometryChangedEvent>(Geometry);
             Show(null);
         }
@@ -91,7 +91,7 @@ namespace Sanmon.GameDevTools.GameUI
                 MixedText.SetText(_metadata, Localization.Get("ui.ConsoleDetails.Show"));
                 _stackText = string.Empty;
                 SetStackText(string.Empty, selectionChanged);
-                _copyStack.SetEnabled(false);
+                _btnCopyStack.SetEnabled(false);
                 return;
             }
 
@@ -110,7 +110,7 @@ namespace Sanmon.GameDevTools.GameUI
             _stackText = record.IsUserInput
                 ? Localization.Get("console.stack.userInput")
                 : record.StackTrace;
-            _copyStack.SetEnabled(!string.IsNullOrEmpty(_stackText));
+            _btnCopyStack.SetEnabled(!string.IsNullOrEmpty(_stackText));
             var stack = string.IsNullOrEmpty(_stackText)
                 ? Localization.Get("ui.ConsoleDetails.Show.7")
                 : _stackText;
@@ -139,8 +139,8 @@ namespace Sanmon.GameDevTools.GameUI
                 ? Localization.Get("icon.collapsed")
                 : Localization.Get("icon.expandLeft");
 
-            MixedText.SetText(_toggle, toggle);
-            _toggle.BringToFront();
+            MixedText.SetText(_btnToggleDetails, toggle);
+            _btnToggleDetails.BringToFront();
             _dirty = false;
         }
 
@@ -172,8 +172,8 @@ namespace Sanmon.GameDevTools.GameUI
 
         public void Dispose()
         {
-            _toggle.clicked -= Toggle;
-            _copyStack.clicked -= CopyStack;
+            _btnToggleDetails.clicked -= Toggle;
+            _btnCopyStack.clicked -= CopyStack;
             _columns.UnregisterCallback<GeometryChangedEvent>(Geometry);
             _stack.UnregisterCallback<PointerDownEvent>(StackPointerDown, TrickleDown.TrickleDown);
             _stack.UnregisterCallback<PointerMoveEvent>(StackPointerMove, TrickleDown.TrickleDown);

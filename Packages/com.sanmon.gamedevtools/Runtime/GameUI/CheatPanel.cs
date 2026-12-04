@@ -3,19 +3,25 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
-using Sanmon.GameDevTools.Extension;
 using RedSaw.CommandLineInterface;
+using Sanmon.GameDevTools.Extension;
 
 namespace Sanmon.GameDevTools.GameUI
 {
     /// <summary> 复用命令缓存和分帧加载, 管理 P2 双栏中的命令选择与参数表单. </summary>
     public sealed partial class CheatPanel : IDisposable
     {
-        internal HelpTopic HelpTopic => _showingMacros
-            ? HelpTopic.CheatMacros
-            : _selected?.ParameterDefines?.Count > 0
-                ? HelpTopic.CheatPresets
-                : HelpTopic.CheatParameters;
+        internal HelpTopic HelpTopic
+        {
+            get
+            {
+                if (_showingMacros) return HelpTopic.CheatMacros;
+
+                return _selected?.ParameterDefines?.Count > 0
+                    ? HelpTopic.CheatPresets
+                    : HelpTopic.CheatParameters;
+            }
+        }
 
         private readonly ConsoleRenderer _renderer;
 
@@ -45,7 +51,7 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly VisualElement _form;
 
-        private readonly Button _execute; // 普通或零参数命令的执行入口.
+        private readonly Button _btnExecute; // 普通或零参数命令的执行入口.
 
         private readonly CommandDetails _details; // 外侧共享的悬停详情.
 
@@ -57,7 +63,7 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly PinnedDrag _pinnedDrag;
 
-        private readonly Button _macroEntry;
+        private readonly Button _btnMacroEntry;
 
         private MacroSystem _macroSystem; // 与编辑页共享命令包装缓存.
 
@@ -122,14 +128,14 @@ namespace Sanmon.GameDevTools.GameUI
             _status = View.Require<Label>(root, "cheatStatus");
             _parameters = View.Require<VisualElement>(root, "parameterFields");
             _form = View.Require<VisualElement>(root, "parameterForm");
-            _execute = View.Require<Button>(root, "executeCommand");
+            _btnExecute = View.Require<Button>(root, "executeCommand");
             _details = new CommandDetails(root);
             _contextMenu = new ContextMenu(root);
             _presets = new PresetPanel(root, _details, Submit, _contextMenu);
             _macroGrid = new MacroGrid(root, _details, _contextMenu);
             _pinnedDrag = new PinnedDrag(_commandsView, false);
-            _macroEntry = View.Require<Button>(root, "showMacros");
-            _macroEntry.clicked += ShowMacros;
+            _btnMacroEntry = View.Require<Button>(root, "showMacros");
+            _btnMacroEntry.clicked += ShowMacros;
             Config.e_onChanged += OnPinsChanged;
             _text.Track(_description);
             _text.Track(_count);
@@ -148,8 +154,8 @@ namespace Sanmon.GameDevTools.GameUI
             _commandsView.unbindItem = UnbindCommandItem;
             _commandsView.destroyItem = DestroyCommandItem;
             _search.RegisterValueChangedCallback(OnSearch);
-            _execute.clicked += Execute;
-            _execute.SetEnabled(false);
+            _btnExecute.clicked += Execute;
+            _btnExecute.SetEnabled(false);
             ShowMacros();
         }
 
@@ -273,11 +279,15 @@ namespace Sanmon.GameDevTools.GameUI
             _presets.RefreshLanguage();
             _macroGrid.RefreshLanguage();
             _contextMenu.Close();
-            _status.text = _lastSubmittedCommand != null
-                ? Localization.Format("ui.CheatPanel.Submit", ("p0", (object)_lastSubmittedCommand))
-                : _failed == 0
-                    ? Localization.Get("ui.CheatPanel.LoadCategories")
-                    : Localization.Format("ui.CheatPanel.LoadCategories.2", ("p0", (object)_failed));
+            if (_lastSubmittedCommand != null)
+            {
+                _status.text = Localization.Format("ui.CheatPanel.Submit", ("p0", (object)_lastSubmittedCommand));
+                return;
+            }
+
+            _status.text = _failed == 0
+                ? Localization.Get("ui.CheatPanel.LoadCategories")
+                : Localization.Format("ui.CheatPanel.LoadCategories.2", ("p0", (object)_failed));
         }
 
         public void Dispose()
@@ -287,12 +297,12 @@ namespace Sanmon.GameDevTools.GameUI
             _searchField.Dispose();
             _tagFilter.e_onChanged -= OnTag;
             _tagFilter.Dispose();
-            _execute.clicked -= Execute;
+            _btnExecute.clicked -= Execute;
             _presets.Dispose();
             _macroGrid.Dispose();
             _pinnedDrag.Dispose();
             _contextMenu.Dispose();
-            _macroEntry.clicked -= ShowMacros;
+            _btnMacroEntry.clicked -= ShowMacros;
             Config.e_onChanged -= OnPinsChanged;
             _commandsView.itemsSource = null;
             foreach (var unbind in _rowUnbind.Values)
@@ -448,7 +458,7 @@ namespace Sanmon.GameDevTools.GameUI
             _tagFilter.Close();
             _contextMenu.Close();
             _showingMacros = false;
-            _macroEntry.RemoveFromClassList("selected");
+            _btnMacroEntry.RemoveFromClassList("selected");
             _macroGrid.SetVisible(false);
             _selected = wrapper;
             foreach (var field in _fields)
@@ -459,7 +469,7 @@ namespace Sanmon.GameDevTools.GameUI
             _fields.Clear();
             _parameters.Clear();
             _parameterIndex = 0;
-            _execute.SetEnabled(false);
+            _btnExecute.SetEnabled(false);
             _details.Select(wrapper);
             _presets.SetCommand(wrapper);
             var hasPresets = wrapper?.ParameterDefines?.Count > 0;
@@ -480,7 +490,7 @@ namespace Sanmon.GameDevTools.GameUI
             _presets.SetCommand(null);
             _form.AddToClassList("is-hidden");
             _description.text = Localization.Get("ui.CheatPanel.ShowMacros");
-            _macroEntry.AddToClassList("selected");
+            _btnMacroEntry.AddToClassList("selected");
             _macroGrid.SetVisible(_visible);
             _commandsView.RefreshItems();
         }
@@ -533,7 +543,7 @@ namespace Sanmon.GameDevTools.GameUI
                 _parameters.Add(item);
             }
 
-            _execute.SetEnabled(_parameterIndex == _selected.ParameterInfos.Count);
+            _btnExecute.SetEnabled(_parameterIndex == _selected.ParameterInfos.Count);
         }
 
         private void Submit(string parameters)
@@ -551,7 +561,7 @@ namespace Sanmon.GameDevTools.GameUI
 
         private void Execute()
         {
-            if (_execute.enabledSelf)
+            if (_btnExecute.enabledSelf)
             {
                 Submit(string.Join(" ", _fields.Select(field => field.value)));
             }

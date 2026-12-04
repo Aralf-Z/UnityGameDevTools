@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using RedSaw.CommandLineInterface;
 
 namespace Sanmon.GameDevTools.GameUI
 {
@@ -10,6 +11,15 @@ namespace Sanmon.GameDevTools.GameUI
         private const int ICONS_FLAG = 1;
 
         private const int TIMESTAMPS_FLAG = 2; // 接收时间只参与显示, 不改变原始正文.
+
+        private static string GetCountText(RowLayout previous, int count)
+        {
+            if (previous != null && previous.count == count) return previous.countText;
+
+            return count > 0
+                ? $"×{count}"
+                : string.Empty;
+        }
 
         private readonly Dictionary<long, RowLayout> _layouts = new();
 
@@ -120,21 +130,10 @@ namespace Sanmon.GameDevTools.GameUI
 
             var record = item.Record;
             var sameText = previous != null && previous.message == record.Message && previous.color == record.Color && previous.presentation == PresentationKey && (!_showTimestamps || previous.time == record.Time);
-            var message = sameText
-                ? null
-                : _showTimestamps
-                    ? $"[{record.Time:HH:mm:ss}] {record.Message}"
-                    : record.Message;
             var text = sameText
                 ? previous.text
-                : string.IsNullOrEmpty(record.Color)
-                    ? message
-                    : $"<color={record.Color}>{message}</color>";
-            var countText = previous != null && previous.count == count
-                ? previous.countText
-                : count > 0
-                    ? $"×{count}"
-                    : string.Empty;
+                : FormatLogText(record);
+            var countText = GetCountText(previous, count);
             var root = _measureRow.root.resolvedStyle;
             var label = _measureRow.text.resolvedStyle;
             var marker = _measureRow.marker.resolvedStyle;
@@ -165,6 +164,17 @@ namespace Sanmon.GameDevTools.GameUI
 
             _layouts[item.Id] = result;
             return result;
+        }
+
+        private string FormatLogText(ConsoleLogRecord record)
+        {
+            var message = _showTimestamps
+                ? $"[{record.Time:HH:mm:ss}] {record.Message}"
+                : record.Message;
+
+            return string.IsNullOrEmpty(record.Color)
+                ? message
+                : $"<color={record.Color}>{message}</color>";
         }
 
         private void AcceptHeight(int index, float height)

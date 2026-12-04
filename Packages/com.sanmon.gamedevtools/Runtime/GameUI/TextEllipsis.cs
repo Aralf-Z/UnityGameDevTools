@@ -11,7 +11,7 @@ namespace Sanmon.GameDevTools.GameUI
     /// <summary> 使用三个英文句点生成展示文本, 不修改原始数据或截断富文本标签. </summary>
     internal static class TextEllipsis
     {
-        private const string _suffix = "...";
+        private const string SUFFIX = "...";
 
         private static readonly Regex _tags = new(@"<(/?)([a-zA-Z]+)(?:=[^>]*|\s[^>]*)?>", RegexOptions.Compiled);
 
@@ -33,7 +33,7 @@ namespace Sanmon.GameDevTools.GameUI
 
             if (!forceEllipsis && indices.Length <= maxCharacters && Fits(measure(source), width, height)) return source;
 
-            if (!Fits(measure(_suffix), width, height)) return string.Empty;
+            if (!Fits(measure(SUFFIX), width, height)) return string.Empty;
 
             var low = 0;
             var high = Math.Min(indices.Length, Math.Max(0, maxCharacters));
@@ -43,7 +43,7 @@ namespace Sanmon.GameDevTools.GameUI
                 var middle = low + (high - low + 1) / 2;
                 var prefix = Prefix(source, visible, indices, middle, tags);
 
-                if (Fits(measure(prefix + _suffix), width, height))
+                if (Fits(measure(prefix + SUFFIX), width, height))
                 {
                     low = middle;
                 }
@@ -53,7 +53,7 @@ namespace Sanmon.GameDevTools.GameUI
                 }
             }
 
-            return Prefix(source, visible, indices, low, tags) + _suffix;
+            return Prefix(source, visible, indices, low, tags) + SUFFIX;
         }
 
         // 误差只容忍字体测量的小数舍入, 不允许省略号超出边界.
