@@ -288,7 +288,7 @@ public static class ToolExamples
         return new List<ParamDefine>
         {
             new ParamDefine("\"Hello, Game Dev Tools!\"", "问候", "输出一条普通日志", "基础"),
-            new ParamDefine("\"v1.0.1\"", "版本消息", "输出一条版本消息", "基础")
+            new ParamDefine("\"v1.0.2\"", "版本消息", "输出一条版本消息", "基础")
         };
     }
 
@@ -441,4 +441,4 @@ Inspector 显示实际路径并提供打开入口。文件使用 Newtonsoft Json
 
 版本记录见 [CHANGELOG](../CHANGELOG.md)，依赖和许可见[第三方声明](../Third%20Party%20Notices.md)。
 
-发布时同步版本常量、`package.json`、开发工程版本和文档。显示版本 `v1.0.1` 对应 UPM 版本 `1.0.1`。
+发布时同步版本常量、`package.json`、开发工程版本和文档。显示版本 `v1.0.2` 对应 UPM 版本 `1.0.2`。

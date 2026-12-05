@@ -16,7 +16,7 @@
 Unity 基线为 **2022.3**，开发工程使用 **2022.3.62f3**。在 Package Manager 中通过 Git URL 订阅：
 
 ```text
-https://github.com/Aralf-Z/UnityGameDevTools.git?path=/Packages/com.sanmon.gamedevtools#v1.0.1
+https://github.com/Aralf-Z/UnityGameDevTools.git?path=/Packages/com.sanmon.gamedevtools#v1.0.2
 ```
 
 本地安装选择 `Packages/com.sanmon.gamedevtools/package.json`。场景中添加 `Sanmon.GameDevTools.GameDevToolsController`，启用旧 Input Manager 或 Both。Inspector 中“开关键启用”默认勾选，进入 Play Mode 可按反引号键打开；可调用 `GameDevToolsController.Instance.SetShortcutEnabled(false)` 设置按键开关是否启用。自定义 asmdef 需引用 `GameDevTools.Runtime`。

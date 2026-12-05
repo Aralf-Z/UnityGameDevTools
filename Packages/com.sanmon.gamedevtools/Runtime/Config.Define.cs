@@ -6,7 +6,7 @@ namespace Sanmon.GameDevTools
     public static partial class Config
     {
         /// <summary> 开发工具版本, 仅在代码中维护, 不写入配置文件. </summary>
-        public const string version = "v1.0.1";
+        public const string version = "v1.0.2";
 
         /// <summary> 浮标日志缓存和显示上限. </summary>
         public const int MAX_FLOATING_LOG_COUNT = 10;
