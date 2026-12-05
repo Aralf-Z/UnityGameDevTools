@@ -57,7 +57,7 @@ namespace Sanmon.SurvivorDemo
             {
                 var choice = _rewardChoices[i];
                 var name = SkillName(choice.skill);
-                if (choice.kind == RewardKind.Modification) name += " / " + _skills.Get(choice.skill).modifications[choice.modificationIndex].displayName;
+                if (choice.kind != RewardKind.Skill) name += " / " + _skills.Get(choice.skill).modifications[choice.modificationIndex].displayName;
                 choices.Add($"{i + 1}. {name}");
             }
             var kind = IsChoosingSkill

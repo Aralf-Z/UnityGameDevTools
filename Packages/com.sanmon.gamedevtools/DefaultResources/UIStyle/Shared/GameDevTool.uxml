@@ -47,7 +47,7 @@
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:VisualElement class="footer muted" picking-mode="Ignore">
-                        <ui:Label name="shortcutHint" class="shortcut-hint" picking-mode="Ignore" />
+                        <ui:Label name="helpHint" text="@loc:ui.Window.helpHint.text" class="footer-help-hint" picking-mode="Ignore" />
                         <ui:Label name="version" class="version" picking-mode="Ignore" />
                     </ui:VisualElement>
                     <ui:VisualElement name="windowResizeHandle" class="resize-handle">

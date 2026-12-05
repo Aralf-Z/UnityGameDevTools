@@ -51,14 +51,13 @@
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement class="cheat-status-toolbar">
-            <ui:Label name="cheatStatus" text="" class="muted wrap status" />
+        <ui:VisualElement class="cheat-log-footer">
+            <ui:VisualElement name="cheatLogPreview" class="cheat-log-preview">
+                <ui:Label name="cheatLatestLog0" text="@loc:ui.Cheat.cheatLatestLog0.text" enable-rich-text="true" class="cheat-latest-log" picking-mode="Ignore" />
+                <ui:Label name="cheatLatestLog1" enable-rich-text="true" class="cheat-latest-log is-hidden" picking-mode="Ignore" />
+                <ui:Label name="cheatLatestLog2" enable-rich-text="true" class="cheat-latest-log is-hidden" picking-mode="Ignore" />
+            </ui:VisualElement>
             <dev:SnappingSliderInt name="cheatLogLineCount" label="@loc:ui.Cheat.cheatLogLineCount.label" class="cheat-log-count dev-horizontal-slider" />
-        </ui:VisualElement>
-        <ui:VisualElement name="cheatLogPreview" class="cheat-log-preview">
-            <ui:Label name="cheatLatestLog0" text="@loc:ui.Cheat.cheatLatestLog0.text" enable-rich-text="true" class="cheat-latest-log" picking-mode="Ignore" />
-            <ui:Label name="cheatLatestLog1" enable-rich-text="true" class="cheat-latest-log is-hidden" picking-mode="Ignore" />
-            <ui:Label name="cheatLatestLog2" enable-rich-text="true" class="cheat-latest-log is-hidden" picking-mode="Ignore" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

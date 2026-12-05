@@ -6,6 +6,13 @@ using UnityEngine;
 namespace Sanmon.SurvivorDemo
 {
     [Serializable]
+    public sealed class DodgeGrowthConfig
+    {
+        public string passiveName = "敏捷";
+        public int levelInterval = 5;
+    }
+
+    [Serializable]
     public sealed class SkillModification
     {
         public string id;
@@ -34,6 +41,7 @@ namespace Sanmon.SurvivorDemo
         public int version = 3;
         public SkillDefinition[] skills;
         public SkillDefinition dash;
+        public DodgeGrowthConfig dodgeGrowth = new();
         [NonSerialized] private SkillDefinition[] _ordered;
         [NonSerialized] private SkillStats[][] _resolved;
 
@@ -47,7 +55,7 @@ namespace Sanmon.SurvivorDemo
         public SkillStats Resolve(SkillKind skill, int modificationMask)
         {
             if (_resolved == null) Rebuild();
-            return _resolved[(int)skill][modificationMask & Skills.ALL_MODIFICATIONS];
+            return _resolved[(int)skill][modificationMask & Skills.ModificationBits(skill)];
         }
 
         public string Description(SkillKind skill, int modificationMask)
@@ -65,6 +73,8 @@ namespace Sanmon.SurvivorDemo
 
         public void Rebuild()
         {
+            if (dodgeGrowth == null || string.IsNullOrWhiteSpace(dodgeGrowth.passiveName) || dodgeGrowth.levelInterval < 1)
+                throw new ArgumentException("闪避成长必须配置被动名称和正整数等级间隔。");
             if (version != 3 || skills == null || skills.Length != Skills.COMBAT_SKILL_COUNT || dash == null)
                 throw new ArgumentException("技能配置版本必须为 3, 包含 8 个战斗技能以及独立的 Dash 配置。");
             var ordered = new SkillDefinition[Skills.SKILL_COUNT];
@@ -74,16 +84,17 @@ namespace Sanmon.SurvivorDemo
                 if (kind == SkillKind.Dash) throw new ArgumentException("Dash 必须放在独立的 dash 配置中。");
                 AddDefinition(ordered, kind, definition);
             }
-            if (ParseKind(dash) != SkillKind.Dash) throw new ArgumentException("冲刺配置的 id 必须为 Dash。");
-            if (!dash.enabled) throw new ArgumentException("冲刺必须保持启用。");
+            if (ParseKind(dash) != SkillKind.Dash) throw new ArgumentException("闪避配置的 id 必须为 Dash。");
+            if (!dash.enabled) throw new ArgumentException("闪避必须保持启用。");
             AddDefinition(ordered, SkillKind.Dash, dash);
             var resolved = new SkillStats[Skills.SKILL_COUNT][];
             for (var i = 0; i < ordered.Length; i++)
             {
                 var definition = ordered[i];
                 ValidateDefinition(definition, (SkillKind)i);
-                resolved[i] = new SkillStats[Skills.ALL_MODIFICATIONS + 1];
-                for (var mask = 0; mask <= Skills.ALL_MODIFICATIONS; mask++)
+                var allModifications = Skills.ModificationBits((SkillKind)i);
+                resolved[i] = new SkillStats[allModifications + 1];
+                for (var mask = 0; mask <= allModifications; mask++)
                     resolved[i][mask] = ResolveDefinition(definition, (SkillKind)i, mask);
             }
             _ordered = ordered;
@@ -107,8 +118,9 @@ namespace Sanmon.SurvivorDemo
         {
             if (definition == null || string.IsNullOrWhiteSpace(definition.displayName) || definition.baseStats == null)
                 throw new ArgumentException(kind + " 缺少名称或基础数值。");
-            if (definition.modifications == null || definition.modifications.Length != Skills.MODIFICATION_COUNT)
-                throw new ArgumentException(kind + " 必须配置 5 个改造。");
+            var modificationCount = Skills.ModificationLimit(kind);
+            if (definition.modifications == null || definition.modifications.Length != modificationCount)
+                throw new ArgumentException(kind + " 必须配置 " + modificationCount + " 项改造或闪避特性。");
             var ids = new HashSet<string>();
             foreach (var modification in definition.modifications)
             {

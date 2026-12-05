@@ -8,16 +8,17 @@ namespace Sanmon.SurvivorDemo
         {
             switch (entry.category)
             {
-                case CodexCategory.Character: AddPlayer(Vector3.zero); break;
+                case CodexCategory.Character: AddPlayer(Vector3.zero, entry.character); break;
                 case CodexCategory.Enemy: AddEnemy(entry.enemy); break;
                 case CodexCategory.Skill: AddSkill(entry); break;
                 case CodexCategory.EnemySkill: AddEnemySkill(entry.enemySkill); break;
             }
         }
 
-        private void AddPlayer(Vector3 position)
+        private void AddPlayer(Vector3 position, CharacterKind kind = CharacterKind.Ranger)
         {
             var body = _enemyVisuals.CreatePlayer(_model, PREVIEW_LAYER);
+            _enemyVisuals.ApplyPlayer(body, kind);
             body.transform.localPosition = position;
             body.transform.localRotation = Quaternion.Euler(0, 145, 0);
             AddShape("Player marker", PrimitiveType.Cylinder, _model, position + Vector3.up * 0.035f, new Vector3(1.25f, 0.025f, 1.25f), Palette.Shadow);

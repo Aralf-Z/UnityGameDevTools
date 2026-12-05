@@ -88,12 +88,13 @@ namespace Sanmon.SurvivorDemo
             var title = Text(dialog, "SURVIVOR", 38, Palette.Player);
             title.style.unityTextAlign = TextAnchor.MiddleCenter;
             title.style.marginBottom = 24;
-            MenuButton(dialog, "开始游戏", "startGame", () => RestartRun());
+            MenuButton(dialog, "开始游戏", "startGame", OpenCharacterSelection);
             _btnContinueGame = MenuButton(dialog, "继续游戏", "continueGame", ContinueGame);
             MenuButton(dialog, "图鉴", "openCodex", OpenCodex);
             MenuButton(dialog, "设置", "openSettings", OpenSettings);
             MenuButton(dialog, "退出游戏", "quitGame", QuitGame);
             BuildSettingsMenu(root);
+            BuildCharacterSelection(root);
             BuildCodex(root);
             BuildLeaderboard(root);
             var background = (MenuBackground)PlayerPrefs.GetInt(MENU_BACKGROUND_PREF, (int)MenuBackground);
@@ -203,6 +204,7 @@ namespace Sanmon.SurvivorDemo
 
         private void HandleMenuEscape()
         {
+            if (_isCharacterSelectionOpen) { _isCharacterSelectionOpen = false; RefreshHud(true); return; }
             if (IsLeaderboardOpen) { CloseLeaderboard(); return; }
             if (IsCodexOpen)
             {
@@ -222,7 +224,8 @@ namespace Sanmon.SurvivorDemo
         private void RefreshMenus()
         {
             RefreshMenuBackdrop();
-            _mainMenu.style.display = IsInMainMenu && !_isSettingsOpen && !IsCodexOpen && !IsLeaderboardOpen ? DisplayStyle.Flex : DisplayStyle.None;
+            _characterSelection.style.display = IsInMainMenu && _isCharacterSelectionOpen ? DisplayStyle.Flex : DisplayStyle.None;
+            _mainMenu.style.display = IsInMainMenu && !_isCharacterSelectionOpen && !_isSettingsOpen && !IsCodexOpen && !IsLeaderboardOpen ? DisplayStyle.Flex : DisplayStyle.None;
             _settingsMenu.style.display = IsInMainMenu && _isSettingsOpen && !IsCodexOpen && !IsLeaderboardOpen ? DisplayStyle.Flex : DisplayStyle.None;
             _btnContinueGame.SetEnabled(CanContinueGame);
             _btnContinueGame.style.opacity = CanContinueGame ? 1 : 0.4f;

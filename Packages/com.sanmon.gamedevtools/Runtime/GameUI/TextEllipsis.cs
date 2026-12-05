@@ -20,7 +20,7 @@ namespace Sanmon.GameDevTools.GameUI
             return MixedText.Measure(element, text, width, wrap);
         }
 
-        internal static string Fit(string source, float width, float height, Func<string, Vector2> measure, bool richText = false, int maxCharacters = int.MaxValue, bool forceEllipsis = false)
+        internal static string Fit(string source, float width, float height, Func<string, Vector2> measure, bool richText = false, bool forceEllipsis = false)
         {
             source ??= string.Empty;
             if (source.Length == 0 && !forceEllipsis) return source;
@@ -31,12 +31,12 @@ namespace Sanmon.GameDevTools.GameUI
             var visible = tags.Replace(source, match => Icons.tokens.IsMatch(match.Value) ? "\uFFFC" : string.Empty);
             var indices = StringInfo.ParseCombiningCharacters(visible);
 
-            if (!forceEllipsis && indices.Length <= maxCharacters && Fits(measure(source), width, height)) return source;
+            if (!forceEllipsis && Fits(measure(source), width, height)) return source;
 
             if (!Fits(measure(SUFFIX), width, height)) return string.Empty;
 
             var low = 0;
-            var high = Math.Min(indices.Length, Math.Max(0, maxCharacters));
+            var high = indices.Length;
 
             while (low < high)
             {

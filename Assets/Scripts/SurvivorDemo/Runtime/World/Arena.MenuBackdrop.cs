@@ -36,19 +36,14 @@ namespace Sanmon.SurvivorDemo
         private void BuildMenuScenery(Transform parent)
         {
             Shape("Closeup Floor", PrimitiveType.Cube, parent, new Vector3(0, -0.15f, 0), new Vector3(24, 0.3f, 24), Palette.Floor);
-            for (var coordinate = -8; coordinate <= 8; coordinate += 4)
-            {
-                Shape("Closeup Grid X", PrimitiveType.Cube, parent, new Vector3(coordinate, 0.006f, 0), new Vector3(0.025f, 0.012f, 24), Palette.Grid);
-                Shape("Closeup Grid Z", PrimitiveType.Cube, parent, new Vector3(0, 0.006f, coordinate), new Vector3(24, 0.012f, 0.025f), Palette.Grid);
-            }
             Shape("Closeup Player Marker", PrimitiveType.Cylinder, parent, new Vector3(3, 0.03f, 0), new Vector3(2.1f, 0.03f, 2.1f), Palette.Player);
             var player = _enemyVisuals.CreatePlayer(parent).transform;
             player.localPosition = new Vector3(3, 0, 0);
             player.localScale *= 1.4f;
             player.localRotation = Quaternion.Euler(0, 155, 0);
-            Shape("Closeup Pillar", PrimitiveType.Cylinder, parent, new Vector3(5, 2, 4), new Vector3(2.2f, 2, 2.2f), Palette.Violet);
-            Shape("Closeup Pillar Left", PrimitiveType.Cylinder, parent, new Vector3(-5, 1.5f, 3), new Vector3(1.8f, 1.5f, 1.8f), Palette.Violet);
-            Shape("Closeup Block", PrimitiveType.Cube, parent, new Vector3(-4, 0.8f, -1), new Vector3(1.6f, 1.6f, 1.6f), Palette.Tank);
+            _environmentVisuals.CreateObstacle(parent, new Vector3(5, 0, 4), 1, -25);
+            _environmentVisuals.CreateObstacle(parent, new Vector3(-5, 0, 3), 0, 35);
+            _environmentVisuals.CreateObstacle(parent, new Vector3(-4, 0, -1), 2, 15);
             var enemyRoot = new GameObject("Closeup Enemy Piece").transform;
             enemyRoot.SetParent(parent, false);
             enemyRoot.localPosition = new Vector3(-1, 0, 4);

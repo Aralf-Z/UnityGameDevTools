@@ -1,5 +1,4 @@
 using System;
-using System.Text;
 using UnityEngine;
 using UnityEngine.TextCore.Text;
 using UnityEngine.UIElements;
@@ -13,19 +12,12 @@ namespace Sanmon.SurvivorDemo
         private FontAsset _hudFont;
         private Label _healthText, _levelText, _experienceText, _statusText, _timeText, _scoreText, _toastText;
         private VisualElement _healthFill, _experienceFill, _gameHud, _lowHealthWarning;
-        private readonly VisualElement[] _skillCards = new VisualElement[Skills.SKILL_COUNT];
-        private readonly VisualElement[] _skillCooldownMasks = new VisualElement[Skills.SKILL_COUNT];
-        private readonly Label[] _skillTitles = new Label[Skills.SKILL_COUNT];
-        private readonly Label[] _skillModificationNames = new Label[Skills.SKILL_COUNT];
-        private readonly Label[] _skillCooldownTexts = new Label[Skills.SKILL_COUNT];
-        private readonly SkillDefinition[] _shownSkillDefinitions = new SkillDefinition[Skills.SKILL_COUNT];
-        private readonly int[] _shownSkillModificationMasks = new int[Skills.SKILL_COUNT];
         private VisualElement _rewardModal;
-        private Label _rewardSubtitle, _rewardTitle;
         private readonly Button[] _rewardButtons = new Button[3];
         private readonly Label[] _rewardNames = new Label[3];
         private readonly Label[] _rewardDescriptions = new Label[3];
-        private readonly Label[] _rewardProgress = new Label[3];
+        private readonly Label[] _rewardBaseDescriptions = new Label[3];
+        private readonly Label[] _rewardOwnedDescriptions = new Label[3];
         private readonly Label[] _rewardSkillTitles = new Label[3];
         private float _toastUntil;
         private float _shownHealth = 1;
@@ -83,21 +75,25 @@ namespace Sanmon.SurvivorDemo
             bottom.style.bottom = 22;
             bottom.style.alignItems = Align.Center;
             _gameHud.Add(bottom);
+            BuildCharacterHud(bottom);
             _healthFill = Bar(bottom, Palette.Player, "healthBar");
             _healthFill.parent.style.width = 640;
             _healthFill.parent.style.maxWidth = Length.Percent(100);
             _healthFill.parent.style.marginBottom = 10;
             _healthText = BarText(_healthFill, "100 / 100", 16);
+            BuildHealthShield();
             var skillBar = new VisualElement { name = "skillBar", pickingMode = PickingMode.Ignore };
             skillBar.style.width = Length.Percent(100);
             skillBar.style.flexDirection = FlexDirection.Row;
             skillBar.style.justifyContent = Justify.Center;
             bottom.Add(skillBar);
-            for (var i = 0; i < Skills.SKILL_COUNT; i++)
+            for (var i = 0; i < Skills.COMBAT_SKILL_COUNT; i++)
             {
                 BuildSkillCard(skillBar, i);
             }
 
+            BuildDodgeChargeHud(_gameHud);
+            BuildHudDetails(_gameHud);
             _toastText = Text(_gameHud, string.Empty, 22, Palette.Gold);
             _toastText.style.position = Position.Absolute;
             _toastText.style.top = 220;
@@ -122,44 +118,6 @@ namespace Sanmon.SurvivorDemo
             _experienceFill.parent.style.flexGrow = 1;
             _experienceFill.parent.style.minWidth = 0;
             _experienceText = BarText(_experienceFill, "0 / 0", 13);
-        }
-
-        private void BuildSkillCard(VisualElement parent, int index)
-        {
-            var card = new VisualElement { name = "skillCard" + index, pickingMode = PickingMode.Ignore };
-            StyleCard(card);
-            card.style.flexGrow = 1;
-            card.style.flexBasis = 0;
-            card.style.minWidth = 0;
-            card.style.maxWidth = 196;
-            card.style.minHeight = 126;
-            card.style.marginLeft = card.style.marginRight = 4;
-            card.style.overflow = Overflow.Hidden;
-            parent.Add(card);
-            _skillCards[index] = card;
-
-            var mask = new VisualElement { name = "cooldownMask", pickingMode = PickingMode.Ignore };
-            mask.style.position = Position.Absolute;
-            mask.style.left = mask.style.top = mask.style.bottom = 0;
-            mask.style.width = Length.Percent(0);
-            mask.style.backgroundColor = new Color(0, 0, 0, 0.48f);
-            mask.style.borderRightWidth = 1;
-            mask.style.borderRightColor = Palette.Alpha(Palette.Player, 0.45f);
-            card.Add(mask);
-            _skillCooldownMasks[index] = mask;
-
-            // 文字置于遮罩上层, 冷却期间仍保持可读.
-            var content = new VisualElement { pickingMode = PickingMode.Ignore };
-            content.style.flexGrow = 1;
-            card.Add(content);
-            _skillTitles[index] = Text(content, string.Empty, 16, Palette.Text);
-            _skillTitles[index].style.whiteSpace = WhiteSpace.Normal;
-            _skillModificationNames[index] = Text(content, "未改造", 13, Palette.Gold);
-            _skillModificationNames[index].style.whiteSpace = WhiteSpace.Normal;
-            _skillModificationNames[index].style.flexGrow = 1;
-            _skillModificationNames[index].style.marginTop = 6;
-            _skillCooldownTexts[index] = Text(content, "就绪", 15, Palette.Player);
-            _skillCooldownTexts[index].style.marginTop = 8;
         }
 
         private static VisualElement Card(VisualElement parent, float left, float top, float width)
@@ -271,14 +229,16 @@ namespace Sanmon.SurvivorDemo
             _timeText.text = LeaderboardScreen.FormatDuration(Stats.Elapsed);
             _scoreText.text = "积分 " + Stats.Score.ToString("N0");
             _statusText.text = "第 " + Stats.Wave + " 波 · " + (_waves.IsLargeWave(Stats.Wave) ? "大波" : "小波") + "   击杀 " + Stats.Kills;
-            for (var i = 0; i < Skills.SKILL_COUNT; i++)
+            for (var i = 0; i < Skills.COMBAT_SKILL_COUNT; i++)
             {
                 RefreshSkillCard((SkillKind)i);
             }
             _toastText.style.display = Time.unscaledTime < _toastUntil ? DisplayStyle.Flex : DisplayStyle.None;
             _gameHud.style.display = IsInMainMenu ? DisplayStyle.None : DisplayStyle.Flex;
+            RefreshCharacterHud(immediate);
             RefreshLowHealthWarning();
             RefreshRewardHud();
+            RefreshHudDetails(immediate);
             // 菜单只在状态变化时刷新, 避免结算界面的显示状态和文字每帧参与布局更新.
             if (immediate) RefreshMenus();
         }
@@ -309,60 +269,6 @@ namespace Sanmon.SurvivorDemo
             _healthText.style.color = warning
                 ? Color.Lerp(Palette.Text, Palette.Enemy, pulse * 0.5f)
                 : Palette.Text;
-        }
-
-        private void RefreshSkillCard(SkillKind skill)
-        {
-            var index = (int)skill;
-            var visible = HasSkill(skill);
-            _skillCards[index].style.display = visible
-                ? DisplayStyle.Flex
-                : DisplayStyle.None;
-            if (!visible) return;
-
-            var definition = _skills.Get(skill);
-            var modificationMask = ModificationMask(skill);
-            if (_shownSkillDefinitions[index] != definition || _shownSkillModificationMasks[index] != modificationMask)
-            {
-                _skillTitles[index].text = SkillName(skill);
-                _skillModificationNames[index].text = HudModificationNames(definition, modificationMask);
-                _skillCards[index].tooltip = _skills.Description(skill, modificationMask);
-                _shownSkillDefinitions[index] = definition;
-                _shownSkillModificationMasks[index] = modificationMask;
-            }
-
-            var cooldown = skill == SkillKind.Dash
-                ? Mathf.Max(0, _dashReadyAt - Stats.Elapsed)
-                : SkillCooldown(skill);
-            var remaining = Mathf.Ceil(cooldown * 10) / 10;
-            _skillCooldownTexts[index].text = cooldown > 0
-                ? "冷却 " + remaining.ToString("0.0") + "s"
-                : "就绪";
-            _skillCooldownTexts[index].style.color = cooldown > 0
-                ? Palette.Muted
-                : Palette.Player;
-            var fraction = Mathf.Clamp01(cooldown / Mathf.Max(0.01f, SkillInterval(skill)));
-            // 固定左边缘, 右边缘随剩余冷却从右向左退去.
-            _skillCooldownMasks[index].style.width = Length.Percent(fraction * 100);
-            _skillCooldownMasks[index].style.display = cooldown > 0
-                ? DisplayStyle.Flex
-                : DisplayStyle.None;
-        }
-
-        private static string HudModificationNames(SkillDefinition definition, int modificationMask)
-        {
-            var names = new StringBuilder();
-            for (var i = 0; i < definition.modifications.Length; i++)
-            {
-                var modification = definition.modifications[i];
-                if (!modification.enabled || (modificationMask & (1 << i)) == 0) continue;
-
-                if (names.Length > 0) names.Append(" · ");
-                names.Append(modification.displayName);
-            }
-            return names.Length > 0
-                ? names.ToString()
-                : "未改造";
         }
 
         private void ReleaseHud()

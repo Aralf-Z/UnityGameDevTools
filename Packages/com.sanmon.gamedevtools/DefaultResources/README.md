@@ -47,6 +47,7 @@ DefaultResources/
 - 新风格在 `Style.asset` 的 `uiStyles` 中登记 `name` 和相对资源根目录的 `path`，例如 `UIStyle/Cyberpunk`。`RequestUIStyle` 接收路径，实际生效值见 `Factory.ActiveUIStyle`。有效的保存值优先，其次按 `uiStyles` 的登记顺序加载可用风格。公共控件尺寸、命中区、布局、分页与交互逻辑由共享模板和代码维护。使用 Unity 2022.3 支持的 USS 属性。
 - 工具面板以 1920 × 1080 为基准，使用 `ScaleWithScreenSize`、`Expand`，`scale` 为 1。整体缩放系数为 `min(渲染宽 / 1920, 渲染高 / 1080)`，取游戏实际渲染区域。USS 尺寸与纹理显示尺寸均为面板单位，PNG 规格用源图像素。24 × 24 的逻辑图标框在 1080p 约为 24 × 24 渲染像素，在 4K 约为 48 × 48。
 - 透明度使用 `--dev-opacity-*` 表达表面、边框、图片和文字的透明度。普通文字沿用 0.6 下限，浮标日志另有背景与文字设置。原生菜单由 `Factory.PrepareMenu` 同步当前风格、字体、图标和透明度。
+- 控制台筛选工具栏独占整行。`#consoleColumns` 仅包含日志框、堆栈侧栏和开合箭头，堆栈打开时上下边缘与日志框对齐；窄窗口的堆栈仅覆盖日志区域。命令输入下移至底行，缩短后在右侧留出字号滑条，两者均不随堆栈开合缩窄。底行不显示补全、执行和历史操作提示。
 
 ## 控件规范
 
@@ -74,6 +75,7 @@ DefaultResources/
 | 分组 | 成员 | 共享属性与例外 |
 | --- | --- | --- |
 | 纯图标按钮组 | 标题栏及分区帮助、最小化、关闭，控制台图标开关与日志操作，历史入口，分页按钮 | `.icon-button` 共享 32 × 30 外框、24 × 24 图标框和状态配色。常态底框透明。`#floatingSettingsButton` 只用 `.icon-control`，按 0.65 局部缩放，保留独立悬停效果 |
+| 控制台工具栏按钮组 | `#consoleIconsToggle`、`#consoleTimestampsToggle`、`#consoleCollapse`、`#clearOutput`、`#consoleFilterDev`、`#consoleFilterLog`、`#consoleFilterWarning`、`#consoleFilterError` | 八个按钮归为同一外观组，统一使用 `.console-toolbar-button`。左右功能区共享外框尺寸、圆角、边框、间距及各状态配色，动作和开关保留各自语义。赛博朋克全部采用左侧显示开关的 4 px 圆角；终端与赛璐璐按各自风格统一为直角。圆角由主题的 `--console-toolbar-button-radius` 指定，选中与未选中仅改变状态反馈，不改变轮廓 |
 | 四态配色组 | `.side-tab`、`.tag-filter-button`、`.command-button`，包括 Tag 更多选项及固定宏入口 | 共享常态、悬停、选中、按下的底色、边框与文字色。各成员保留自己的内边距、字号和业务动作 |
 | 文本动作组 | 宏新建、复制、保存、运行、停止，历史清空及其他普通动作 | 共享普通按钮反馈。`.macro-action-button` 和 `.history-clear-button` 共用禁用处理。执行命令文字加粗。浮标清空快捷槽按钮为 12 号、高 20 |
 | 选项与历史行组 | 普通下拉选项、输入历史、搜索历史的 `.search-history-entry`，以及独立删除按钮 | 共享行布局及悬停反馈，可删除历史行另留删除区。右键动作菜单按 `.context-action-menu` 保留外层边框，行最小高 32，宽度随译文测量 |
@@ -82,14 +84,14 @@ DefaultResources/
 | 帮助导航组 | `.help-tree-branch` 与 `.help-tree-entry` | 折叠和选择共享导航行的悬停、聚焦反馈，选择条目另有选中字重 |
 | 勾选组 | 选项与浮标中的普通复选框 | 共享勾选框几何和 `--toggle-*` 配色 |
 | 滚动条组 | 各滚动容器的横向与纵向滚动条 | 共享轨道、滑块尺寸规则和 `--scrollbar-*` 配色 |
-| 网格卡片组 | 宏卡片和预设卡片 | 共享网格规格及卡片排版，分别处理配图和置顶空间 |
+| 网格卡片组 | 宏卡片和预设卡片 | 共享网格规格及卡片排版，分别处理配图和置顶空间。纯文本名称按实际文本区宽高换行，单行居中、多行左对齐；先扣除边框、内边距和置顶工具区留白，超过剩余区域时才省略，不设固定字数上限。配图预设的名称保留单行，按实际宽度省略 |
 | 浮标快捷组 | `GameDevTool#floatingMacroShortcut1`、`#floatingMacroShortcut2` | 宽高 76 × 30、12 号、间隔 4，空槽隐藏，长名称省略，有宏运行时禁用 |
 
 四态优先级为按下、选中或勾选、悬停、常态。公共配色由风格 `GameDevToolUIStyles.uss` 中的 `--icon-button-hover-*`、`--icon-button-selected-*`、`--icon-button-pressed-*` 提供，菜单悬停另用 `--menu-hover-*`。同一主题的三种反馈底色应彼此区分。深色风格的反馈底色与窗口、表面、输入区的相对亮度对比度至少为 1.5:1。状态切换保持边框宽度、内边距、字形和命中区。键盘焦点沿用控件的焦点反馈，纯图标按钮仅获焦时保持透明底框。禁用覆盖可用态的悬停与按下反馈，保留勾选结果的可辨识度。输入框保留可读的占位、光标和文字选区，滑条和滚动条保留聚焦、拖动与禁用反馈。
 
 ## 文本规范
 
-文本按用途分类，按共享字形、颜色或测量规则分组。例如帮助路径、控制台输入提示和页码分别属于标题、说明和读数，同时可归入弱提示组。按钮名称、卡片文字、下拉当前值及箭头按所属控件维护。图钉、拖动图案和折叠箭头按图标职责处理。
+文本按用途分类，按共享字形、颜色或测量规则分组。例如帮助路径、参数说明和页码分别属于标题、说明和读数，同时可归入弱提示组。按钮名称、卡片文字、下拉当前值及箭头按所属控件维护。图钉、拖动图案和折叠箭头按图标职责处理。
 
 ### 文本分类
 
@@ -101,7 +103,7 @@ DefaultResources/
 | 当前内容标题 | `GameDevToolCheat#commandDescription`、`CommandDetails#hoverDetailName`、`HelpWindow#helpAreaTitle`、`#helpFeatureTitle` | 当前命令 16 单行省略，详情名称 15 加粗并按可用高度换行或省略。帮助路径 13 单行省略，功能标题 18 可换行，赛璐璐功能标题加粗 |
 | 字段标签 | 风格、字体、语言、开关键、快捷设置标签，宏名称和描述、动态参数、容量、复选框与滑条标签 | 公共字号 15。设置行标签单行省略，作弊器预览日志行数标签用 12 |
 | 正文和候选 | `HelpWindow#helpBody`、`CommandDetails#hoverDetailBody`、`GameDevToolMacro#macroHelpDescription`、补全列表中的 `ListItem#itemText` | 正文 15，实测换行，帮助正文可选可复制。补全候选单行实测省略，选择时保持文字可读 |
-| 说明与占位 | `GameDevToolConsole#consoleInputHint`、参数说明、宏网格说明、选项 `.settings-section-hint`；搜索框的 `.search-placeholder`（`SearchField`） | 普通说明 13，控制台操作提示单行省略，设置说明 12 并可换行。命令、预设搜索占位 12，宏搜索占位 15，均为单行 |
+| 说明与占位 | 参数说明、宏网格说明、选项页界面分区的 `.settings-section-hint`；搜索框的 `.search-placeholder`（`SearchField`） | 普通说明 13，界面分区说明 12 并可换行。命令、预设搜索占位 12，宏搜索占位 15，均为单行 |
 | 状态、空态与诊断 | `#cheatStatus`、`#macroGridStatus`、`#macroEditorStatus`、`.help-pagination-status`；`#presetEmpty`、`.search-history-empty`、`#macroDiagnostics` 与宏初始化错误 | 辅助状态通常可换行，宏编辑状态右对齐。帮助分页进度在分页区居中。历史空态单行实测省略，诊断保留换行与警告、错误语义色 |
 | 计数与读数 | `#consoleTitle`、`#commandCount`、`#pageInfo`、`#consoleLogMetadata`、`.console-log-count`；FPS/AVG/LOW、对应三项数值和 `#floatingFrameTimeScale` | 日志和命令计数 15 加粗。页码 12 居中，日志元数据 12 可换行。监控标签与数值 12，标签左对齐、数值右对齐，曲线刻度 10 |
 | 代码 | 宏编辑器 `#macroHighlight`（`MacroHighlight`）、`#macroLineNumbers` 和示例 `#macroHelpExample` | 公共字号 15。编辑正文保留空格与显式换行，行号右对齐并逐行对应，示例允许自动换行。语法高亮以颜色区分 |
@@ -113,7 +115,7 @@ DefaultResources/
 | 分组 | 成员 | 共享属性 |
 | --- | --- | --- |
 | 标题强调组 | 主窗口与设置标题、宏库和帮助窗等区块标题、悬停详情名称、命令与日志计数 | 共用标题层级和强调字重，各保留字号和可换行规则 |
-| 弱提示组 | 帮助路径、控制台输入提示、参数与设置说明、历史空态、分页读数、页脚 | 使用弱化色，字号与单行或多行规则随对象 |
+| 弱提示组 | 帮助路径、参数说明、选项页界面分区说明、历史空态、分页读数、页脚 | 使用弱化色，字号与单行或多行规则随对象 |
 | 正文排版组 | 帮助正文、悬停详情正文、宏语法说明和快捷槽覆盖提示 | 共享当前字体与有界区域的实测换行。可选正文保留文本选区 |
 | 日志组 | 控制台日志、堆栈、日志元数据和两处日志预览 | 共享日志语义色和文本可读性规则。字号调节只作用于控制台日志和堆栈正文 |
 | 代码组 | 编辑正文、高亮、行号和语法示例 | 共用代码字形。正文、高亮、光标和行号对齐到同一测量结果 |
@@ -129,7 +131,8 @@ DefaultResources/
 
 - 在 `Style.asset` 的 `languages` 中按顺序登记 `code`、`name`、`path`。每个语言目录包含 `ui.json`、`macro.json` 和 `help.json`，使用 `entries` 数组。同一语言中，键在三个模块内唯一。首个可加载语言包是缺词回退，两处均缺词时使用调用方提供的回退文案或键本身。
 - 固定 UXML 文案使用 `@loc:键`，例如 `text="@loc:ui.Window.windowTitle.text"`。常规文案在代码中调用 `Localization.Get`，有变量的文案调用 `Localization.Format`，例如 `Localization.Format("macro.shortcut.slot", ("slot", slot + 1))`。各语言保持相同的命名占位符，译文自行安排参数位置。
-- `{ui.floating}` 等词条引用展开一层。`{Config_*}` 使用代码登记的配置值。`help.json` 用 `\n\n` 分段，帮助正文使用纯文本和语义图标，工具开关键 `{ToolKey}` 在分页前替换为当前设置。
+- `{ui.floating}` 等词条引用展开一层。`{Config_*}` 使用代码登记的配置值。`help.json` 用 `\n\n` 分段，帮助正文使用纯文本和内部关键词链接，工具开关键 `{ToolKey}` 在分页前替换为当前设置。
+- 帮助关键词使用 `[文字](help:Topic.序号)` 跳转，例如 `[开关键](help:ToolSettings.1)`。目标为稳定主题标识和从 1 开始的条目序号，中英文保持相同目标。正文先去除链接标记再分页，显示与复制不包含标记。
 - 工具界面与帮助文案可以翻译。命令、日志、堆栈、宏正文、参数值和用户输入保留原文。切换语言后由 `LocalizedBindings` 和各业务控制器刷新文案，显示层重新测量。原生 tooltip 使用纯文本。
 
 例如 `Localization/zh/ui.json` 中的快捷槽词条。英文保留同一个 `{slot}` 参数，对应文案为 `{icon.shortcut}  Shortcut {slot}`。

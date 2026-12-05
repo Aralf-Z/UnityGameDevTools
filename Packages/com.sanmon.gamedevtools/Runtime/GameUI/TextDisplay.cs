@@ -9,18 +9,29 @@ namespace Sanmon.GameDevTools.GameUI
     {
         private readonly Dictionary<TextElement, Entry> _entries = new();
 
-        /// <summary> 注册静态或虚拟化控件, 多行文本指定最大高度, truncatedClass 仅在正文被省略时启用. </summary>
-        internal void Track(TextElement element, int maxCharacters = int.MaxValue, float maxHeight = float.PositiveInfinity, string truncatedClass = null)
+        /// <summary> 注册静态或虚拟化控件, 换行模式使用控件内容区宽高并按实际行数对齐. </summary>
+        internal void Track(TextElement element, bool wrap = false)
         {
             if (_entries.ContainsKey(element)) return;
 
             var source = MixedText.GetText(element);
             var entry = new Entry
-            { element = element, source = source, rendered = source, maxCharacters = maxCharacters, maxHeight = maxHeight, truncatedClass = truncatedClass };
+            { element = element, source = source, rendered = source, wrap = wrap };
 
             entry.geometry = evt => entry.dirty = true;
             element.RegisterCallback(entry.geometry);
             _entries.Add(element, entry);
+        }
+
+        /// <summary> 预设在纯文字与配图模式之间切换时重新按可用区域排版. </summary>
+        internal void SetWrapping(TextElement element, bool wrap)
+        {
+            var entry = _entries[element];
+
+            if (entry.wrap == wrap) return;
+
+            entry.wrap = wrap;
+            entry.dirty = true;
         }
 
         internal void SetText(TextElement element, string source)
@@ -50,10 +61,7 @@ namespace Sanmon.GameDevTools.GameUI
             if (!_entries.TryGetValue(element, out var entry)) return;
 
             element.UnregisterCallback(entry.geometry);
-            if (entry.truncatedClass != null)
-            {
-                element.RemoveFromClassList(entry.truncatedClass);
-            }
+            element.RemoveFromClassList("text-multiline");
 
             _entries.Remove(element);
         }
@@ -96,15 +104,25 @@ namespace Sanmon.GameDevTools.GameUI
                     continue;
                 }
 
-                var text = float.IsPositiveInfinity(entry.maxHeight)
-                    ? entry.source.Replace('\r', ' ').Replace('\n', ' ')
-                    : entry.source;
+                var height = entry.wrap
+                    ? element.contentRect.height
+                    : float.PositiveInfinity;
+                var text = entry.wrap
+                    ? entry.source
+                    : entry.source.Replace('\r', ' ').Replace('\n', ' ');
 
-                entry.rendered = TextEllipsis.Fit(text, element.contentRect.width, entry.maxHeight, candidate => TextEllipsis.Measure(element, candidate, element.contentRect.width, !float.IsPositiveInfinity(entry.maxHeight)), element.enableRichText, entry.maxCharacters);
+                entry.rendered = TextEllipsis.Fit(text, element.contentRect.width, height, candidate => TextEllipsis.Measure(element, candidate, element.contentRect.width, entry.wrap), element.enableRichText);
                 MixedText.SetText(element, entry.rendered);
-                if (entry.truncatedClass != null)
+                if (entry.wrap)
                 {
-                    element.EnableInClassList(entry.truncatedClass, entry.rendered != text);
+                    var singleLine = TextEllipsis.Measure(element, entry.rendered, element.contentRect.width, false);
+                    var multiline = entry.rendered.Contains('\n') || singleLine.x > element.contentRect.width + .01f;
+
+                    element.EnableInClassList("text-multiline", multiline);
+                }
+                else
+                {
+                    element.RemoveFromClassList("text-multiline");
                 }
 
                 entry.dirty = false;
@@ -117,10 +135,7 @@ namespace Sanmon.GameDevTools.GameUI
             foreach (var entry in _entries.Values)
             {
                 entry.element.UnregisterCallback(entry.geometry);
-                if (entry.truncatedClass != null)
-                {
-                    entry.element.RemoveFromClassList(entry.truncatedClass);
-                }
+                entry.element.RemoveFromClassList("text-multiline");
             }
 
             _entries.Clear();
@@ -134,13 +149,7 @@ namespace Sanmon.GameDevTools.GameUI
 
             internal string rendered;
 
-            /// <summary> 预设或宏名称的正文字符上限. </summary>
-            internal int maxCharacters;
-
-            /// <summary> 仅正文被截断时启用的展示样式, 为空时不修改控件样式类. </summary>
-            internal string truncatedClass;
-
-            internal float maxHeight;
+            internal bool wrap;
 
             internal bool dirty = true;
 

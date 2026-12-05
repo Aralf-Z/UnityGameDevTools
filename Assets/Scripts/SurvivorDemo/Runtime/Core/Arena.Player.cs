@@ -32,6 +32,12 @@ namespace Sanmon.SurvivorDemo
             _invulnerableUntil = Stats.Elapsed + 0.65f;
             _shake = 0.22f;
             PlayTone(1);
+            if (Character == CharacterKind.Fighter) damage *= 0.7f;
+            if (Stats.Shield > 0 && Stats.Elapsed >= _shieldExpiresAt) ClearShield();
+            var absorbed = Mathf.Min(Stats.Shield, damage);
+            Stats.Shield -= absorbed;
+            damage -= absorbed;
+            if (Stats.Shield <= 0) ClearShield();
             EmitCombatText(PlayerPosition + Vector3.up * 2.4f, Mathf.Min(damage, Stats.Health), 2);
             SetHealth(Stats.Health - damage);
         }
@@ -49,24 +55,6 @@ namespace Sanmon.SurvivorDemo
             if (!IsFinite(direction.x) || !IsFinite(direction.y)) throw new ArgumentException("Direction must be finite.");
             _moveOverride = Vector2.ClampMagnitude(direction, 1);
             _moveOverrideRemaining = FiniteClamp(seconds, 0, 10);
-        }
-
-        public bool Dash()
-        {
-            if (IsInMainMenu || IsPaused || IsChoosingReward || HasEnded || Stats.Elapsed < _dashReadyAt) return false;
-            var stats = Parameters(SkillKind.Dash);
-            _dashDirection = _facing;
-            _dashUntil = Stats.Elapsed + stats.duration;
-            _dashReadyAt = Stats.Elapsed + stats.cooldown;
-            _invulnerableUntil = Mathf.Max(_invulnerableUntil, Stats.Elapsed + stats.invulnerabilityDuration);
-            DamageArea(PlayerPosition, stats, SkillKind.Dash);
-            if (stats.healing > 0) SetHealth(Mathf.Min(Stats.MaxHealth, Stats.Health + stats.healing));
-            Burst(PlayerPosition, stats.radius, stats.color);
-            _nextDashGhostAt = Stats.Elapsed;
-            EmitDashGhost(stats.color);
-            EmitAccentParticles(PlayerPosition + Vector3.up * 0.3f, stats.color, 12, 0.4f, 2);
-            PlayTone(0);
-            return true;
         }
 
     }

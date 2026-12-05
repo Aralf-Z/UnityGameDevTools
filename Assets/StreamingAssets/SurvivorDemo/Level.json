@@ -7,7 +7,7 @@
     {
       "level": 1,
       "totalExperience": 0,
-      "skillRewards": 1,
+      "skillRewards": 0,
       "modificationRewards": 0,
       "maxHealthGain": 0.0,
       "healthRegenerationGain": 0.0,
@@ -25,7 +25,7 @@
     {
       "level": 3,
       "totalExperience": 9,
-      "skillRewards": 0,
+      "skillRewards": 1,
       "modificationRewards": 1,
       "maxHealthGain": 4.0,
       "healthRegenerationGain": 0.1,
@@ -132,7 +132,7 @@
     },
     {
       "level": 15,
-      "totalExperience": 483,
+      "totalExperience": 3234,
       "skillRewards": 0,
       "modificationRewards": 1,
       "maxHealthGain": 4.0,
@@ -141,7 +141,7 @@
     },
     {
       "level": 16,
-      "totalExperience": 555,
+      "totalExperience": 3690,
       "skillRewards": 0,
       "modificationRewards": 0,
       "maxHealthGain": 4.0,
@@ -150,7 +150,7 @@
     },
     {
       "level": 17,
-      "totalExperience": 632,
+      "totalExperience": 4176,
       "skillRewards": 0,
       "modificationRewards": 0,
       "maxHealthGain": 4.0,
@@ -159,7 +159,7 @@
     },
     {
       "level": 18,
-      "totalExperience": 714,
+      "totalExperience": 4692,
       "skillRewards": 0,
       "modificationRewards": 1,
       "maxHealthGain": 4.0,
@@ -168,7 +168,7 @@
     },
     {
       "level": 19,
-      "totalExperience": 801,
+      "totalExperience": 5238,
       "skillRewards": 0,
       "modificationRewards": 0,
       "maxHealthGain": 4.0,
@@ -177,7 +177,7 @@
     },
     {
       "level": 20,
-      "totalExperience": 893,
+      "totalExperience": 5814,
       "skillRewards": 0,
       "modificationRewards": 0,
       "maxHealthGain": 4.0,
@@ -186,7 +186,7 @@
     },
     {
       "level": 21,
-      "totalExperience": 990,
+      "totalExperience": 6420,
       "skillRewards": 0,
       "modificationRewards": 1,
       "maxHealthGain": 4.0,
@@ -195,7 +195,7 @@
     },
     {
       "level": 22,
-      "totalExperience": 1092,
+      "totalExperience": 7056,
       "skillRewards": 0,
       "modificationRewards": 0,
       "maxHealthGain": 4.0,
@@ -204,7 +204,7 @@
     },
     {
       "level": 23,
-      "totalExperience": 1199,
+      "totalExperience": 7722,
       "skillRewards": 0,
       "modificationRewards": 0,
       "maxHealthGain": 4.0,
@@ -213,7 +213,7 @@
     },
     {
       "level": 24,
-      "totalExperience": 1311,
+      "totalExperience": 8418,
       "skillRewards": 0,
       "modificationRewards": 1,
       "maxHealthGain": 4.0,
@@ -222,7 +222,7 @@
     },
     {
       "level": 25,
-      "totalExperience": 1428,
+      "totalExperience": 9144,
       "skillRewards": 0,
       "modificationRewards": 0,
       "maxHealthGain": 4.0,
@@ -231,7 +231,7 @@
     },
     {
       "level": 26,
-      "totalExperience": 1550,
+      "totalExperience": 9900,
       "skillRewards": 0,
       "modificationRewards": 0,
       "maxHealthGain": 4.0,
@@ -240,7 +240,7 @@
     },
     {
       "level": 27,
-      "totalExperience": 1677,
+      "totalExperience": 10686,
       "skillRewards": 0,
       "modificationRewards": 1,
       "maxHealthGain": 4.0,
@@ -249,7 +249,7 @@
     },
     {
       "level": 28,
-      "totalExperience": 1809,
+      "totalExperience": 11502,
       "skillRewards": 0,
       "modificationRewards": 0,
       "maxHealthGain": 4.0,
@@ -258,7 +258,7 @@
     },
     {
       "level": 29,
-      "totalExperience": 1946,
+      "totalExperience": 12348,
       "skillRewards": 0,
       "modificationRewards": 0,
       "maxHealthGain": 4.0,
@@ -267,190 +267,190 @@
     },
     {
       "level": 30,
-      "totalExperience": 2088,
+      "totalExperience": 35148,
       "skillRewards": 0,
       "modificationRewards": 1,
-      "maxHealthGain": 4.0,
+      "maxHealthGain": 120.0,
       "healthRegenerationGain": 0.1,
       "baseDamageGain": 0.8
     },
     {
       "level": 31,
-      "totalExperience": 2235,
+      "totalExperience": 37560,
       "skillRewards": 0,
       "modificationRewards": 0,
-      "maxHealthGain": 4.0,
+      "maxHealthGain": 8.0,
       "healthRegenerationGain": 0.1,
       "baseDamageGain": 0.8
     },
     {
       "level": 32,
-      "totalExperience": 2387,
+      "totalExperience": 40052,
       "skillRewards": 0,
       "modificationRewards": 0,
-      "maxHealthGain": 4.0,
+      "maxHealthGain": 8.0,
       "healthRegenerationGain": 0.1,
       "baseDamageGain": 0.8
     },
     {
       "level": 33,
-      "totalExperience": 2544,
+      "totalExperience": 42624,
       "skillRewards": 0,
       "modificationRewards": 1,
-      "maxHealthGain": 4.0,
+      "maxHealthGain": 8.0,
       "healthRegenerationGain": 0.1,
       "baseDamageGain": 0.8
     },
     {
       "level": 34,
-      "totalExperience": 2706,
+      "totalExperience": 45276,
       "skillRewards": 0,
       "modificationRewards": 0,
-      "maxHealthGain": 4.0,
+      "maxHealthGain": 8.0,
       "healthRegenerationGain": 0.1,
       "baseDamageGain": 0.8
     },
     {
       "level": 35,
-      "totalExperience": 2873,
+      "totalExperience": 48008,
       "skillRewards": 0,
       "modificationRewards": 0,
-      "maxHealthGain": 4.0,
+      "maxHealthGain": 8.0,
       "healthRegenerationGain": 0.1,
       "baseDamageGain": 0.8
     },
     {
       "level": 36,
-      "totalExperience": 3045,
+      "totalExperience": 50820,
       "skillRewards": 0,
       "modificationRewards": 1,
-      "maxHealthGain": 4.0,
+      "maxHealthGain": 8.0,
       "healthRegenerationGain": 0.1,
       "baseDamageGain": 0.8
     },
     {
       "level": 37,
-      "totalExperience": 3222,
+      "totalExperience": 53712,
       "skillRewards": 0,
       "modificationRewards": 0,
-      "maxHealthGain": 4.0,
+      "maxHealthGain": 8.0,
       "healthRegenerationGain": 0.1,
       "baseDamageGain": 0.8
     },
     {
       "level": 38,
-      "totalExperience": 3404,
+      "totalExperience": 56684,
       "skillRewards": 0,
       "modificationRewards": 0,
-      "maxHealthGain": 4.0,
+      "maxHealthGain": 8.0,
       "healthRegenerationGain": 0.1,
       "baseDamageGain": 0.8
     },
     {
       "level": 39,
-      "totalExperience": 3591,
+      "totalExperience": 59736,
       "skillRewards": 0,
       "modificationRewards": 1,
-      "maxHealthGain": 4.0,
+      "maxHealthGain": 8.0,
       "healthRegenerationGain": 0.1,
       "baseDamageGain": 0.8
     },
     {
       "level": 40,
-      "totalExperience": 3783,
+      "totalExperience": 62868,
       "skillRewards": 0,
       "modificationRewards": 0,
-      "maxHealthGain": 4.0,
+      "maxHealthGain": 8.0,
       "healthRegenerationGain": 0.1,
       "baseDamageGain": 0.8
     },
     {
       "level": 41,
-      "totalExperience": 3980,
+      "totalExperience": 66080,
       "skillRewards": 0,
       "modificationRewards": 0,
-      "maxHealthGain": 4.0,
+      "maxHealthGain": 8.0,
       "healthRegenerationGain": 0.1,
       "baseDamageGain": 0.8
     },
     {
       "level": 42,
-      "totalExperience": 4182,
+      "totalExperience": 69372,
       "skillRewards": 0,
       "modificationRewards": 1,
-      "maxHealthGain": 4.0,
+      "maxHealthGain": 8.0,
       "healthRegenerationGain": 0.1,
       "baseDamageGain": 0.8
     },
     {
       "level": 43,
-      "totalExperience": 4389,
+      "totalExperience": 72744,
       "skillRewards": 0,
       "modificationRewards": 0,
-      "maxHealthGain": 4.0,
+      "maxHealthGain": 8.0,
       "healthRegenerationGain": 0.1,
       "baseDamageGain": 0.8
     },
     {
       "level": 44,
-      "totalExperience": 4601,
+      "totalExperience": 76196,
       "skillRewards": 0,
       "modificationRewards": 0,
-      "maxHealthGain": 4.0,
+      "maxHealthGain": 8.0,
       "healthRegenerationGain": 0.1,
       "baseDamageGain": 0.8
     },
     {
       "level": 45,
-      "totalExperience": 4818,
+      "totalExperience": 79728,
       "skillRewards": 0,
       "modificationRewards": 1,
-      "maxHealthGain": 4.0,
+      "maxHealthGain": 8.0,
       "healthRegenerationGain": 0.1,
       "baseDamageGain": 0.8
     },
     {
       "level": 46,
-      "totalExperience": 5040,
+      "totalExperience": 83340,
       "skillRewards": 0,
       "modificationRewards": 0,
-      "maxHealthGain": 4.0,
+      "maxHealthGain": 8.0,
       "healthRegenerationGain": 0.1,
       "baseDamageGain": 0.8
     },
     {
       "level": 47,
-      "totalExperience": 5267,
+      "totalExperience": 87032,
       "skillRewards": 0,
       "modificationRewards": 0,
-      "maxHealthGain": 4.0,
+      "maxHealthGain": 8.0,
       "healthRegenerationGain": 0.1,
       "baseDamageGain": 0.8
     },
     {
       "level": 48,
-      "totalExperience": 5499,
+      "totalExperience": 90804,
       "skillRewards": 0,
       "modificationRewards": 1,
-      "maxHealthGain": 4.0,
+      "maxHealthGain": 8.0,
       "healthRegenerationGain": 0.1,
       "baseDamageGain": 0.8
     },
     {
       "level": 49,
-      "totalExperience": 5736,
+      "totalExperience": 94656,
       "skillRewards": 0,
       "modificationRewards": 0,
-      "maxHealthGain": 4.0,
+      "maxHealthGain": 8.0,
       "healthRegenerationGain": 0.1,
       "baseDamageGain": 0.8
     },
     {
       "level": 50,
-      "totalExperience": 5978,
+      "totalExperience": 98588,
       "skillRewards": 0,
       "modificationRewards": 0,
-      "maxHealthGain": 4.0,
+      "maxHealthGain": 8.0,
       "healthRegenerationGain": 0.1,
       "baseDamageGain": 0.8
     }

@@ -17,18 +17,18 @@ namespace Sanmon.SurvivorDemo
             {
                 var oldDefinition = _skills.Get((SkillKind)i);
                 var nextDefinition = next.Get((SkillKind)i);
+                if ((SkillKind)i == SkillKind.Dash) RemapDodgeHistory(oldDefinition, nextDefinition);
                 var mask = 0;
                 for (var oldIndex = 0; oldIndex < oldDefinition.modifications.Length; oldIndex++)
                 {
-                    if ((_skillModifications[i] & (1 << oldIndex)) == 0) continue;
+                    if ((ModificationMask((SkillKind)i) & (1 << oldIndex)) == 0) continue;
                     var id = oldDefinition.modifications[oldIndex].id;
                     var nextIndex = Array.FindIndex(nextDefinition.modifications, item => item.id == id);
                     if (nextIndex >= 0) mask |= 1 << nextIndex;
                 }
-                _skillModifications[i] = mask;
+                SetModificationMask((SkillKind)i, mask);
             }
             _skills = next;
-            _skillLevels[(int)SkillKind.Dash] = 1;
             RefreshActiveSkillEffects(previousStats);
             _rewardChoices.Clear();
             EnsureRewardChoices();
@@ -48,7 +48,7 @@ namespace Sanmon.SurvivorDemo
             _levels = next;
             Stats.MaxHealth = next.MaxHealthAtLevel(_highestRewardLevel);
             Stats.Health = Mathf.Min(Stats.Health, Stats.MaxHealth);
-            Stats.HealthRegenerationPerSecond = next.HealthRegenerationAtLevel(_highestRewardLevel);
+            Stats.HealthRegenerationPerSecond = next.HealthRegenerationAtLevel(_highestRewardLevel) * RegenerationMultiplier;
             Stats.BaseDamage = next.BaseDamageAtLevel(_highestRewardLevel);
             Stats.Level = Mathf.Min(Stats.Level, _levels.LevelAtTotalExperience(Stats.Experience));
             Stats.ExperienceRequired = _levels.Get(Stats.Level + 1).totalExperience;
@@ -63,7 +63,12 @@ namespace Sanmon.SurvivorDemo
         private SkillStats[] SnapshotSkillStats()
         {
             var result = new SkillStats[Skills.SKILL_COUNT];
-            for (var i = 0; i < result.Length; i++) result[i] = Parameters((SkillKind)i);
+            for (var i = 0; i < result.Length; i++)
+            {
+                result[i] = Parameters((SkillKind)i).Copy();
+                result[i].cooldown = SkillInterval((SkillKind)i);
+                if ((SkillKind)i == SkillKind.Orbit) result[i].hitInterval *= CooldownMultiplier;
+            }
             return result;
         }
 
@@ -124,7 +129,8 @@ namespace Sanmon.SurvivorDemo
                 projectile.homingRange = stats.homingRange;
                 projectile.debuffs = stats.debuffs;
                 projectile.explosionRadius = projectile.source == SkillKind.Missile ? stats.radius : 0;
-                projectile.body.sharedMaterial = MaterialFor(stats.color);
+                if (projectile.source == SkillKind.Bolt) _enemyVisuals.TintArrow(projectile.body, stats.color);
+                else projectile.body.sharedMaterial = MaterialFor(stats.color);
                 if (projectile.visual != null) TintMissileVisual(projectile.visual, stats.color);
                 if (projectile.boltVisual != null) TintBoltVisual(projectile.boltVisual, stats.color);
             }

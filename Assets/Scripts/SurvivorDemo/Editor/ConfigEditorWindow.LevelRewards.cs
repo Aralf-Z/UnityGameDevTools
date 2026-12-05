@@ -42,7 +42,7 @@ namespace Sanmon.SurvivorDemo.Editor
         {
             var counts = new int[document.levels.MaxLevel];
             var tokens = (input ?? "").Split(new[] { ',', '，', ';', '；', ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
-            var limit = skills ? Skills.COMBAT_SKILL_COUNT : Skills.SKILL_COUNT * Skills.MODIFICATION_COUNT;
+            var limit = skills ? Skills.COMBAT_SKILL_COUNT : Skills.COMBAT_SKILL_COUNT * Skills.MODIFICATION_COUNT;
             var label = skills ? "解锁技能" : "获得改造";
             foreach (var token in tokens)
             {

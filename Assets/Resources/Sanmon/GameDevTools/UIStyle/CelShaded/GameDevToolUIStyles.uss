@@ -1,5 +1,6 @@
 @import url("UITextures.uss");
 :root {
+    --console-toolbar-button-radius: 0px;
     --cel-ink: #242338;
     --cel-paper: #e2d8c6;
     --cel-surface: #f0e5d1;

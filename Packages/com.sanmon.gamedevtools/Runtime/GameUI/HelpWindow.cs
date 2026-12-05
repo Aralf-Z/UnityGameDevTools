@@ -36,6 +36,8 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly Button _btnClose;
 
+        private readonly Button _btnBack;
+
         private readonly HelpNavigation _navigation;
 
         private readonly HelpPlacement _placement;
@@ -77,12 +79,15 @@ namespace Sanmon.GameDevTools.GameUI
             _pagerRoot = View.Require<VisualElement>(_host, "helpPager");
             _pager = new Pager(_pagerRoot, ChangePage, submitWithEnter: false);
             _btnClose = View.Require<Button>(_host, "closeHelp");
-            _navigation = new HelpNavigation(View.Require<ScrollView>(_host, "helpNavigation"), SelectTopic);
+            _btnBack = View.Require<Button>(_host, "helpBack");
+            _navigation = new HelpNavigation(View.Require<ScrollView>(_host, "helpNavigation"), NavigateTopic);
             _placement = new HelpPlacement(_backdrop, _dialog, View.Require<VisualElement>(_host, "helpHeader"));
-            _body.enableRichText = false;
+            _body.enableRichText = true;
             _body.parseEscapeSequences = false;
             _body.selection.isSelectable = true;
             _btnClose.clicked += CloseFromButton;
+            _btnBack.clicked += GoBack;
+            InitializeLinks();
             _viewport.RegisterCallback<GeometryChangedEvent>(Geometry);
             _backdrop.RegisterCallback<PointerDownEvent>(Outside, TrickleDown.TrickleDown);
             _root.RegisterCallback<FocusInEvent>(FocusIn, TrickleDown.TrickleDown);
@@ -135,16 +140,16 @@ namespace Sanmon.GameDevTools.GameUI
             }
         }
 
-        /// <summary> 保留选中特性和窗口位置, 新语言重新分页到该特性第一页. </summary>
+        /// <summary> 刷新语言并保留当前条目和条目内页码. </summary>
         internal void RefreshLanguage()
         {
             _navigation.RefreshLanguage();
             if (!IsOpen) return;
 
-            var feature = _requestedFeature >= 0 ? _requestedFeature : SelectedFeature;
+            var position = CurrentPosition();
 
             CancelPagination();
-            SelectTopic(_topic, feature);
+            ShowPosition(position);
         }
 
         public void Dispose()
@@ -158,6 +163,7 @@ namespace Sanmon.GameDevTools.GameUI
 
             _unbind.Clear();
             _btnClose.clicked -= CloseFromButton;
+            _btnBack.clicked -= GoBack;
             _pager.Dispose();
             _navigation.Dispose();
             _placement.Dispose();
@@ -223,6 +229,7 @@ namespace Sanmon.GameDevTools.GameUI
             _host.RemoveFromClassList("is-hidden");
             _host.BringToFront();
             _placement.Reset();
+            ClearHistory();
             CancelPagination();
             _pages = new List<HelpPage>();
             SelectTopic(topic, 0);
@@ -245,9 +252,10 @@ namespace Sanmon.GameDevTools.GameUI
 
                 _pages = new List<HelpPage>();
                 _pageIndex = 0;
-                _areaTitle.text = section.Title;
+                _areaTitle.text = HelpContents.GetPath(topic);
+                _areaTitle.tooltip = _areaTitle.text;
                 _featureTitle.text = section.Features.Count > 0 ? section.Features[featureIndex].Title : section.Title;
-                MixedText.SetText(_body, string.Empty);
+                _body.text = string.Empty;
                 SetLoading(true);
             }
         }
@@ -256,7 +264,7 @@ namespace Sanmon.GameDevTools.GameUI
         {
             if (_pages.Count == 0)
             {
-                MixedText.SetText(_body, Localization.Get("ui.HelpWindow.ShowPage"));
+                _body.text = HelpLinks.Escape(Localization.Get("ui.HelpWindow.ShowPage"));
                 return;
             }
 

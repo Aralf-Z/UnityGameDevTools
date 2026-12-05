@@ -49,7 +49,7 @@ namespace Sanmon.SurvivorDemo
             _world = new GameObject("Survivor Runtime World").transform;
             _world.SetParent(transform, false);
             _enemySkillVisuals = new EnemySkillVisuals(_world);
-            Shape("Surround", PrimitiveType.Cube, _world, new Vector3(0, -0.6f, 0), new Vector3(180, 0.3f, 180), Palette.Shadow);
+            Shape("Surround", PrimitiveType.Cube, _world, new Vector3(0, -2.6f, 0), new Vector3(180, 0.3f, 180), Palette.Shadow);
             BuildTerrain();
             _player = new GameObject("Player Ranger").transform;
             _player.SetParent(_world, false);
@@ -182,7 +182,7 @@ namespace Sanmon.SurvivorDemo
 
         private Projectile CreateProjectile()
         {
-            var body = Shape("Bolt", PrimitiveType.Sphere, _world, Vector3.zero, new Vector3(0.22f, 0.22f, 0.55f), Parameters(SkillKind.Bolt).color);
+            var body = _enemyVisuals.CreateArrow(_world);
             return new Projectile { root = body.transform, body = body };
         }
         private Gem CreateGem()
@@ -235,6 +235,7 @@ namespace Sanmon.SurvivorDemo
             _shake = Mathf.MoveTowards(_shake, 0, Time.unscaledDeltaTime);
             var offset = new Vector3(Mathf.Sin(Time.unscaledTime * 83), 0, Mathf.Cos(Time.unscaledTime * 71)) * _shake;
             ApplyCameraPosition(offset);
+            TickDodgeChargeHud();
             TickCombatText(Time.deltaTime);
             if (_minimap != null && Time.unscaledTime >= _nextMinimapUpdate && !IsInMainMenu)
             {
@@ -292,7 +293,7 @@ namespace Sanmon.SurvivorDemo
         {
             ReleaseSkillVisuals();
             if (_floorMesh != null) Destroy(_floorMesh);
-            if (_gridMesh != null) Destroy(_gridMesh);
+            _environmentVisuals?.Dispose();
             ReleaseMenuBackdrop();
             if (_addedListener != null) Destroy(_addedListener);
             if (_camera != null && !_ownsCamera) _cameraState.Restore(_camera);

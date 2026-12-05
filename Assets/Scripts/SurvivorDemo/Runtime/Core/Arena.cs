@@ -99,6 +99,7 @@ namespace Sanmon.SurvivorDemo
             if (!Configuration.UsesWebRequest) SetConfiguration(Configuration.Load());
             RecordCurrentRun();
             IsInMainMenu = false;
+            _isCharacterSelectionOpen = false;
             _hasStartedRun = true;
             _isSettingsOpen = false;
             _codex?.Hide();
@@ -121,12 +122,13 @@ namespace Sanmon.SurvivorDemo
             ClearCombatText();
             _damageZones.Clear();
             ClearEnemyProjectiles();
+            ResetCharacter();
             var initialHealth = _levels.MaxHealthAtLevel(1);
             Stats = new Stats
             {
                 Health = initialHealth,
                 MaxHealth = initialHealth,
-                HealthRegenerationPerSecond = _levels.HealthRegenerationAtLevel(1),
+                HealthRegenerationPerSecond = _levels.HealthRegenerationAtLevel(1) * RegenerationMultiplier,
                 BaseDamage = _levels.BaseDamageAtLevel(1)
             };
             _runRecorded = false;
@@ -158,6 +160,7 @@ namespace Sanmon.SurvivorDemo
             if (Input.GetKeyDown(KeyCode.Escape)) HandleMenuEscape();
             UpdateRewardPresentation();
             _codex?.Tick(Time.unscaledDeltaTime);
+            TickCharacterSelection(Time.unscaledDeltaTime);
             var movement = Vector2.zero;
             if (!IsInMainMenu && !IsPaused && !IsCodexOpen && !IsLeaderboardOpen && !IsChoosingReward && !HasEnded)
             {
@@ -194,6 +197,7 @@ namespace Sanmon.SurvivorDemo
             _playerBody.localRotation = Quaternion.Slerp(_playerBody.localRotation, Quaternion.LookRotation(_facing), 1 - Mathf.Exp(-16 * deltaTime));
             _playerBody.localPosition = Vector3.up * (0.035f + Mathf.Sin(Stats.Elapsed * (direction.sqrMagnitude > 0 ? 14 : 3)) * 0.025f);
             _playerBody.localScale = new Vector3(dashing ? 1.08f : 1, dashing ? 1.76f : 2, 1);
+            TickCharacter();
 
             var waveIndex = _waves.IndexAt(Stats.Elapsed);
             var wave = _waves.WaveAt(Stats.Elapsed);
@@ -266,6 +270,7 @@ namespace Sanmon.SurvivorDemo
             HasEnded = true;
             PendingModifications = 0;
             PendingSkills = 0;
+            ClearPendingDodgeRewards();
             _pendingRewards.Clear();
             _rewardChoices.Clear();
             HasWon = won;
@@ -298,6 +303,7 @@ namespace Sanmon.SurvivorDemo
             _lifetime.Dispose();
             _codex?.Dispose();
             _leaderboardScreen?.Dispose();
+            foreach (var preview in _characterPreviews) preview?.Dispose();
             ReleaseHud();
             ReleaseWorld();
             if (Instance == this) { Instance = null; Time.timeScale = _originalTimeScale; }

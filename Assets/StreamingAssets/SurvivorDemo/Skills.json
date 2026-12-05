@@ -1,11 +1,15 @@
 {
   "version": 3,
+  "dodgeGrowth": {
+    "passiveName": "敏捷",
+    "levelInterval": 5
+  },
   "skills": [
     {
       "id": "Bolt",
       "enabled": true,
-      "displayName": "能量弹",
-      "description": "自动瞄准射程内最近的敌人，发射能量弹。",
+      "displayName": "箭矢",
+      "description": "自动瞄准射程内最近的敌人，射出带箭羽的箭矢。",
       "baseStats": {
         "cooldown": 0.72,
         "radius": 18.0,
@@ -37,8 +41,8 @@
         {
           "id": "bolt_multishot",
           "enabled": true,
-          "displayName": "散射弹头",
-          "additionalDescription": "子弹数量会变得更多",
+          "displayName": "扇形箭雨",
+          "additionalDescription": "每轮额外射出 4 支箭矢。",
           "effectColor": "",
           "overrides": [
             {
@@ -52,8 +56,8 @@
         {
           "id": "bolt_volley",
           "enabled": true,
-          "displayName": "双发扳机",
-          "additionalDescription": "每次释放额外增加一轮射击。",
+          "displayName": "双重连射",
+          "additionalDescription": "每次射箭额外增加一轮齐射。",
           "effectColor": "",
           "overrides": [
             {
@@ -67,8 +71,8 @@
         {
           "id": "bolt_power",
           "enabled": true,
-          "displayName": "高能充填",
-          "additionalDescription": "伤害大幅提高",
+          "displayName": "强弓劲矢",
+          "additionalDescription": "箭矢伤害翻倍。",
           "effectColor": "",
           "overrides": [
             {
@@ -82,8 +86,8 @@
         {
           "id": "bolt_reload",
           "enabled": true,
-          "displayName": "快速充能",
-          "additionalDescription": "冷却大幅缩短",
+          "displayName": "迅捷搭弓",
+          "additionalDescription": "射箭冷却减少 20%。",
           "effectColor": "",
           "overrides": [
             {
@@ -97,8 +101,8 @@
         {
           "id": "bolt_accelerator",
           "enabled": true,
-          "displayName": "减速弹",
-          "additionalDescription": "被击中的敌人会被施加减速",
+          "displayName": "缠足箭",
+          "additionalDescription": "箭矢命中后使敌人移动速度降低 50%，持续 3 秒。",
           "effectColor": "",
           "overrides": [],
           "debuffOverrides": [
@@ -930,8 +934,8 @@
   "dash": {
     "id": "Dash",
     "enabled": true,
-    "displayName": "冲刺",
-    "description": "按空格键向面朝方向冲刺，期间获得短暂无敌。",
+    "displayName": "闪避",
+    "description": "按空格键向面朝方向闪避，期间短暂无敌。游侠通过敏捷被动，从已启用且未获得的闪避改造中随机三选一。",
     "baseStats": {
       "cooldown": 3.0,
       "radius": 1.8,
@@ -964,7 +968,7 @@
         "id": "dash_cooldown",
         "enabled": true,
         "displayName": "轻装疾行",
-        "additionalDescription": "冲刺冷却大幅缩短。",
+        "additionalDescription": "闪避冷却减少 50%。",
         "effectColor": "",
         "overrides": [
           {
@@ -978,8 +982,8 @@
       {
         "id": "dash_duration",
         "enabled": true,
-        "displayName": "延长冲刺",
-        "additionalDescription": "冲刺持续时间和无敌时间延长。",
+        "displayName": "从容闪避",
+        "additionalDescription": "闪避持续时间和无敌时间增加 50%。",
         "effectColor": "",
         "overrides": [
           {
@@ -999,7 +1003,7 @@
         "id": "dash_speed",
         "enabled": true,
         "displayName": "爆发加速",
-        "additionalDescription": "冲刺速度大幅提高。",
+        "additionalDescription": "闪避速度增加 40%。",
         "effectColor": "",
         "overrides": [
           {
@@ -1013,8 +1017,8 @@
       {
         "id": "dash_damage",
         "enabled": true,
-        "displayName": "冲刺冲击",
-        "additionalDescription": "冲刺开始时对周围敌人造成伤害，冲击范围提高。",
+        "displayName": "闪避冲击",
+        "additionalDescription": "闪避时对周围造成 3 倍基础伤害，范围增加 1.2 米。",
         "effectColor": "",
         "overrides": [
           {
@@ -1034,7 +1038,7 @@
         "id": "dash_heal",
         "enabled": true,
         "displayName": "应急恢复",
-        "additionalDescription": "每次冲刺回复生命。",
+        "additionalDescription": "每次闪避恢复 8 点生命。",
         "effectColor": "",
         "overrides": [
           {
@@ -1042,6 +1046,36 @@
             "operation": "Set",
             "value": 8.0
           }
+        ],
+        "debuffOverrides": []
+      },
+      {
+        "id": "dash_frost",
+        "enabled": true,
+        "displayName": "寒霜脱身",
+        "additionalDescription": "闪避时冻结周围敌人 1.5 秒。",
+        "effectColor": "",
+        "overrides": [],
+        "debuffOverrides": [{ "type": "Freeze", "enabled": true, "duration": 1.5 }]
+      },
+      {
+        "id": "dash_bleed",
+        "enabled": true,
+        "displayName": "破绽追击",
+        "additionalDescription": "闪避命中施加 4 秒流血，每秒造成敌人当前生命值 3% 的伤害。",
+        "effectColor": "",
+        "overrides": [],
+        "debuffOverrides": [{ "type": "Bleed", "enabled": true, "duration": 4.0, "tickInterval": 1.0, "currentHealthPercent": 0.03 }]
+      },
+      {
+        "id": "dash_mastery",
+        "enabled": true,
+        "displayName": "游侠之舞",
+        "additionalDescription": "闪避额外造成 3 倍基础伤害，范围增加 1 米。",
+        "effectColor": "",
+        "overrides": [
+          { "parameter": "DamageMultiplier", "operation": "Add", "value": 3.0 },
+          { "parameter": "Radius", "operation": "Add", "value": 1.0 }
         ],
         "debuffOverrides": []
       }

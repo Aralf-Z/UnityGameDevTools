@@ -7,9 +7,14 @@ namespace Sanmon.SurvivorDemo
     public sealed class ArenaMap
     {
         private readonly Vector2[] _outline = {
-            new(-38,-15), new(-42,2), new(-35,18), new(-21,19), new(-25,34), new(-8,40),
-            new(3,32), new(16,38), new(31,29), new(27,15), new(42,8), new(40,-9),
-            new(27,-12), new(31,-28), new(14,-38), new(2,-32), new(-13,-40), new(-28,-30), new(-24,-17)
+            new(-38,-15), new(-39,-8), new(-42,2), new(-39,7), new(-40,11), new(-35,18),
+            new(-28,20), new(-21,19), new(-22,25), new(-25,28), new(-25,34), new(-17,36),
+            new(-13,40), new(-8,40), new(-2,35), new(3,32), new(9,34), new(12,38),
+            new(16,38), new(23,34), new(27,34), new(31,29), new(30,23), new(27,15),
+            new(34,13), new(37,9), new(42,8), new(41,1), new(42,-4), new(40,-9),
+            new(34,-10), new(27,-12), new(28,-19), new(31,-24), new(31,-28), new(23,-32),
+            new(20,-36), new(14,-38), new(8,-35), new(2,-32), new(-4,-35), new(-8,-39),
+            new(-13,-40), new(-20,-36), new(-25,-35), new(-28,-30), new(-27,-24), new(-24,-17), new(-31,-18)
         };
         public IReadOnlyList<Vector2> Outline => _outline;
         public int[] Triangles { get; }

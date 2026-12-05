@@ -72,7 +72,7 @@ namespace Sanmon.SurvivorDemo
                 projectile.life = stats.projectileLifetime;
                 projectile.speed = stats.projectileSpeed;
                 projectile.debuffs = stats.debuffs;
-                projectile.body.sharedMaterial = MaterialFor(stats.color);
+                _enemyVisuals.TintArrow(projectile.body, stats.color);
                 projectile.root.position = PlayerPosition + Vector3.up * 0.9f;
                 projectile.root.rotation = Quaternion.LookRotation(projectile.direction);
                 projectile.root.gameObject.SetActive(true);
@@ -158,7 +158,7 @@ namespace Sanmon.SurvivorDemo
                     }
                     else
                     {
-                        EmitAccentParticles(before + along * segment + Vector3.up * 0.9f, Parameters(SkillKind.Bolt).color, 6, 0.1f, 2);
+                        EmitArrowImpact(before + along * segment + Vector3.up * 0.9f, projectile.direction, Parameters(SkillKind.Bolt).color);
                         ApplyDebuffs(_enemies[j], projectile.debuffs, projectile.source);
                         DamageEnemy(j, projectile.damageMultiplier * Stats.BaseDamage);
                     }
@@ -199,7 +199,7 @@ namespace Sanmon.SurvivorDemo
                     var difference = _orbiters[j].position - enemy.root.position;
                     difference.y = 0;
                     if (difference.sqrMagnitude > Mathf.Pow(enemy.radius + 0.6f, 2)) continue;
-                    enemy.orbitAt = Stats.Elapsed + stats.hitInterval;
+                    enemy.orbitAt = Stats.Elapsed + stats.hitInterval * CooldownMultiplier;
                     ApplyDebuffs(enemy, stats.debuffs, SkillKind.Orbit);
                     EmitAccentParticles(enemy.root.position + Vector3.up * stats.orbitHeight, stats.color, 5, 0.2f, 1.8f);
                     DamageEnemy(i, stats.damageMultiplier * Stats.BaseDamage);

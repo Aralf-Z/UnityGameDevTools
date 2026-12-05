@@ -39,7 +39,7 @@ namespace Sanmon.SurvivorDemo
             Stats.ExperienceRequired = _levels.Get(level + 1).totalExperience;
             Stats.MaxHealth = _levels.MaxHealthAtLevel(level);
             Stats.Health = Mathf.Min(Stats.Health, Stats.MaxHealth);
-            Stats.HealthRegenerationPerSecond = _levels.HealthRegenerationAtLevel(level);
+            Stats.HealthRegenerationPerSecond = _levels.HealthRegenerationAtLevel(level) * RegenerationMultiplier;
             Stats.BaseDamage = _levels.BaseDamageAtLevel(level);
             ClearPendingRewards();
             LogRunState("[成长] 设置玩家等级");
@@ -74,7 +74,7 @@ namespace Sanmon.SurvivorDemo
         public bool RemoveSkill(SkillKind skill)
         {
             ValidateDebugSkill(skill, false);
-            if (skill == SkillKind.Dash) throw new ArgumentException("默认冲刺不能移除。");
+            if (skill == SkillKind.Dash) throw new ArgumentException("默认闪避不能移除。");
             if (_skillLevels[(int)skill] == 0 && ModificationMask(skill) == 0) return false;
             var previous = SnapshotSkillStats();
             _skillLevels[(int)skill] = _skillModifications[(int)skill] = 0;
@@ -88,7 +88,7 @@ namespace Sanmon.SurvivorDemo
             if ((ModificationMask(skill) & (1 << index)) != 0 && HasSkill(skill)) return false;
             var previous = SnapshotSkillStats();
             _skillLevels[(int)skill] = 1;
-            _skillModifications[(int)skill] |= 1 << index;
+            SetModificationMask(skill, ModificationMask(skill) | (1 << index));
             RefreshDebugSkills(previous);
             return true;
         }
@@ -108,8 +108,8 @@ namespace Sanmon.SurvivorDemo
                 var modifications = _skills.Get(kind).modifications;
                 for (var j = 0; j < modifications.Length; j++)
                 {
-                    if (!modifications[j].enabled || (_skillModifications[i] & (1 << j)) != 0) continue;
-                    _skillModifications[i] |= 1 << j;
+                    if (!modifications[j].enabled || (ModificationMask(kind) & (1 << j)) != 0) continue;
+                    SetModificationMask(kind, ModificationMask(kind) | (1 << j));
                     added++;
                 }
             }
@@ -122,7 +122,7 @@ namespace Sanmon.SurvivorDemo
             ValidateDebugModification(skill, index, false);
             if ((ModificationMask(skill) & (1 << index)) == 0) return false;
             var previous = SnapshotSkillStats();
-            _skillModifications[(int)skill] &= ~(1 << index);
+            SetModificationMask(skill, ModificationMask(skill) & ~(1 << index));
             RefreshDebugSkills(previous);
             return true;
         }
@@ -142,6 +142,7 @@ namespace Sanmon.SurvivorDemo
             _pendingRewards.Clear();
             _rewardChoices.Clear();
             PendingSkills = PendingModifications = 0;
+            ClearPendingDodgeRewards();
             ApplyTimeScale();
             RefreshHud(true);
             return count;

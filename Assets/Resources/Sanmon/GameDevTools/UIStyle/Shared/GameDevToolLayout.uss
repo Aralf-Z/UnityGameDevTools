@@ -9,6 +9,7 @@
     --dev-muted: #a5b3c5;
     --dev-accent: #396fa3;
     --dev-focus: #8cc6ff;
+    --console-toolbar-button-radius: 4px;
 
     /* 清单内纯 Icon 按钮的统一状态配色. */
     --icon-button-hover-background: #334b66;
@@ -280,6 +281,24 @@ Button.help-tree-entry.selected {
     text-overflow: ellipsis;
 }
 
+.help-content-toolbar {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    min-width: 0;
+    min-height: 30px;
+}
+
+.help-content-toolbar > .help-area-title {
+    flex-grow: 1;
+    margin-bottom: 0;
+}
+
+.help-back {
+    flex-shrink: 0;
+    margin: 0 0 0 8px;
+}
+
 .help-feature-title {
     flex-shrink: 0;
     min-height: 28px;
@@ -298,6 +317,7 @@ Button.help-tree-entry.selected {
 }
 
 .help-body {
+    --help-link-color: var(--dev-focus);
     min-width: 0;
     flex-shrink: 0;
     padding: 0;
@@ -487,18 +507,19 @@ Button.help-tree-entry.selected {
     background-color: var(--dev-opacity-background);
 }
 
-.shortcut-hint {
+.footer-help-hint {
     flex-grow: 1;
     flex-shrink: 1;
     flex-basis: 0;
     min-width: 0;
+    margin-right: 12px;
     white-space: nowrap;
     overflow: hidden;
 }
 
 .version {
     flex-shrink: 0;
-    margin-left: 12px;
+    margin-left: auto;
     margin-right: 0;
     white-space: nowrap;
     -unity-text-align: middle-right;
@@ -1050,6 +1071,7 @@ Button:disabled {
     justify-content: flex-end;
     align-items: center;
     margin-bottom: 6px;
+    padding-right: 34px;
     flex-shrink: 0;
 }
 
@@ -1389,7 +1411,7 @@ Button:disabled {
     text-overflow: clip;
 }
 
-.loading-status, .input-hint, .toolbar .section-title {
+.loading-status, .toolbar .section-title {
     min-width: 0;
     overflow: hidden;
     white-space: nowrap;
@@ -1413,10 +1435,6 @@ Button:disabled {
 
 .command-input .unity-base-field__label {
     min-width: 24px;
-}
-
-.input-hint {
-    margin-left: 24px;
 }
 
 .cheat-page {
@@ -2258,11 +2276,6 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
     margin-top: 6px;
 }
 
-.macro-grid-status {
-    flex-grow: 1;
-    min-width: 0;
-}
-
 .macro-grid-host {
     flex-grow: 1;
     flex-basis: 0;
@@ -2620,7 +2633,7 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
     -unity-text-align: middle-center;
 }
 
-.preset-name.macro-name-truncated {
+.preset-name.text-multiline {
     -unity-text-align: middle-left;
 }
 
@@ -2646,30 +2659,22 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
     flex-shrink: 0;
 }
 
-.cheat-status-toolbar {
+.cheat-log-footer {
     flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-end;
+    justify-content: flex-end;
     flex-shrink: 0;
     min-width: 0;
     margin-top: 6px;
 }
 
-.cheat-status-toolbar .status {
-    flex-grow: 1;
-    flex-basis: 200px;
-    min-width: 0;
-    margin-top: 0;
-    margin-right: 8px;
-}
-
 .cheat-log-count {
-    width: 144px;
+    width: 220px;
     max-width: 100%;
     min-width: 0;
     flex-grow: 0;
     flex-shrink: 0;
-    margin-left: auto;
+    margin: 0 0 0 12px;
 }
 
 .cheat-log-count > .unity-base-field__label {
@@ -2689,9 +2694,10 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
 }
 
 .cheat-log-preview {
-    flex-shrink: 0;
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
     min-width: 0;
-    margin-top: 4px;
     padding: 4px 8px;
     --dev-opacity-background: var(--dev-input);
     --dev-opacity-background-set: 1;

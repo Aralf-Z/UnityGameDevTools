@@ -2,7 +2,6 @@
     <ui:Style src="GameDevToolLayout.uss" />
     <ui:Style src="Controls.uss" />
     <ui:VisualElement name="macroGridBox" class="presets-box is-hidden">
-        <ui:Label text="@loc:ui.MacroGrid.label1.text" class="muted wrap" />
         <ui:VisualElement class="preset-toolbar">
             <ui:Button name="macroGridSearchHistory" text="@loc:icon.searchHistory" class="icon-button search-history-button" />
             <ui:TextField name="macroGridSearch" class="preset-search" />
@@ -12,9 +11,5 @@
             <ui:VisualElement name="macroGrid" class="preset-grid" />
         </ui:ScrollView>
         <ui:VisualElement name="macroPager" />
-        <ui:VisualElement class="macro-actions">
-            <ui:Label name="macroGridStatus" text="@loc:ui.MacroGrid.macroGridStatus.text" class="muted wrap macro-grid-status" />
-            <ui:Button name="stopMacroGrid" text="@loc:ui.MacroGrid.stopMacroGrid.text" />
-        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

@@ -12,7 +12,7 @@ namespace Sanmon.SurvivorDemo
             "冷却时间", "作用半径", "伤害倍率", "弹体数量", "连射次数", "连射间隔",
             "弹体速度", "弹体寿命", "散射角度", "环刃数量", "公转速度", "自转速度",
             "环刃高度", "命中间隔", "持续时间", "伤害间隔", "击退速度", "击退衰减",
-            "重型击退倍率", "冲刺速度倍率", "无敌时间", "回复生命", "索敌范围", "导弹寻敌范围"
+            "重型击退倍率", "闪避速度倍率", "无敌时间", "回复生命", "索敌范围", "导弹寻敌范围"
         };
 
         public static List<CodexEntry> Build(Arena arena, CodexCategory category)
@@ -20,12 +20,14 @@ namespace Sanmon.SurvivorDemo
             var entries = new List<CodexEntry>();
             switch (category)
             {
-                case CodexCategory.Character: entries.Add(Character(arena.LevelCatalog)); break;
+                case CodexCategory.Character:
+                    for (var i = 0; i < 3; i++) entries.Add(Character((CharacterKind)i, arena.LevelCatalog, arena.SkillCatalog));
+                    break;
                 case CodexCategory.Enemy:
                     foreach (var definition in arena.EnemyCatalog.enemies) entries.Add(Enemy(definition, arena.EnemySkillCatalog));
                     break;
                 case CodexCategory.Skill:
-                    for (var i = 0; i < Skills.SKILL_COUNT; i++) entries.Add(Skill((SkillKind)i, arena.SkillCatalog, arena.LevelCatalog));
+                    for (var i = 0; i < Skills.COMBAT_SKILL_COUNT; i++) entries.Add(Skill((SkillKind)i, arena.SkillCatalog, arena.LevelCatalog));
                     break;
                 case CodexCategory.EnemySkill:
                     foreach (var definition in arena.EnemySkillCatalog.skills) entries.Add(EnemySkill(definition));
@@ -34,17 +36,23 @@ namespace Sanmon.SurvivorDemo
             return entries;
         }
 
-        private static CodexEntry Character(LevelCatalog levels)
+        private static CodexEntry Character(CharacterKind kind, LevelCatalog levels, SkillCatalog skills)
         {
             var entry = new CodexEntry
             {
-                id = "Player", title = "幸存者", category = CodexCategory.Character, color = Palette.Player,
-                description = "以自动攻击抵御敌潮, 收集经验获得技能与改造。\nWASD / 方向键移动, 空格冲刺, ESC 打开暂停菜单。"
+                id = kind.ToString(), title = Characters.Name(kind), category = CodexCategory.Character, color = Characters.Color(kind), character = kind,
+                description = Characters.Description(kind, skills) + "\nWASD / 方向键移动，空格闪避，ESC 打开暂停菜单。"
             };
             entry.Add("基础形态", "等级 1 / 无改造");
-            entry.Add("角色形象", "青色目镜 / 面罩游侠");
+            var form = kind switch { CharacterKind.FireMage => "宽帽、长袍、火焰法杖", CharacterKind.Fighter => "圆肩甲、护拳、金色头带", _ => "短披风、羽饰、木弓" };
+            entry.Add("角色形象", "微笑英雄 / " + form);
+            entry.Add("自带技能", skills.Get(Characters.StartingSkill(kind)).displayName);
             entry.Add("生命上限", Number(levels.MaxHealthAtLevel(1)));
-            entry.Add("生命恢复", Number(levels.HealthRegenerationAtLevel(1)) + " / 秒");
+            entry.Add("生命恢复", Number(levels.HealthRegenerationAtLevel(1) * (kind == CharacterKind.Fighter ? 2 : 1)) + " / 秒");
+            entry.Add("独立闪避", "空格 / 冷却 " + Number(skills.dash.baseStats.cooldown * (kind == CharacterKind.FireMage ? 0.7f : 1)) + " 秒");
+            if (kind == CharacterKind.Ranger)
+                for (var i = 0; i < skills.dash.modifications.Length; i++)
+                    entry.Add("改造候选 · " + skills.dash.modifications[i].displayName, skills.dash.modifications[i].additionalDescription);
             entry.Add("基础伤害", Number(levels.BaseDamageAtLevel(1)));
             entry.Add("移动速度", Number(new Stats().MoveSpeed) + " 米 / 秒");
             entry.Add("最高等级", levels.MaxLevel.ToString());

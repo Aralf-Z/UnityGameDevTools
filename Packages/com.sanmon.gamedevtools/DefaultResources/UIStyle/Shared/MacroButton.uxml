@@ -2,7 +2,7 @@
     <ui:Style src="GameDevToolLayout.uss" />
     <ui:Style src="Controls.uss" />
     <ui:VisualElement class="macro-cell">
-        <ui:Button name="macroButton" class="preset-button macro-grid-button">
+        <ui:Button name="macroButton" class="preset-button macro-grid-button text-only">
             <ui:Label name="macroButtonName" enable-rich-text="false" class="preset-name" picking-mode="Ignore" />
         </ui:Button>
         <ui:VisualElement class="macro-cell-tools" picking-mode="Ignore">

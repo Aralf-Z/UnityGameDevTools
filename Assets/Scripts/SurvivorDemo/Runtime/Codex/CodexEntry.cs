@@ -13,6 +13,7 @@ namespace Sanmon.SurvivorDemo
         public string description;
         public Color color;
         public CodexCategory category;
+        public CharacterKind character;
         public EnemyDefinition enemy;
         public SkillKind skill;
         public SkillStats skillStats;

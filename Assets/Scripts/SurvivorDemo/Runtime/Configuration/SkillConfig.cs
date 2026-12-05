@@ -112,6 +112,7 @@ namespace Sanmon.SurvivorDemo
         public const int COMBAT_SKILL_COUNT = 8;
         public const int SKILL_COUNT = 9;
         public const int MODIFICATION_COUNT = 5;
+        public const int DODGE_TRAIT_COUNT = 8;
         public const int ALL_MODIFICATIONS = (1 << MODIFICATION_COUNT) - 1;
         public const string AssetPath = Configuration.ASSET_DIRECTORY + "/Skills.json";
         public static readonly string[] DebuffTypes = { "Freeze", "Slow", "Bleed" };
@@ -127,24 +128,26 @@ namespace Sanmon.SurvivorDemo
             new[] { SkillParameter.Cooldown, SkillParameter.TargetRange, SkillParameter.Radius, SkillParameter.DamageMultiplier, SkillParameter.Duration, SkillParameter.TickInterval },
             new[] { SkillParameter.Cooldown, SkillParameter.Duration, SkillParameter.DashSpeedMultiplier, SkillParameter.InvulnerabilityDuration, SkillParameter.Healing, SkillParameter.Radius, SkillParameter.DamageMultiplier }
         };
+        public static int ModificationLimit(SkillKind kind) => kind == SkillKind.Dash ? DODGE_TRAIT_COUNT : MODIFICATION_COUNT;
+        public static int ModificationBits(SkillKind kind) => (1 << ModificationLimit(kind)) - 1;
         public static SkillParameter[] Parameters(SkillKind kind) => ParameterSets[(int)kind];
         public static bool IsCount(SkillParameter parameter) => parameter is SkillParameter.ProjectileCount or SkillParameter.VolleyCount or SkillParameter.OrbiterCount;
         public static string FieldName(SkillParameter parameter) { var name = parameter.ToString(); return char.ToLowerInvariant(name[0]) + name.Substring(1); }
         public static string Label(SkillParameter parameter) => parameter switch
         {
             SkillParameter.Cooldown => "冷却（秒）", SkillParameter.Radius => "半径 / 射程",
-            SkillParameter.DamageMultiplier => "基础伤害倍率（倍）", SkillParameter.ProjectileCount => "每轮子弹数量",
+            SkillParameter.DamageMultiplier => "基础伤害倍率（倍）", SkillParameter.ProjectileCount => "每轮弹体数量",
             SkillParameter.VolleyCount => "连续发射轮数", SkillParameter.VolleyInterval => "连发间隔（秒）",
-            SkillParameter.ProjectileSpeed => "子弹速度", SkillParameter.ProjectileLifetime => "子弹存活时间（秒）",
-            SkillParameter.ProjectileSpread => "子弹间夹角（度）", SkillParameter.OrbiterCount => "匕首数量",
+            SkillParameter.ProjectileSpeed => "弹体速度", SkillParameter.ProjectileLifetime => "弹体存活时间（秒）",
+            SkillParameter.ProjectileSpread => "弹体间夹角（度）", SkillParameter.OrbiterCount => "匕首数量",
             SkillParameter.OrbitSpeed => "环绕速度（弧度/秒）", SkillParameter.BladeRotationSpeed => "刀刃自转速度（度/秒）",
             SkillParameter.OrbitHeight => "匕首高度", SkillParameter.HitInterval => "同一敌人的命中间隔（秒）",
             SkillParameter.Duration => "区域持续时间（秒）", SkillParameter.TickInterval => "区域伤害间隔（秒）",
             SkillParameter.Knockback => "击退初速度", SkillParameter.KnockbackDecay => "击退衰减速度",
             SkillParameter.HeavyKnockbackMultiplier => "重型敌人击退倍率",
-            SkillParameter.DashSpeedMultiplier => "冲刺速度倍率",
-            SkillParameter.InvulnerabilityDuration => "冲刺无敌时间（秒）",
-            SkillParameter.Healing => "冲刺回复生命", SkillParameter.TargetRange => "自动索敌距离",
+            SkillParameter.DashSpeedMultiplier => "闪避速度倍率",
+            SkillParameter.InvulnerabilityDuration => "闪避无敌时间（秒）",
+            SkillParameter.Healing => "闪避回复生命", SkillParameter.TargetRange => "自动索敌距离",
             SkillParameter.HomingRange => "导弹寻敌范围", _ => parameter.ToString()
         };
 

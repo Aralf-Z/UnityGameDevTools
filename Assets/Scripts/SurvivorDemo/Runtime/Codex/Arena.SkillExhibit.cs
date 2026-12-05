@@ -57,14 +57,16 @@ namespace Sanmon.SurvivorDemo
                             }
                             else
                             {
-                                var head = _host.Shape("Bolt", PrimitiveType.Sphere, root.transform, position, new Vector3(0.22f, 0.22f, 0.55f), stats.color);
+                                var head = characters.CreateArrow(root.transform, layer);
+                                characters.TintArrow(head, stats.color);
+                                head.transform.localPosition = position;
                                 head.transform.localRotation = Quaternion.Euler(0, 145, 0);
                                 var bolt = _host.CreateBoltVisual();
                                 TintBoltVisual(bolt, stats.color);
                                 bolt.root.localPosition = position;
                                 bolt.root.localRotation = head.transform.localRotation;
-                                bolt.halo.SetPosition(0, Vector3.zero); bolt.halo.SetPosition(1, Vector3.back * 1.3f);
-                                bolt.core.SetPosition(0, Vector3.forward * 0.05f); bolt.core.SetPosition(1, Vector3.back);
+                                bolt.halo.SetPosition(0, Vector3.back * 0.48f); bolt.halo.SetPosition(1, Vector3.back * 1.5f);
+                                bolt.core.SetPosition(0, Vector3.back * 0.48f); bolt.core.SetPosition(1, Vector3.back * 1.2f);
                             }
                         }
                         break;

@@ -43,10 +43,6 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly Label _description;
 
-        private readonly Label _status;
-
-        private string _lastSubmittedCommand; // 仅用于重新格式化最后一次提交提示, 不执行命令.
-
         private readonly VisualElement _parameters;
 
         private readonly VisualElement _form;
@@ -73,7 +69,7 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly Dictionary<string, int> _pinRanks = new(StringComparer.Ordinal); // 保留命令名的大小写规则, 避免排序时重复扫描置顶列表.
 
-        private readonly TextDisplay _text = new(); // 统一命令与状态的展示省略, 保留原始字符串.
+        private readonly TextDisplay _text = new(); // 统一命令文字的展示省略, 保留原始字符串.
 
         private readonly List<CommandWrapper> _commands = new(); // 仅首次收集的有效命令.
 
@@ -99,8 +95,6 @@ namespace Sanmon.GameDevTools.GameUI
 
         private int _displayIndex;
 
-        private int _failed; // 单条命令初始化失败数量.
-
         private int _parameterIndex;
 
         private int _visibleFrame;
@@ -125,7 +119,6 @@ namespace Sanmon.GameDevTools.GameUI
             _commandsView = View.Require<ListView>(root, "commandList");
             _count = View.Require<Label>(root, "commandCount");
             _description = View.Require<Label>(root, "commandDescription");
-            _status = View.Require<Label>(root, "cheatStatus");
             _parameters = View.Require<VisualElement>(root, "parameterFields");
             _form = View.Require<VisualElement>(root, "parameterForm");
             _btnExecute = View.Require<Button>(root, "executeCommand");
@@ -139,7 +132,6 @@ namespace Sanmon.GameDevTools.GameUI
             Config.e_onChanged += OnPinsChanged;
             _text.Track(_description);
             _text.Track(_count);
-            _text.Track(_status, maxHeight: 42f);
             _commandsView.selectionType = SelectionType.None;
             var commandScroll = _commandsView.Q<ScrollView>();
 
@@ -279,15 +271,6 @@ namespace Sanmon.GameDevTools.GameUI
             _presets.RefreshLanguage();
             _macroGrid.RefreshLanguage();
             _contextMenu.Close();
-            if (_lastSubmittedCommand != null)
-            {
-                _status.text = Localization.Format("ui.CheatPanel.Submit", ("p0", (object)_lastSubmittedCommand));
-                return;
-            }
-
-            _status.text = _failed == 0
-                ? Localization.Get("ui.CheatPanel.LoadCategories")
-                : Localization.Format("ui.CheatPanel.LoadCategories.2", ("p0", (object)_failed));
         }
 
         public void Dispose()
@@ -334,7 +317,6 @@ namespace Sanmon.GameDevTools.GameUI
             }
             catch (Exception exception)
             {
-                _failed++;
                 _renderer.Output(Localization.Format("ui.CheatPanel.LoadCommand", ("p0", (object)(command.name)), ("p1", (object)(exception.GetBaseException().Message))), "#f27a5f");
             }
         }
@@ -343,9 +325,6 @@ namespace Sanmon.GameDevTools.GameUI
         {
             _tagFilter.SetTags(_commandTags);
             _loaded = true;
-            _status.text = _failed == 0
-                ? Localization.Get("ui.CheatPanel.LoadCategories")
-                : Localization.Format("ui.CheatPanel.LoadCategories.2", ("p0", (object)(_failed)));
         }
 
         // 虚拟化行读取当前 userData, 避免闭包保存过期索引.
@@ -470,7 +449,6 @@ namespace Sanmon.GameDevTools.GameUI
             _parameters.Clear();
             _parameterIndex = 0;
             _btnExecute.SetEnabled(false);
-            _details.Select(wrapper);
             _presets.SetCommand(wrapper);
             var hasPresets = wrapper?.ParameterDefines?.Count > 0;
 
@@ -486,7 +464,6 @@ namespace Sanmon.GameDevTools.GameUI
             _contextMenu.Close();
             _showingMacros = true;
             _selected = null;
-            _details.Select(null);
             _presets.SetCommand(null);
             _form.AddToClassList("is-hidden");
             _description.text = Localization.Get("ui.CheatPanel.ShowMacros");
@@ -555,8 +532,6 @@ namespace Sanmon.GameDevTools.GameUI
             _renderer.IsAlternativeOptionsActive = false;
             _console.OnSubmit(command);
             _renderer.IsAlternativeOptionsActive = false;
-            _lastSubmittedCommand = command;
-            _status.text = Localization.Format("ui.CheatPanel.Submit", ("p0", (object)(command)));
         }
 
         private void Execute()

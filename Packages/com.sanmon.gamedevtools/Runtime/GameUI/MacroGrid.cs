@@ -26,10 +26,6 @@ namespace Sanmon.GameDevTools.GameUI
 
         private readonly Pager _pager;
 
-        private readonly Label _status;
-
-        private readonly Button _btnStop;
-
         private readonly CommandDetails _details; // 外侧共享详情.
 
         private readonly PinnedDrag _drag; // 仅置顶网格项可拖动.
@@ -82,8 +78,6 @@ namespace Sanmon.GameDevTools.GameUI
             _size.highValue = Config.MAX_PRESET_BUTTON_SIZE;
             _size.SetValueWithoutNotify(Config.DEFAULT_MACRO_BUTTON_SIZE);
             _pager = new Pager(View.Require<VisualElement>(root, "macroPager"), ChangePage);
-            _status = View.Require<Label>(root, "macroGridStatus");
-            _btnStop = View.Require<Button>(root, "stopMacroGrid");
             _details = details;
             _contextMenu = contextMenu;
             _template = Factory.RequireTemplate("MacroButton");
@@ -91,7 +85,6 @@ namespace Sanmon.GameDevTools.GameUI
             _search.RegisterValueChangedCallback(OnSearch);
             _size.RegisterValueChangedCallback(OnSize);
             _scroll.contentViewport.RegisterCallback<GeometryChangedEvent>(OnGeometry);
-            _btnStop.clicked += Stop;
             var pins = Config.GetPins(true);
 
             _pinsSnapshot = string.Join("\n", pins);
@@ -210,8 +203,6 @@ namespace Sanmon.GameDevTools.GameUI
                 }
             }
 
-            _status.text = _system.Status;
-            _btnStop.SetEnabled(_system.RunningId != null);
             foreach (var item in _pool)
             {
                 if (item.macro != null)
@@ -223,16 +214,12 @@ namespace Sanmon.GameDevTools.GameUI
             _text.Tick();
         }
 
-        /// <summary> 保留网格及分页位置, 只刷新当前计数和运行状态. </summary>
+        /// <summary> 保留网格及分页位置, 只刷新分页计数. </summary>
         internal void RefreshLanguage()
         {
             var pages = Math.Max(1, (_matches.Count + _capacity - 1) / Math.Max(1, _capacity));
 
             _pager.SetPage(_page, pages);
-            if (_system != null)
-            {
-                _status.text = _system.Status;
-            }
         }
 
         public void Dispose()
@@ -258,7 +245,6 @@ namespace Sanmon.GameDevTools.GameUI
             _size.UnregisterValueChangedCallback(OnSize);
             _scroll.contentViewport.UnregisterCallback<GeometryChangedEvent>(OnGeometry);
             _pager.Dispose();
-            _btnStop.clicked -= Stop;
         }
 
         private void CreateItem()
@@ -269,7 +255,7 @@ namespace Sanmon.GameDevTools.GameUI
             var item = new Item
             { root = root, button = View.Require<Button>(root, "macroButton"), name = View.Require<Label>(root, "macroButtonName"), handle = View.Require<Label>(root, "macroDragHandle"), pin = View.Require<Label>(root, "macroPinned") };
 
-            _text.Track(item.name, 6, truncatedClass: "macro-name-truncated");
+            _text.Track(item.name, wrap: true);
             Action click = () =>
             {
                 if (item.macro != null)
@@ -344,8 +330,6 @@ namespace Sanmon.GameDevTools.GameUI
             _resetScroll = true;
             Changed();
         }
-
-        private void Stop() => _system?.Stop();
 
         private void OnLibraryChanged()
         {

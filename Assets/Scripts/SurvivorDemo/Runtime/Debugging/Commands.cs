@@ -74,7 +74,7 @@ namespace Sanmon.Demo
         [Macro("全部技能", "", "直接获得全部启用的战斗技能")]
         public static int GiveAllSkills() => Game.GiveAllSkills();
 
-        [Command(name: "RemoveSkill", desc: "移除指定战斗技能及其改造, 冲刺始终保留", tag: "技能")]
+        [Command(name: "RemoveSkill", desc: "移除指定战斗技能及其改造, 闪避始终保留", tag: "技能")]
         [MethodAlias("移除技能", "技能 ID 或名称")]
         [ParamDefine(typeof(Commands), nameof(CombatSkillPresets))]
         public static bool RemoveSkill(string skill = "Bolt") => Game.RemoveSkill(ParseSkill(skill));
@@ -125,7 +125,7 @@ namespace Sanmon.Demo
             return Game.RemoveModification(kind, ParseModification(kind, modification));
         }
 
-        [Command(name: "ResetCooldowns", desc: "清除指定技能或全部技能的剩余冷却, 包含冲刺", tag: "技能")]
+        [Command(name: "ResetCooldowns", desc: "清除指定技能或全部技能的剩余冷却, 包含闪避", tag: "技能")]
         [MethodAlias("重置技能冷却", "技能 ID、名称或 all")]
         [ParamDefine(typeof(Commands), nameof(AllSkillPresets))]
         [Macro("重置冷却", "\"all\"", "立即清除所有玩家技能冷却")]
@@ -198,13 +198,13 @@ namespace Sanmon.Demo
         {
             var catalog = ConfiguredSkills;
             var result = new List<ParamDefine>();
-            if (includeAll) result.Add(new ParamDefine("\"all\"", "全部技能", "对全部启用技能和默认冲刺执行操作", "全部"));
+            if (includeAll) result.Add(new ParamDefine("\"all\"", "全部技能", "对全部启用技能和默认闪避执行操作", "全部"));
             var count = combatOnly ? Skills.COMBAT_SKILL_COUNT : Skills.SKILL_COUNT;
             for (var i = 0; i < count; i++)
             {
                 var definition = catalog.Get((SkillKind)i);
                 if (!definition.enabled) continue;
-                result.Add(new ParamDefine(Quote(definition.id), definition.displayName, definition.description, i == (int)SkillKind.Dash ? "冲刺" : "战斗技能", definition.id, LoadPresetIcon));
+                result.Add(new ParamDefine(Quote(definition.id), definition.displayName, definition.description, i == (int)SkillKind.Dash ? "闪避" : "战斗技能", definition.id, LoadPresetIcon));
             }
             return result;
         }

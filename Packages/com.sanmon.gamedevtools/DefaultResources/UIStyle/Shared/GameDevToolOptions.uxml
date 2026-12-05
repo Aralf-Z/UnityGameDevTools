@@ -41,7 +41,6 @@
                         <ui:Label name="toolSettingsTitle" text="@loc:options.tool.title" class="settings-section-title" />
                         <ui:Button name="helpToolSettings" text="@loc:icon.help" class="icon-button help-button" />
                     </ui:VisualElement>
-                    <ui:Label text="@loc:options.tool.hint" class="settings-section-hint" />
                     <ui:VisualElement class="settings-section-rows">
                         <ui:VisualElement class="setting-row unity-base-field">
                             <ui:Label name="shortcutSettingLabel" text="@loc:options.shortcut.label" class="unity-base-field__label" />
@@ -64,7 +63,6 @@
                         <ui:Label name="consoleSettingsTitle" text="@loc:ui.Options.consoleSettingsTitle.text" class="settings-section-title" />
                         <ui:Button name="helpConsoleSettings" text="@loc:icon.help" class="icon-button help-button" />
                     </ui:VisualElement>
-                    <ui:Label text="@loc:ui.Options.label18.text" class="settings-section-hint" />
                     <ui:VisualElement class="settings-section-rows">
                         <ui:IntegerField name="commandQueryCacheCapacity" label="@loc:ui.Options.commandQueryCacheCapacity.label" is-delayed="true" class="setting-row" />
                         <ui:IntegerField name="alternativeCommandCount" label="@loc:ui.Options.alternativeCommandCount.label" is-delayed="true" class="setting-row" />

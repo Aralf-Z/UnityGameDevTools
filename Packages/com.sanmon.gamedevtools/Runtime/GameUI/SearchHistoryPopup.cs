@@ -9,6 +9,8 @@ namespace Sanmon.GameDevTools.GameUI
     /// <summary> 搜索和命令输入共用的历史下拉列表, 选择回填与删除互不触发. </summary>
     internal sealed class SearchHistoryPopup : IDisposable
     {
+        private const int INPUT_HISTORY_VISIBLE_ITEMS = 5;
+
         internal bool IsOpen => _popup.IsOpen;
 
         private readonly DropdownPopup _popup;
@@ -21,7 +23,9 @@ namespace Sanmon.GameDevTools.GameUI
 
         internal SearchHistoryPopup(TextField field, Button trigger, Action<string> select, float widthRatio = 1f, bool showInputHistory = false)
         {
-            _popup = new DropdownPopup(trigger, field, Config.SEARCH_HISTORY_VISIBLE_ITEMS, true, widthRatio);
+            var visibleItems = showInputHistory ? INPUT_HISTORY_VISIBLE_ITEMS : Config.SEARCH_HISTORY_VISIBLE_ITEMS;
+
+            _popup = new DropdownPopup(trigger, field, visibleItems, true, widthRatio);
             _select = select;
             _showInputHistory = showInputHistory;
             Config.e_onChanged += Refresh;

@@ -152,10 +152,10 @@ namespace Sanmon.GameDevTools.GameUI
 
                 close.clicked += closeWindow;
                 _unbind.Add(() => close.clicked -= closeWindow);
-                _text.Track(Require<Label>(root, "shortcutHint"));
                 _text.Track(Require<Label>(root, "windowTitle"));
+                _text.Track(Require<Label>(root, "helpHint"));
                 Require<Label>(root, "version").text = Config.version;
-                InitializeLocalization(root);
+                InitializeLocalization();
                 SelectTab(_pages.ContainsKey(Config.MainTagger) ? Config.MainTagger : Config.defaultMainTagger);
                 _textOpacity = new TextOpacity(_desktop);
             }

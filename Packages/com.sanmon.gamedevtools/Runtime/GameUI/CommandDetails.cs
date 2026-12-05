@@ -61,8 +61,6 @@ namespace Sanmon.GameDevTools.GameUI
 
         private Func<string, Sprite> _iconLoader;
 
-        private CommandWrapper _selected;
-
         private object _hovered; // 防止旧按钮退出事件覆盖新按钮的详情.
 
         private bool _visible; // 仅 Cheat 页面可见时显示.
@@ -86,16 +84,8 @@ namespace Sanmon.GameDevTools.GameUI
         internal void SetVisible(bool visible)
         {
             _visible = visible;
-            _hovered = null;
             _root.EnableInClassList("is-hidden", !visible);
-            RenderCommand(_selected);
-        }
-
-        internal void Select(CommandWrapper command)
-        {
-            _selected = command;
-            _hovered = null;
-            RenderCommand(command);
+            ClearHover();
         }
 
         internal void Hover(CommandWrapper command)
@@ -134,13 +124,12 @@ namespace Sanmon.GameDevTools.GameUI
             _layout.SetText(_name.text, _kind.text, _body.text);
         }
 
-        /// <summary> 仅当前悬停来源退出或回收时恢复默认详情. </summary>
+        /// <summary> 仅当前悬停来源退出或回收时清空详情. </summary>
         internal void Restore(object source)
         {
             if (source == null || !ReferenceEquals(_hovered, source)) return;
 
-            _hovered = null;
-            RenderCommand(_selected);
+            ClearHover();
         }
 
         /// <summary> 尊重自定义加载器, 不存在的图标回退到文字且不会反复尝试. </summary>
@@ -177,8 +166,6 @@ namespace Sanmon.GameDevTools.GameUI
         internal void Clear()
         {
             SetVisible(false);
-            _selected = null;
-            _imgIcon.sprite = null;
             _icons.Clear();
         }
 
@@ -191,7 +178,7 @@ namespace Sanmon.GameDevTools.GameUI
             }
         }
 
-        /// <summary> 按原悬停来源更新文案, 不改变所选命令或参数. </summary>
+        /// <summary> 按当前悬停来源更新文案. </summary>
         internal void RefreshLanguage()
         {
             var source = _hovered;
@@ -211,21 +198,26 @@ namespace Sanmon.GameDevTools.GameUI
             }
             else
             {
-                RenderCommand(_selected);
+                ClearHover();
             }
+        }
+
+        private void ClearHover()
+        {
+            _hovered = null;
+            _imgIcon.sprite = null;
+            _imgIcon.AddToClassList("is-hidden");
+            _name.text = _kind.text = _body.text = string.Empty;
+            _layout.SetText(string.Empty, string.Empty, string.Empty);
         }
 
         private void RenderCommand(CommandWrapper command)
         {
             _imgIcon.sprite = null;
             _imgIcon.AddToClassList("is-hidden");
-            _name.text = command?.Alias ?? Localization.Get("ui.CommandDetails.RenderCommand");
-            _kind.text = command == null
-                ? Localization.Get("ui.CommandDetails.RenderCommand.2")
-                : Localization.Get("ui.CommandDetails.RenderCommand.3");
-            _body.text = command == null
-                ? string.Empty
-                : FormatCommandFields(command);
+            _name.text = command.Alias;
+            _kind.text = Localization.Get("ui.CommandDetails.RenderCommand.3");
+            _body.text = FormatCommandFields(command);
             _layout.SetText(_name.text, _kind.text, _body.text);
         }
     }

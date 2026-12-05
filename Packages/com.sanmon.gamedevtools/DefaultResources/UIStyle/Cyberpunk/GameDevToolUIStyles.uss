@@ -1,5 +1,6 @@
 @import url("UITextures.uss");
 :root {
+    --console-toolbar-button-radius: 4px;
     --cp-red: #ff5a6b;
     --cp-cyan: #69f2ed;
     --cp-yellow: #fcee0a;

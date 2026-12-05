@@ -55,11 +55,30 @@
 .codex-preview-hint { color: var(--codex-muted); font-size: 14px; -unity-text-align: middle-center; margin: 8px 12px 16px 12px; }
 .codex-details { flex-grow: 1; flex-shrink: 1; width: 57%; min-width: 0; padding-left: 28px; }
 .codex-details .unity-scroll-view__content-container { padding-right: 12px; }
-.codex-details .unity-scroller--vertical { width: 8px; margin-left: 8px; background-color: transparent; }
+.codex-details .unity-scroller--vertical { width: 16px; min-width: 16px; min-height: 0; margin-left: 8px; flex-shrink: 0; background-color: transparent; }
+/* 覆盖 HUD 通用字段样式, 让滚动轨道撑满详情区. */
+#survivorHud .codex-details .unity-scroller__slider {
+    flex-grow: 1; flex-basis: 0; flex-direction: column;
+    min-width: 0; min-height: 0; margin: 0;
+}
+#survivorHud .codex-details .unity-base-slider__input {
+    flex-grow: 1; min-width: 0; min-height: 0; margin: 0; padding: 0;
+    border-width: 0; border-radius: 0; background-color: transparent;
+}
 .codex-details .unity-scroller__low-button, .codex-details .unity-scroller__high-button { display: none; }
-.codex-details .unity-base-slider__tracker { background-color: var(--codex-grid); border-radius: 4px; }
-.codex-details .unity-base-slider__dragger { width: 8px; min-height: 28px; border-width: 0; border-radius: 4px; background-color: var(--codex-muted); }
-.codex-details .unity-base-slider__dragger:hover { background-color: var(--codex-accent); }
+.codex-details .unity-base-slider__tracker {
+    top: 0; bottom: 0; left: 5px; width: 6px; height: auto; margin: 0;
+    border-width: 0; border-radius: 3px; background-color: var(--codex-grid);
+}
+.codex-details .unity-base-slider__dragger {
+    left: 4px; width: 8px; min-height: 36px; margin: 0;
+    border-width: 0; border-radius: 4px; background-color: var(--codex-muted);
+    transition-property: background-color; transition-duration: 0.12s;
+}
+.codex-details .unity-base-slider__dragger-border { display: none; }
+.codex-details .unity-scroller--vertical:hover .unity-base-slider__dragger,
+.codex-details .unity-scroller__slider:focus .unity-base-slider__dragger { background-color: var(--codex-accent); }
+.codex-details .unity-base-slider__dragger:active { background-color: var(--codex-text); }
 .codex-object-title { font-size: 32px; -unity-font-style: bold; color: var(--codex-gold); white-space: normal; margin: 8px 0 16px 0; }
 .codex-description { white-space: normal; margin-bottom: 24px; font-size: 18px; }
 .codex-section-title { font-size: 18px; color: var(--codex-accent); margin-bottom: 12px; }

@@ -1,18 +1,14 @@
 using UnityEngine;
-using UnityEngine.UIElements;
 
 namespace Sanmon.GameDevTools.GameUI
 {
     public sealed partial class View
     {
-        private Label _shortcutText;
-
-        private (KeyCode key, ShortcutModifier modifier, bool minimize)? _shortcutSettings; // 无关配置保存不重复更新帮助和按键提示.
+        private (KeyCode key, ShortcutModifier modifier, bool minimize)? _shortcutSettings; // 无关配置保存不重复更新帮助.
 
         // 所有显示订阅随窗口解除, 不延长旧窗口的生命周期.
-        private void InitializeLocalization(VisualElement root)
+        private void InitializeLocalization()
         {
-            _shortcutText = Require<Label>(root, "shortcutHint");
             Localization.e_onChanged += RefreshLanguage;
             _unbind.Add(() => Localization.e_onChanged -= RefreshLanguage);
             Config.e_onChanged += RefreshShortcutSettings;
@@ -22,7 +18,6 @@ namespace Sanmon.GameDevTools.GameUI
 
         private void RefreshLanguage()
         {
-            RefreshShortcutHint();
             _renderer.RefreshLanguage();
             _cheats.RefreshLanguage();
             _macros?.RefreshLanguage();
@@ -44,13 +39,10 @@ namespace Sanmon.GameDevTools.GameUI
             var refreshHelp = _shortcutSettings.HasValue;
 
             _shortcutSettings = snapshot;
-            RefreshShortcutHint();
             if (refreshHelp)
             {
                 _help.RefreshLanguage();
             }
         }
-
-        private void RefreshShortcutHint() => _text.SetText(_shortcutText, Localization.Format("ui.View.labels", ("p0", (object)ToolShortcut.DisplayName), ("p1", (object)Localization.Get(Config.MinimizeOnShortcut ? "options.shortcut.action.minimize" : "options.shortcut.action.close"))));
     }
 }

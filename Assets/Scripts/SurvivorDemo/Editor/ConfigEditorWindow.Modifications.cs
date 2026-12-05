@@ -19,13 +19,18 @@ namespace Sanmon.SurvivorDemo.Editor
         private void BuildSkillContent()
         {
             selectedSkill = Mathf.Clamp(selectedSkill, 0, document.catalog.skills.Length);
-            selectedModification = Mathf.Clamp(selectedModification, 0, Skills.MODIFICATION_COUNT);
+            selectedModification = Mathf.Clamp(selectedModification, 0, SelectedSkillDefinition.modifications.Length);
             var definition = SelectedSkillDefinition;
             Enum.TryParse(definition.id, out SkillKind kind);
             var path = SelectedSkillPath;
             if (selectedModification == 0)
             {
-                if (kind == SkillKind.Dash) _content.Add(new HelpBox("冲刺默认拥有, 不参与新技能随机池, 可以参与已有技能的改造三选一。", HelpBoxMessageType.Info));
+                if (kind == SkillKind.Dash)
+                {
+                    _content.Add(new HelpBox("游侠被动独立发放闪避改造三选一, 不消耗普通改造次数。下方 8 项改造的启用开关控制候选池。", HelpBoxMessageType.Info));
+                    AddText("被动名称", "catalog.dodgeGrowth.passiveName");
+                    AddNumber(_content, "每几级获得一次改造", "catalog.dodgeGrowth.levelInterval", true);
+                }
                 else AddToggle("加入技能随机池", path + ".enabled");
                 AddText("技能名称", path + ".displayName");
                 AddText("基础描述", path + ".description", true);
@@ -38,11 +43,14 @@ namespace Sanmon.SurvivorDemo.Editor
             else
             {
                 path += ".modifications.Array.data[" + (selectedModification - 1) + "]";
-                AddToggle("加入改造随机池", path + ".enabled");
+                AddToggle(kind == SkillKind.Dash ? "加入被动候选池" : "加入改造随机池", path + ".enabled");
                 AddText("改造 ID", path + ".id");
                 AddText("改造名称", path + ".displayName");
                 AddText("改造描述", path + ".additionalDescription", true);
-                _content.Add(new HelpBox("5 项改造相互独立, 每项只能获得一次。改造只从已拥有技能中随机三选一, 同一组候选优先展示不同技能。数值支持设定、增加和倍率, 多项改造按配置顺序叠加。改造 ID 用于保存后的效果匹配, 修改 ID 会视为新的改造。", HelpBoxMessageType.Info));
+                var help = kind == SkillKind.Dash
+                    ? "被动奖励从已启用且未获得的闪避改造中随机三选一。每项只能选择一次; 名称、数值和效果可在此配置。"
+                    : "5 项改造相互独立, 每项只能获得一次。从已拥有的战斗技能中随机三选一, 多项改造按配置顺序叠加。";
+                _content.Add(new HelpBox(help, HelpBoxMessageType.Info));
                 AddColor("覆盖特效颜色", path + ".effectColor", true);
                 DrawOverrides(path + ".overrides", kind);
                 DrawDebuffs(path + ".debuffOverrides", true);

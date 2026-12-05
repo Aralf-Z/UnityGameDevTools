@@ -125,10 +125,12 @@ namespace Sanmon.SurvivorDemo.Editor
             root.Add(_itemPicker);
             if (section != 0) return;
             var tiers = new Toolbar();
-            for (var i = 0; i <= Skills.MODIFICATION_COUNT; i++)
+            var isDodge = selectedSkill == document.catalog.skills.Length;
+            for (var i = 0; i <= SelectedSkillDefinition.modifications.Length; i++)
             {
                 var index = i;
-                tiers.Add(new ToolbarButton(() => { selectedModification = index; previewModificationMask = index == 0 ? 0 : 1 << (index - 1); BuildContent(); }) { text = i == 0 ? "基础技能" : "改造 " + i });
+                var label = i == 0 ? "基础" : (isDodge ? "特性 " : "改造 ") + i;
+                tiers.Add(new ToolbarButton(() => { selectedModification = index; previewModificationMask = index == 0 ? 0 : 1 << (index - 1); BuildContent(); }) { text = label });
             }
             root.Add(tiers);
         }

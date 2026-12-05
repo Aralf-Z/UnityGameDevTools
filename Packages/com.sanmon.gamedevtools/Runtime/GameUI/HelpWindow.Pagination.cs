@@ -28,6 +28,7 @@ namespace Sanmon.GameDevTools.GameUI
         {
             if (!IsOpen || _disposed || Time.frameCount < _layoutFrame) return;
 
+            RefreshLinkColor();
             var size = _viewport.contentRect.size;
 
             if (!Finite(size.x) || !Finite(size.y) || size.x <= 0 || size.y <= 0) return;
@@ -64,7 +65,7 @@ namespace Sanmon.GameDevTools.GameUI
 
             if (size.y < lineHeight + 2f)
             {
-                MixedText.SetText(_body, Localization.Get("ui.HelpWindow.Tick.2"));
+                _body.text = HelpLinks.Escape(Localization.Get("ui.HelpWindow.Tick.2"));
                 _pager.SetPage(0, 1);
                 SetLoading(false);
                 return;
@@ -78,12 +79,13 @@ namespace Sanmon.GameDevTools.GameUI
             var shortcut = ToolShortcut.DisplayName;
             var section = HelpContents.Get(_topic);
 
+            _pageLanguage = Localization.ActiveLanguage;
             _features.Clear();
             foreach (var feature in section.Features)
             {
                 var body = (feature.Body ?? string.Empty).Replace("{ToolKey}", shortcut);
 
-                _features.Add(new HelpFeature(feature.Title, body));
+                _features.Add(HelpLinks.Parse(feature.Title, body));
             }
         }
 
@@ -110,7 +112,7 @@ namespace Sanmon.GameDevTools.GameUI
 
             SetLoading(true);
             var steps = HelpPagination.BuildSteps(_features, priority, availableHeight,
-                (text, heightLimit, complete) => MixedText.MeasureHeightSteps(_body, text, size.x, heightLimit, widths, warmedGlyphs, complete),
+                (text, heightLimit, complete) => MixedText.MeasureHeightSteps(_body, HelpLinks.Escape(text), size.x, heightLimit, widths, warmedGlyphs, complete),
                 ShowPreview, pages => FinishMeasurements(key, pages));
 
             _pagination = steps.GetEnumerator();
@@ -140,9 +142,7 @@ namespace Sanmon.GameDevTools.GameUI
 
         private void ShowBody(HelpPage page)
         {
-            var text = page.Layout == null ? Icons.Resolve(page.Text) : page.Text;
-
-            MixedText.SetText(_body, text, MixedTextMode.Inline, page.Layout);
+            _body.text = HelpLinks.Format(page.Text, _features[page.FeatureIndex].Links, page.Offset, _linkColor);
         }
 
         private void FinishMeasurements(PageKey key, List<HelpPage> pages)
@@ -158,22 +158,32 @@ namespace Sanmon.GameDevTools.GameUI
 
         private void PresentPages(List<HelpPage> pages)
         {
-            var feature = _requestedFeature >= 0 ? _requestedFeature : SelectedFeature;
-            var offset = _requestedFeature < 0 && _pages.Count > 0 ? _pages[_pageIndex].Offset : 0;
-
-            _pageIndex = 0;
-            for (var index = 0; index < pages.Count; index++)
-            {
-                if (pages[index].FeatureIndex == feature && pages[index].Offset <= offset)
-                {
-                    _pageIndex = index;
-                }
-            }
-
+            _pageIndex = FindPage(pages, CurrentPosition());
             _requestedFeature = -1;
+            _requestedPosition = null;
             _pages = pages;
             SetLoading(false);
             ShowPage();
+        }
+
+        private int FindPage(List<HelpPage> pages, HelpPosition position)
+        {
+            var result = 0;
+            var translated = position.language != null && position.language != _pageLanguage;
+
+            for (var index = 0; index < pages.Count; index++)
+            {
+                var page = pages[index];
+
+                if (page.FeatureIndex != position.featureIndex) continue;
+
+                if (translated ? page.PartIndex <= position.partIndex : page.Offset <= position.offset)
+                {
+                    result = index;
+                }
+            }
+
+            return result;
         }
 
         private void SetLoading(bool loading)

@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Sanmon.SurvivorDemo
 {
     /// <summary>玩家与怪物的固定低面数造型；战斗和图鉴共用网格。</summary>
-    internal sealed class EnemyVisuals : IDisposable
+    internal sealed partial class EnemyVisuals : IDisposable
     {
         private const float PIECE_BASE_HEIGHT = 0.12f;
         internal static string FormName(EnemyDefinition enemy)
@@ -40,15 +40,7 @@ namespace Sanmon.SurvivorDemo
         public MeshRenderer CreatePlayer(Transform parent, int layer = 0)
         {
             var body = Create(parent, layer);
-            body.name = "Player / Masked Ranger";
-            if (!_meshes.TryGetValue(("Player", 0), out var mesh))
-            {
-                var form = new Form();
-                form.Player();
-                _meshes.Add(("Player", 0), mesh = form.Build("Player Ranger"));
-            }
-            body.GetComponent<MeshFilter>().sharedMesh = mesh;
-            body.sharedMaterial = MaterialFor(Palette.Player);
+            ApplyPlayer(body, CharacterKind.Ranger);
             body.transform.localScale = new Vector3(1, 2, 1);
             return body;
         }
@@ -146,7 +138,7 @@ namespace Sanmon.SurvivorDemo
             _materials.Clear();
         }
 
-        private sealed class Form
+        private sealed partial class Form
         {
             private readonly List<Vector3> _vertices = new();
             private readonly List<Color> _colors = new();
@@ -168,30 +160,6 @@ namespace Sanmon.SurvivorDemo
                     new[] { Vector2.one, Vector2.one * 0.96f }, sides, Plate);
                 Loft(new[] { Vector3.up * 0.105f, Vector3.up * PIECE_BASE_HEIGHT },
                     new[] { Vector2.one * 0.96f, Vector2.one * 0.91f }, sides, Mask);
-            }
-
-            public void Player()
-            {
-                // 短披风、浅色面罩和不对称护肩；脚底原点和单网格也供冲刺残影使用。
-                Loft(new[] { new Vector3(0, 0.27f, -0.14f), new Vector3(0, 0.51f, -0.11f), new Vector3(0, 0.67f, -0.04f) },
-                    new[] { new Vector2(0.41f, 0.16f), new Vector2(0.28f, 0.12f), new Vector2(0.23f, 0.10f) }, 7, Dark, true);
-                Blob(new Vector3(0, 0.49f, 0), new Vector3(0.48f, 0.40f, 0.34f), Shell);
-                Blob(new Vector3(0, 0.78f, 0.03f), new Vector3(0.55f, 0.36f, 0.43f), Bone);
-                Blob(new Vector3(0, 0.78f, 0.24f), new Vector3(0.43f, 0.15f, 0.065f), Mask);
-                var visor = Palette.Alpha(Palette.Player, 0);
-                Triangle(new Vector3(-0.17f, 0.80f, 0.283f), new Vector3(-0.13f, 0.755f, 0.283f), new Vector3(0.17f, 0.80f, 0.283f), visor);
-                Triangle(new Vector3(-0.13f, 0.755f, 0.283f), new Vector3(0.13f, 0.755f, 0.283f), new Vector3(0.17f, 0.80f, 0.283f), visor);
-                Blob(new Vector3(0, 0.64f, 0.02f), new Vector3(0.57f, 0.11f, 0.38f), Shell);
-                Horn(new Vector3(-0.14f, 0.65f, -0.12f), new Vector3(-0.46f, 0.47f, -0.45f), 0.095f, Bone);
-                Gem(new Vector3(0, 0.49f, 0.19f), new Vector3(0.105f, 0.12f, 0.07f), Eye);
-                for (var side = -1; side <= 1; side += 2)
-                {
-                    Limb(new Vector3(side * 0.14f, 0.31f, 0), new Vector3(side * 0.17f, 0.07f, 0.025f), 0.085f, Dark);
-                    Blob(new Vector3(side * 0.17f, 0.06f, 0.10f), new Vector3(0.20f, 0.12f, 0.29f), Plate);
-                    Limb(new Vector3(side * 0.27f, 0.59f, 0), new Vector3(side * 0.33f, 0.36f, 0.08f), 0.085f, Shell);
-                }
-                Blob(new Vector3(-0.29f, 0.61f, 0), new Vector3(0.26f, 0.16f, 0.30f), Bone);
-                Horn(new Vector3(0.34f, 0.37f, 0.11f), new Vector3(0.39f, 0.11f, 0.34f), 0.065f, Bone);
             }
 
             public void Projectile(EnemySkillVisuals.Appearance style)

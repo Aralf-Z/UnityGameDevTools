@@ -128,7 +128,6 @@ namespace Sanmon.GameDevTools.GameUI
             _togTimestamps = View.Require<Toggle>(root, "consoleTimestampsToggle");
             _btnNewLogs = View.Require<Button>(root, "consoleNewLogs");
             _text.Track(_title);
-            _text.Track(View.Require<Label>(root, "consoleInputHint"));
             var itemTemplate = Factory.RequireTemplate("ListItem");
 
             _viewport = new ConsoleViewport(_output, _buffer, itemTemplate, SelectLog);

@@ -178,8 +178,11 @@ namespace Sanmon.GameDevTools.GameUI
                     iconBudget--;
                 }
 
-                item.button.EnableInClassList("text-only", _size.value == 0 || item.icon.sprite == null);
-                item.icon.EnableInClassList("is-hidden", _size.value == 0 || item.icon.sprite == null);
+                var textOnly = _size.value == 0 || item.icon.sprite == null;
+
+                item.button.EnableInClassList("text-only", textOnly);
+                item.icon.EnableInClassList("is-hidden", textOnly);
+                _text.SetWrapping(item.name, textOnly);
             }
 
             _text.Tick();
@@ -255,7 +258,7 @@ namespace Sanmon.GameDevTools.GameUI
             var item = new Item
             { root = root, button = View.Require<Button>(root, "presetButton"), icon = View.Require<Image>(root, "presetIcon"), name = View.Require<Label>(root, "presetName") };
 
-            _text.Track(item.name, 6);
+            _text.Track(item.name);
             Action click = () =>
             {
                 if (item.define != null)

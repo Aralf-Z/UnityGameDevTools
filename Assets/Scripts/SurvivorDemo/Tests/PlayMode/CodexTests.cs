@@ -128,7 +128,7 @@ namespace Sanmon.SurvivorDemo.Tests
             _arena.Stats.BaseDamage = 999;
             var before = JsonConvert.SerializeObject(_arena.SkillCatalog);
             var entries = CodexCatalog.Build(_arena, CodexCategory.Skill);
-            Assert.That(entries.Count, Is.EqualTo(Skills.SKILL_COUNT));
+            Assert.That(entries.Count, Is.EqualTo(Skills.COMBAT_SKILL_COUNT));
             Assert.That(entries[0].skillStats.damageMultiplier, Is.EqualTo(_arena.SkillCatalog.Resolve(SkillKind.Bolt, 0).damageMultiplier));
             Assert.That(JsonConvert.SerializeObject(_arena.SkillCatalog), Is.EqualTo(before));
             _arena.OpenCodex();

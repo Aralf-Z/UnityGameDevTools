@@ -17,7 +17,10 @@
                 <ui:VisualElement class="help-columns">
                     <ui:ScrollView name="helpNavigation" class="help-navigation" mode="Vertical" horizontal-scroller-visibility="Hidden" />
                     <ui:VisualElement class="help-content">
-                        <ui:Label name="helpAreaTitle" class="help-area-title" />
+                        <ui:VisualElement class="help-content-toolbar">
+                            <ui:Label name="helpAreaTitle" class="help-area-title" />
+                            <ui:Button name="helpBack" text="@loc:icon.pagePrevious" tooltip="@loc:ui.HelpWindow.back.tooltip" class="icon-button help-back is-hidden" />
+                        </ui:VisualElement>
                         <ui:Label name="helpFeatureTitle" class="help-feature-title" />
                         <ui:VisualElement name="helpBodyViewport" class="help-body-viewport">
                             <ui:Label name="helpBody" enable-rich-text="false" focusable="true" class="help-body" />
