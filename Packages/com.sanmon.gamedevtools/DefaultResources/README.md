@@ -130,7 +130,7 @@ DefaultResources/
 | 当前内容标题 | `GameDevToolCheat#commandDescription`、`CommandDetails#hoverDetailName`、`HelpWindow#helpAreaTitle`、`#helpFeatureTitle` | 当前命令 16 单行省略，详情名称 15 加粗并按可用高度换行或省略。帮助路径 13 单行省略，功能标题 18 可换行，赛璐璐功能标题加粗 |
 | 字段标签 | 风格、字体、语言、开关键、快捷设置标签，宏名称和描述、动态参数、容量、复选框与滑条标签 | 公共字号 15。设置行标签单行省略，作弊器预览日志行数标签用 12 |
 | 正文和候选 | `HelpWindow#helpBody`、`CommandDetails#hoverDetailBody`、`GameDevToolMacro#macroHelpDescription`、补全列表中的 `ListItem#itemText` | 正文 15，实测换行，帮助正文可选可复制。补全候选单行实测省略，选择时保持文字可读 |
-| 说明与占位 | 参数说明、宏网格说明、选项页界面分区的 `.settings-section-hint`；搜索框的 `.search-placeholder`（`SearchField`） | 普通说明 13，界面分区说明 12 并可换行。命令、预设搜索占位 12，宏搜索占位 15，均为单行 |
+| 说明与占位 | 参数说明、宏网格说明；搜索框的 `.search-placeholder`（`SearchField`） | 普通说明 13。命令、预设搜索占位 12，宏搜索占位 15，均为单行 |
 | 状态、空态与诊断 | `#cheatStatus`、`#macroGridStatus`、`#macroEditorStatus`、`.help-pagination-status`；`#presetEmpty`、`.search-history-empty`、`#macroDiagnostics` 与宏初始化错误 | 辅助状态通常可换行，宏编辑状态右对齐。帮助分页进度在分页区居中。历史空态单行实测省略，诊断保留换行与警告、错误语义色 |
 | 计数与读数 | `#consoleTitle`、`#commandCount`、`#pageInfo`、`#consoleLogMetadata`、`.console-log-count`；FPS/AVG/LOW、对应三项数值和 `#floatingFrameTimeScale` | 日志和命令计数 15 加粗。页码 12 居中，日志元数据 12 可换行。监控标签与数值 12，标签左对齐、数值右对齐，曲线刻度 10 |
 | 代码 | 宏编辑器 `#macroHighlight`（`MacroHighlight`）、`#macroLineNumbers` 和示例 `#macroHelpExample` | 公共字号 15。编辑正文保留空格与显式换行，行号右对齐并逐行对应，示例允许自动换行。语法高亮以颜色区分 |

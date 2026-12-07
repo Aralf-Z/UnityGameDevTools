@@ -100,7 +100,7 @@
     color: var(--dev-text);
 }
 
-.muted, .help-area-title, .help-page-info, .settings-section-hint {
+.muted, .help-area-title, .help-page-info {
     color: var(--dev-muted);
 }
 

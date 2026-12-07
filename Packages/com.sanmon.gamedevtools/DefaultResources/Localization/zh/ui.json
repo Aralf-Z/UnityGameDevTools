@@ -189,7 +189,6 @@
     { "key": "ui.Macro.macroColor5.text", "value": "正文白" },
     { "key": "ui.Macro.resetMacroColor.text", "value": "恢复默认颜色" },
     { "key": "ui.Options.interfaceSettingsTitle.text", "value": "{ui.interface}" },
-    { "key": "ui.Options.label4.text", "value": "即时生效." },
     { "key": "ui.Options.label5.text", "value": "{ui.style}" },
     { "key": "ui.Options.uiStyleName.text", "value": "默认" },
     { "key": "ui.Options.label9.text", "value": "{ui.font}" },

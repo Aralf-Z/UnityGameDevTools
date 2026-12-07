@@ -9,7 +9,6 @@
                         <ui:Label name="interfaceSettingsTitle" text="@loc:ui.Options.interfaceSettingsTitle.text" class="settings-section-title" />
                         <ui:Button name="helpInterfaceSettings" text="@loc:icon.help" class="icon-button help-button" />
                     </ui:VisualElement>
-                    <ui:Label text="@loc:ui.Options.label4.text" class="settings-section-hint" />
                     <ui:VisualElement class="settings-section-rows">
                         <ui:VisualElement class="setting-row unity-base-field ui-style-option">
                             <ui:Label text="@loc:ui.Options.label5.text" class="unity-base-field__label" />
