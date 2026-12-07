@@ -1029,10 +1029,6 @@ Button.search-history-entry:active:enabled {
     background-color: var(--dev-opacity-background);
 }
 
-#helpHeader {
-    background-image: none;
-}
-
 .help-navigation {
     --help-hover-background: var(--icon-button-hover-background);
     --help-selected-background: var(--icon-button-selected-background);

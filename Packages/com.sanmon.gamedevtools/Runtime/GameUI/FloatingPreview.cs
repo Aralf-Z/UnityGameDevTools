@@ -14,6 +14,8 @@ namespace Sanmon.GameDevTools.GameUI
 
         private static readonly CustomStyleProperty<Color> FLOATING_BACKGROUND = new("--floating-log-background");
 
+        private static readonly Color DEFAULT_BACKGROUND_COLOR = new(.13f, .15f, .19f, 1f);
+
         public event Action<bool> e_onSettingsVisibilityChanged;
 
         internal event Action e_onShortcutLayoutChanged;
@@ -58,7 +60,7 @@ namespace Sanmon.GameDevTools.GameUI
 
         private bool _visible; // 仅最小化且工具打开时显示.
 
-        private Color _backgroundColor = new(.13f, .15f, .19f, 1f);
+        private Color _backgroundColor = DEFAULT_BACKGROUND_COLOR;
 
         private int _paletteVersion = -1;
 
@@ -329,10 +331,9 @@ namespace Sanmon.GameDevTools.GameUI
 
         private void ReadThemePalette()
         {
-            if (_preview.customStyle.TryGetValue(FLOATING_BACKGROUND, out var color))
-            {
-                _backgroundColor = color;
-            }
+            _backgroundColor = _preview.customStyle.TryGetValue(FLOATING_BACKGROUND, out var color)
+                ? color
+                : DEFAULT_BACKGROUND_COLOR;
 
             ApplyBackground();
             ApplyLayout();

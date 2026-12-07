@@ -115,7 +115,7 @@ Button.help-button {
     min-width: 0;
     min-height: 0;
     flex-shrink: 1;
-    padding: 16px;
+    padding: 0;
     --dev-opacity-background: var(--dev-surface);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
@@ -136,21 +136,12 @@ Button.help-button {
     overflow: hidden;
 }
 
-.dialog-header {
-    flex-direction: row;
-    align-items: center;
-    flex-shrink: 0;
-    min-width: 0;
-    min-height: 32px;
-    margin-bottom: 12px;
-    padding-bottom: 8px;
-    border-bottom-width: 1px;
-    --dev-opacity-border-bottom: var(--dev-border);
-    --dev-opacity-border-bottom-set: 1;
-    border-bottom-color: var(--dev-opacity-border-bottom);
+.help-dialog > .theme-dialog-surface {
+    padding: 0;
 }
 
 .help-columns {
+    padding: 16px;
     flex-grow: 1;
     flex-basis: 0;
     min-width: 0;
@@ -239,7 +230,7 @@ Button.help-tree-entry {
     min-width: 0;
     min-height: 28px;
     flex-shrink: 0;
-    margin: 2px 0;
+    margin: 2px 0 2px 16px;
     padding: 4px 6px;
     white-space: nowrap;
     overflow: hidden;
@@ -426,7 +417,7 @@ Button.help-tree-entry.selected {
     margin-left: 4px;
 }
 
-.dev-desktop .help-heading > Button.window-control-button, .dev-desktop .dialog-header > Button.window-control-button, .dev-desktop .floating-settings-content .toolbar > Button.window-control-button {
+.dev-desktop .help-heading > Button.window-control-button {
     margin-left: 8px;
 }
 
@@ -2731,6 +2722,8 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
 }
 
 .options-page {
+    padding-top: 0;
+    padding-bottom: 0;
     flex-basis: 0;
     min-width: 0;
     min-height: 0;
@@ -2760,6 +2753,8 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
 }
 
 .settings-content {
+    padding-top: 14px;
+    padding-bottom: 14px;
     width: 100%;
     max-width: 100%;
     min-width: 0;
@@ -3229,7 +3224,7 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
     left: 0;
     top: 0;
     width: 320px;
-    padding: 10px;
+    padding: 0;
     --dev-opacity-background: var(--dev-surface);
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);
@@ -3252,6 +3247,10 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
 
 .floating-settings > TemplateContainer, .floating-settings-content, .floating-settings-form {
     flex-shrink: 0;
+}
+
+.floating-settings-form {
+    padding: 10px;
 }
 
 .floating-settings .setting-row {

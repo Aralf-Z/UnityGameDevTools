@@ -502,33 +502,8 @@
     margin: 12px;
 }
 
-#windowHeader {
+.dev-desktop .header {
     background-image: none;
-}
-
-.dev-desktop .dialog-header {
-    background-image: none;
-}
-
-.dev-desktop .dialog-heading {
-    flex-grow: 0;
-    flex-basis: auto;
-    flex-shrink: 1;
-    min-width: 0;
-    margin-right: 8px;
-    padding-right: 4px;
-    overflow: hidden;
-}
-
-.dev-desktop .dialog-title {
-    margin: 0;
-    white-space: nowrap;
-    overflow: visible;
-    text-overflow: clip;
-}
-
-.dialog-header > .window-header-pattern {
-    flex-shrink: 1;
 }
 
 .help-pagination-status {
@@ -575,8 +550,16 @@
     padding: 4px 8px;
 }
 
-.help-navigation .help-tree-branch > .unity-foldout__toggle:hover, .help-navigation .help-tree-branch > .unity-foldout__toggle:focus, .help-navigation Button.help-tree-entry:hover, .help-navigation Button.help-tree-entry:focus {
+.help-navigation .help-tree-branch > .unity-foldout__toggle:hover, .help-navigation Button.help-tree-entry:hover, .help-navigation Button.help-tree-entry:focus {
     --dev-opacity-background: var(--help-hover-background);
+}
+
+.help-navigation .help-tree-branch > .unity-foldout__toggle:focus {
+    --dev-opacity-background: var(--help-selected-background);
+}
+
+.help-navigation .help-tree-branch > .unity-foldout__toggle:focus .unity-foldout__text {
+    color: var(--help-selected-text);
 }
 
 .help-navigation Button.help-tree-entry.selected {

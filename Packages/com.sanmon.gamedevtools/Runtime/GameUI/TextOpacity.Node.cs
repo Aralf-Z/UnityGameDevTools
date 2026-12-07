@@ -14,12 +14,20 @@ namespace Sanmon.GameDevTools.GameUI
 
             private static readonly CustomStyleProperty<Color> CURSOR_COLOR = new("--unity-cursor-color");
 
+            private static readonly (Color selection, Color cursor) DEFAULT_TEXT_COLORS = GetDefaultTextColors();
+
             private static readonly string[] _channels =
             { "background", "border-top", "border-right", "border-bottom", "border-left", "image-tint" };
 
             private static readonly CustomStyleProperty<Color>[] _colors = CreateColors(); // 保留 USS 变量解析及伪状态颜色.
 
             private static readonly CustomStyleProperty<float>[] _specified = CreateFlags();
+
+            private static (Color selection, Color cursor) GetDefaultTextColors()
+            {
+                var selection = new TextElement().selection;
+                return (selection.selectionColor, selection.cursorColor);
+            }
 
             internal readonly VisualElement element;
 
@@ -47,10 +55,6 @@ namespace Sanmon.GameDevTools.GameUI
 
             private readonly IVisualElementScheduledItem _resolve; // 附加后仅补一次初始样式解析.
 
-            private Color _selectionFallback;
-
-            private Color _cursorFallback;
-
             private Color _selectionColor;
 
             private Color _cursorColor;
@@ -61,6 +65,8 @@ namespace Sanmon.GameDevTools.GameUI
             private float _branchOpacity = 1f;
 
             private float _textAlpha = 1f; // 本节点之后实际继承的文字层 alpha.
+
+            private int _appearanceVersion;
 
             private bool _resolved; // 避免未解析的基础颜色覆盖正常样式.
 
@@ -167,15 +173,9 @@ namespace Sanmon.GameDevTools.GameUI
                 _resolve.Pause();
                 element.UnregisterCallback<CustomStyleResolvedEvent>(OnStyle);
                 element.UnregisterCallback<DetachFromPanelEvent>(OnDetach);
-                var style = element.style;
 
-                style.opacity = _originalOpacity;
-                style.backgroundColor = _original[0];
-                style.borderTopColor = _original[1];
-                style.borderRightColor = _original[2];
-                style.borderBottomColor = _original[3];
-                style.borderLeftColor = _original[4];
-                style.unityBackgroundImageTintColor = _original[5];
+                element.style.opacity = _originalOpacity;
+                RestoreSurfaceColors();
                 if (_imgElement != null)
                 {
                     _imgElement.tintColor = _imageTint;
@@ -212,30 +212,18 @@ namespace Sanmon.GameDevTools.GameUI
             {
                 if (_disposed || _suspended || element.panel == null) return;
 
-                if (!_resolved)
+                var appearanceVersion = Factory.AppearanceVersion;
+                if (!_resolved || _appearanceVersion != appearanceVersion)
                 {
-                    var style = element.resolvedStyle;
-
-                    _fallback[0] = style.backgroundColor;
-                    _fallback[1] = style.borderTopColor;
-                    _fallback[2] = style.borderRightColor;
-                    _fallback[3] = style.borderBottomColor;
-                    _fallback[4] = style.borderLeftColor;
-                    _fallback[5] = style.unityBackgroundImageTintColor;
-                    _selectionFallback = _selection?.selectionColor ?? Color.clear;
-                    _cursorFallback = _selection?.cursorColor ?? Color.clear;
-                    _resolved = true;
+                    ResolveSurfaceFallbacks();
+                    _appearanceVersion = appearanceVersion;
                 }
 
+                _resolved = true;
+                ResolveTextColors();
                 var custom = element.customStyle;
                 var previous = _localOpacity;
 
-                _selectionColor = custom.TryGetValue(SELECTION_COLOR, out var selection)
-                    ? selection
-                    : _selectionFallback;
-                _cursorColor = custom.TryGetValue(CURSOR_COLOR, out var cursor)
-                    ? cursor
-                    : _cursorFallback;
                 _localOpacity = custom.TryGetValue(LOCAL_OPACITY, out var opacity)
                     ? Mathf.Clamp01(opacity)
                     : 1f;
@@ -254,6 +242,62 @@ namespace Sanmon.GameDevTools.GameUI
                 {
                     Apply();
                 }
+            }
+
+            private void ResolveTextColors()
+            {
+                if (_selection == null) return;
+
+                // 原生输入框也从输入容器和字段读取颜色, 实际绘制由内部 TextElement 完成.
+                var input = element.hierarchy.parent;
+                while (input != null && !input.ClassListContains(TextField.inputUssClassName))
+                {
+                    input = input.hierarchy.parent;
+                }
+
+                _selectionColor = ReadTextColor(SELECTION_COLOR, input, DEFAULT_TEXT_COLORS.selection);
+                _cursorColor = ReadTextColor(CURSOR_COLOR, input, DEFAULT_TEXT_COLORS.cursor);
+            }
+
+            private Color ReadTextColor(CustomStyleProperty<Color> property, VisualElement input, Color fallback)
+            {
+                if (element.customStyle.TryGetValue(property, out var color)) return color;
+
+                if (input != null && input.customStyle.TryGetValue(property, out color)) return color;
+
+                if (input?.hierarchy.parent?.customStyle.TryGetValue(property, out color) == true) return color;
+
+                return fallback;
+            }
+
+            private void ResolveSurfaceFallbacks()
+            {
+                // 切换风格后先移除上次透明度计算写入的颜色, 让当前 USS 参与解析.
+                if (_resolved)
+                {
+                    RestoreSurfaceColors();
+                }
+
+                var style = element.resolvedStyle;
+
+                _fallback[0] = style.backgroundColor;
+                _fallback[1] = style.borderTopColor;
+                _fallback[2] = style.borderRightColor;
+                _fallback[3] = style.borderBottomColor;
+                _fallback[4] = style.borderLeftColor;
+                _fallback[5] = style.unityBackgroundImageTintColor;
+            }
+
+            private void RestoreSurfaceColors()
+            {
+                var style = element.style;
+
+                style.backgroundColor = _original[0];
+                style.borderTopColor = _original[1];
+                style.borderRightColor = _original[2];
+                style.borderBottomColor = _original[3];
+                style.borderLeftColor = _original[4];
+                style.unityBackgroundImageTintColor = _original[5];
             }
 
             private void OnStyle(CustomStyleResolvedEvent evt) => Resolve();

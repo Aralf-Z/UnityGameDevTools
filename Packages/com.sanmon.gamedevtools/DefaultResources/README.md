@@ -43,11 +43,38 @@ DefaultResources/
 | 各风格的 `GameDevToolUIStyles.uss`、`UITextures.uss` | 配色、圆角和可选装饰；主样式表导入同目录的纹理配置 |
 
 - UXML 统一放在 `UIStyle/Shared/`，引用 `GameDevToolLayout.uss` 和 `Controls.uss`。运行时依次使用公共 TSS、布局 USS、当前风格 USS 和控件 USS。`Factory.NormalizeThemeSheets` 管理主题挂载，`Factory.InstantiateTemplate` 接入本地化和挂载生命周期。
+- 主窗口 `#windowHeader`、帮助窗口 `#helpHeader` 和浮标设置 `#floatingSettingsHeader` 共用 `.header`、`.title`、`.window-heading`、`.window-header-pattern` 与 `.window-controls`。主题在同一套规则中配置标题栏底色、分隔线、标题字色和纹理。标题栏贴齐各自窗框内沿，帮助与浮标设置的正文内边距分别设在 `.help-columns` 和 `.floating-settings-form`。
 - UXML `name` 使用 camelCase，`class` 使用 kebab-case。`dev` 对应 `Sanmon.GameDevTools.GameUI`。必需节点由 `View.Require` 查询，改名时同步 C#、USS 选择器和嵌套模板。用 `is-hidden` 切换可见性，复用列表项时重新绑定选中、置顶等状态。
 - 新风格在 `Style.asset` 的 `uiStyles` 中登记 `name` 和相对资源根目录的 `path`，例如 `UIStyle/Cyberpunk`。`RequestUIStyle` 接收路径，实际生效值见 `Factory.ActiveUIStyle`。有效的保存值优先，其次按 `uiStyles` 的登记顺序加载可用风格。公共控件尺寸、命中区、布局、分页与交互逻辑由共享模板和代码维护。使用 Unity 2022.3 支持的 USS 属性。
 - 工具面板以 1920 × 1080 为基准，使用 `ScaleWithScreenSize`、`Expand`，`scale` 为 1。整体缩放系数为 `min(渲染宽 / 1920, 渲染高 / 1080)`，取游戏实际渲染区域。USS 尺寸与纹理显示尺寸均为面板单位，PNG 规格用源图像素。24 × 24 的逻辑图标框在 1080p 约为 24 × 24 渲染像素，在 4K 约为 48 × 48。
 - 透明度使用 `--dev-opacity-*` 表达表面、边框、图片和文字的透明度。普通文字沿用 0.6 下限，浮标日志另有背景与文字设置。原生菜单由 `Factory.PrepareMenu` 同步当前风格、字体、图标和透明度。
 - 控制台筛选工具栏独占整行。`#consoleColumns` 仅包含日志框、堆栈侧栏和开合箭头，堆栈打开时上下边缘与日志框对齐；窄窗口的堆栈仅覆盖日志区域。命令输入下移至底行，缩短后在右侧留出字号滑条，两者均不随堆栈开合缩窄。底行不显示补全、执行和历史操作提示。
+
+### 背景配色分组
+
+| 分组 | 共用范围 |
+| --- | --- |
+| 窗体外层 | 主窗底板和分区之间露出的区域。标题栏和底栏的覆写方式见下文 |
+| 内容面 | 设置卡片、详情面板、浮标设置、菜单、历史浮层以及常态按钮和下拉按钮 |
+| 输入与槽位 | 文本输入、列表、滚动槽和控件凹槽 |
+| 日志与编辑区 | 控制台、堆栈、宏编辑区和日志预览。日志与输入可共用底色，浅色主题也可为日志与代码设独立的深色底板 |
+| 交互与强调 | 普通控件按悬停、选中或勾选、按下复用反馈色。主要操作、计数和禁用按各自语义配置 |
+
+同一组在一个主题内复用底色变量，各主题自行选择色值。主题验收同时检查背景层次和文字可读性。
+
+#### 底板、标题栏与底栏
+
+| 部位 | 主题覆写入口 | 赛博朋克 | 赛璐璐 |
+| --- | --- | --- | --- |
+| 主窗底板 | 在当前主题的 `GameDevToolUIStyles.uss` 中调整窗口表面实际引用的变量。共享默认入口为 `--dev-background`，主题可在 `.theme-window-surface` 指定底色 | 窗体深底 `#0D0E17` | `--cel-frame` 暖灰 `#C7B9A2` |
+| 内容底板 | 设置卡片、详情面板等复用内容面色。要单独改某个分区，就覆写它在主题中的选择器，例如 `.settings-section` | `--dev-surface` 深紫灰 `#1C141D` | `--cel-surface` 浅暖灰 `#DDD4C4` |
+| 标题栏 | 由主题的 `.header` 设置底色，主窗口、帮助窗口和浮标设置共用这一条规则 | 透明填充，露出窗体深底 | `--cel-header-background` 金黄 `#F1C40F` |
+| 浮标设置内底与浮标 | 分别由主题的 `.floating-settings` 和 `.floating-tool` 设置底色 | 浮标设置用内容面色，浮标单独设色 | 两处共用标题栏底色 `--cel-header-background` |
+| 底栏 | 由主题的 `.footer` 设置底色，赛璐璐使用 `.footer.muted` | 透明填充，露出窗体深底 | `--cel-footer-background` 蓝色 `#4EA8DE` |
+
+标题栏与底栏可以各自设色，也可以共用窗体底色。覆写单处底色时，把修改落在该部位使用的变量或选择器上。主题中新增背景规则时，沿用 `--dev-opacity-background`、`--dev-opacity-background-set` 与 `background-color` 的写法，使底色随面板透明度调整。
+
+赛璐璐浮标的常态与停靠外框、内部分隔线和 DEV 文字共用标题栏墨色 `--cel-ink`。悬停时外框使用主题焦点色 `--cel-focus`。
 
 ## 控件规范
 
@@ -99,7 +126,7 @@ DefaultResources/
 
 | 类别 | 具体对象 | 字号与排版 |
 | --- | --- | --- |
-| 窗口与区块标题 | `GameDevTool#windowTitle`，选项页五个 `.settings-section-title`，控制台堆栈、宏库、宏语法、浮标设置、帮助窗和悬停详情标题 | 主标题 18 加粗，紧凑窗口 13，赛璐璐常规窗口为 20。选项区块标题 18 加粗，其余区块标题 15 加粗。普通标题单行，`#macroHelpTitle` 允许换行 |
+| 窗口与区块标题 | `GameDevTool#windowTitle`、`HelpWindow#helpHeader .title`、`FloatingSettings#floatingSettingsHeader .title`，选项页五个 `.settings-section-title`，控制台堆栈、宏库、宏语法、浮标设置和悬停详情标题 | 窗口标题默认 18 加粗，紧凑主窗口 13，赛璐璐常规标题为 22。三处标题共用主题字色和字重。选项区块标题 18 加粗，其余区块标题 15 加粗。普通标题单行，`#macroHelpTitle` 允许换行 |
 | 当前内容标题 | `GameDevToolCheat#commandDescription`、`CommandDetails#hoverDetailName`、`HelpWindow#helpAreaTitle`、`#helpFeatureTitle` | 当前命令 16 单行省略，详情名称 15 加粗并按可用高度换行或省略。帮助路径 13 单行省略，功能标题 18 可换行，赛璐璐功能标题加粗 |
 | 字段标签 | 风格、字体、语言、开关键、快捷设置标签，宏名称和描述、动态参数、容量、复选框与滑条标签 | 公共字号 15。设置行标签单行省略，作弊器预览日志行数标签用 12 |
 | 正文和候选 | `HelpWindow#helpBody`、`CommandDetails#hoverDetailBody`、`GameDevToolMacro#macroHelpDescription`、补全列表中的 `ListItem#itemText` | 正文 15，实测换行，帮助正文可选可复制。补全候选单行实测省略，选择时保持文字可读 |
@@ -114,7 +141,8 @@ DefaultResources/
 
 | 分组 | 成员 | 共享属性 |
 | --- | --- | --- |
-| 标题强调组 | 主窗口与设置标题、宏库和帮助窗等区块标题、悬停详情名称、命令与日志计数 | 共用标题层级和强调字重，各保留字号和可换行规则 |
+| 窗口标题组 | 主窗口、帮助窗口与浮标设置标题 | 共用 `.title` 的主题字色、字重和字号，紧凑主窗口按公共规则缩小 |
+| 区块标题强调组 | 设置、宏库、悬停详情、命令与日志计数 | 共用标题层级和强调字重，各保留字号和可换行规则 |
 | 弱提示组 | 帮助路径、参数说明、选项页界面分区说明、历史空态、分页读数、页脚 | 使用弱化色，字号与单行或多行规则随对象 |
 | 正文排版组 | 帮助正文、悬停详情正文、宏语法说明和快捷槽覆盖提示 | 共享当前字体与有界区域的实测换行。可选正文保留文本选区 |
 | 日志组 | 控制台日志、堆栈、日志元数据和两处日志预览 | 共享日志语义色和文本可读性规则。字号调节只作用于控制台日志和堆栈正文 |
@@ -188,5 +216,6 @@ DefaultResources/
 ## 修改后检查
 
 - 用当前生效的风格、字体和语言检查四页、浮标及弹层。覆盖主题切换、键盘焦点、禁用与选中态，以及列表复用和分页。
+- 在各主题下对照主窗口、帮助窗口和浮标设置的标题栏，检查底色、分隔线、文字和纹理一致，并确认标题栏按钮与窗口拖动区域可用。
 - 用中英文和长文案检查换行、省略、图文对齐及菜单命中。用 720p、1080p、1440p、4K 和非 16:9 的游戏渲染区域抽查缩放。
 - 替换图片后检查透明安全区、平铺接缝、九宫格角部和缺图回退。变更资源分发时检查 Player 引用，确保依赖来自项目资源副本。

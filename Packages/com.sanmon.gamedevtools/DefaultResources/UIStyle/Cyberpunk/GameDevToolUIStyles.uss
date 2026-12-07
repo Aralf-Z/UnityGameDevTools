@@ -713,10 +713,6 @@ Button:disabled {
     padding: 0;
 }
 
-.dialog-header {
-    --dev-opacity-border-bottom: var(--cp-red);
-}
-
 .help-navigation {
     --help-hover-background: var(--icon-button-hover-background);
     --help-selected-background: var(--icon-button-selected-background);
@@ -863,10 +859,6 @@ Button.search-history-entry:active:enabled {
     background-color: var(--dev-opacity-background);
     border-width: 0;
     padding: 0;
-}
-
-.theme-dialog-surface {
-    padding: 16px;
 }
 
 Button.floating-settings-button:hover:enabled {
