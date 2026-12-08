@@ -80,6 +80,9 @@ namespace Sanmon.GameDevTools
         /// <summary> 选择器仅显示标准键帽下侧的基础字符, 字母和功能键保留键名. </summary>
         public static string GetKeyOptionName(KeyCode key) => GetKeyName(key);
 
+        /// <summary> 宏快捷键仅接受单键, 按住任意修饰键时不触发. </summary>
+        internal static bool WasPressed(KeyCode key) => Input.GetKeyDown(key) && !Input.GetKey(KeyCode.LeftControl) && !Input.GetKey(KeyCode.RightControl) && !Input.GetKey(KeyCode.LeftAlt) && !Input.GetKey(KeyCode.RightAlt) && !Input.GetKey(KeyCode.LeftShift) && !Input.GetKey(KeyCode.RightShift) && !Input.GetKey(KeyCode.LeftCommand) && !Input.GetKey(KeyCode.RightCommand);
+
         private static IReadOnlyList<KeyCode> CreateKeys()
         {
             var keys = new List<KeyCode>();

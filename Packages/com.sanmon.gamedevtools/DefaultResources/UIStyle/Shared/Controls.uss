@@ -271,33 +271,6 @@
     margin-bottom: 0;
 }
 
-.floating-settings .setting-row.floating-shortcut-setting {
-    flex-direction: row;
-    align-items: center;
-}
-
-.floating-settings .floating-shortcut-setting > .unity-base-field__label {
-    flex-grow: 1;
-    flex-shrink: 0;
-    min-width: 0;
-    margin: 0;
-    padding: 0;
-}
-
-.floating-settings .floating-shortcut-setting > .macro-shortcut-actions {
-    flex-wrap: nowrap;
-    flex-shrink: 0;
-}
-
-.dev-desktop .floating-settings .macro-shortcut-actions > Button {
-    height: 20px;
-    min-height: 20px;
-    max-height: 20px;
-    padding: 0 4px;
-    font-size: 12px;
-    margin: 0 0 0 4px;
-}
-
 .dev-desktop .macro-shortcut-actions > Button:disabled {
     color: var(--dev-muted);
     --dev-opacity-background: var(--dev-input);
@@ -1165,6 +1138,10 @@ Button.floating-settings-button.icon-control {
     min-height: 30px;
     flex-shrink: 0;
     min-width: 0;
+}
+
+.dev-desktop Button.search-history-entry:disabled {
+    color: var(--dev-muted);
 }
 
 .dev-desktop .history-dropdown-row > Button.search-history-entry {

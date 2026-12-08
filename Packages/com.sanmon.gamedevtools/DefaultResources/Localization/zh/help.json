@@ -81,7 +81,7 @@
     { "key": "help.CheatMacros.feature1.title", "value": "宏列表操作" },
     { "key": "help.CheatMacros.feature1.body", "value": "列表展示内置宏和已保存的自定义宏。搜索匹配名称、描述和完整正文，忽略大小写；大小滑块调整按钮尺寸。悬停查看详情，单击运行，执行规则见[宏执行](help:MacroEditor.2)。\n\n右键可复制正文、置顶或取消置顶。拖动手柄调整置顶顺序，松手保存；未置顶宏按名称排序。改名保留置顶状态，宏与命令的顺序分别记录。" },
     { "key": "help.CheatMacros.feature2.title", "value": "快捷宏" },
-    { "key": "help.CheatMacros.feature2.body", "value": "右键内置宏或已保存的自定义宏，绑定「快捷1」或「快捷2」。[浮标](help:FloatingSettings.1)上方显示宏名按钮，点击运行。悬停已占用槽位可查看覆盖目标。\n\n改名保留绑定，删除宏清空绑定。在浮标设置或选项页清空槽位，立即保存且不删除宏；空槽按钮禁用。绑定跨运行保存。" },
+    { "key": "help.CheatMacros.feature2.body", "value": "右键内置宏或已保存的自定义宏，绑定「快捷1」或「快捷2」。[浮标](help:FloatingSettings.1)上方显示宏名按钮，点击运行；悬停已占用槽位可查看覆盖目标。改名保留绑定，删除宏清空绑定。\n\n在选项页「快捷设置」中清空绑定，下方设置按键，默认分别为 1 和 2，仅支持单键。开关键、快捷1和快捷2不能使用同一键位。" },
     { "key": "help.ConsoleSettings.title", "value": "控制台设置" },
     { "key": "help.ConsoleSettings.feature1.title", "value": "配置生效时间" },
     { "key": "help.ConsoleSettings.feature1.body", "value": "控制台与选项页中的[图标、时间戳](help:Console.4)和[折叠](help:Console.5)设置保持同步，修改后立即生效。离开设置页或关闭工具时保存。\n\n查询缓存容量、查询上限、失败命令记录和异常堆栈设置在下一次 Play 时生效。[输入历史](help:Console.2)在历史列表中管理。" },

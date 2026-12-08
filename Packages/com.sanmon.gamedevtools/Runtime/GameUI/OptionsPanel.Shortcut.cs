@@ -10,6 +10,63 @@ namespace Sanmon.GameDevTools.GameUI
 
         private DropdownPopup _shortcutKeyMenu;
 
+        private readonly DropdownPopup[] _macroShortcutKeyMenus = new DropdownPopup[Config.FLOATING_MACRO_SHORTCUT_COUNT];
+
+        private void BindMacroShortcuts(VisualElement root)
+        {
+            _text.Track(View.Require<Label>(root, "floatingShortcutActionsLabel"));
+            for (var index = 0; index < Config.FLOATING_MACRO_SHORTCUT_COUNT; index++)
+            {
+                var slot = index;
+                var btnClear = View.Require<Button>(root, "floatingClearShortcut" + (slot + 1));
+                Action clear = () => Config.SetFloatingMacroShortcut(slot, string.Empty);
+                Action refresh = () => btnClear.SetEnabled(!string.IsNullOrEmpty(Config.GetFloatingMacroShortcutId(slot)));
+
+                btnClear.clicked += clear;
+                _unbind.Add(() => btnClear.clicked -= clear);
+                _refresh.Add(refresh);
+                refresh();
+                BindMacroShortcutKey(root, slot);
+            }
+        }
+
+        private void BindMacroShortcutKey(VisualElement root, int slot)
+        {
+            var btnKey = View.Require<Button>(root, "macroShortcutKey" + (slot + 1));
+            var txtKey = View.Require<Label>(btnKey, "macroShortcutKeyName" + (slot + 1));
+
+            _text.Track(btnKey.parent.Q<Label>(className: "unity-base-field__label"));
+            txtKey.enableRichText = txtKey.parseEscapeSequences = false;
+            _text.Track(txtKey);
+            Action refresh = () => _text.SetText(txtKey, ToolShortcut.GetKeyOptionName(Config.GetMacroShortcutKey(slot)));
+            Action choose = () => ChooseMacroShortcutKey(btnKey, slot);
+
+            refresh();
+            _refresh.Add(refresh);
+            btnKey.clicked += choose;
+            _unbind.Add(() => btnKey.clicked -= choose);
+        }
+
+        private void ChooseMacroShortcutKey(Button btnKey, int slot)
+        {
+            if (_appearance.IsChanging) return;
+
+            if (_macroShortcutKeyMenus[slot]?.IsOpen == true)
+            {
+                _macroShortcutKeyMenus[slot].Close(true);
+                return;
+            }
+
+            CloseSelectionMenus();
+            _macroShortcutKeyMenus[slot] ??= new DropdownPopup(btnKey, btnKey, Config.SELECTOR_VISIBLE_ITEMS);
+            _macroShortcutKeyMenus[slot].Show(ToolShortcut.Keys.Select(ToolShortcut.GetKeyOptionName).ToArray(), index =>
+            {
+                if (!_visible || _appearance.IsChanging) return;
+
+                Config.SetMacroShortcutKey(slot, ToolShortcut.Keys[index]);
+            }, isEnabled: index => Config.IsShortcutKeyAvailable(ToolShortcut.Keys[index], slot));
+        }
+
         // 两个选择器构成一个开关键设置行, 不采集录制按键, 避免编辑时触发全局快捷键.
         private void BindShortcut(VisualElement root)
         {
@@ -71,7 +128,7 @@ namespace Sanmon.GameDevTools.GameUI
                     Config.KeyCode = ToolShortcut.Keys[index];
                     _dirty = true;
                     Save();
-                });
+                }, isEnabled: index => Config.IsShortcutKeyAvailable(ToolShortcut.Keys[index]));
             };
 
             modifier.clicked += chooseModifier;

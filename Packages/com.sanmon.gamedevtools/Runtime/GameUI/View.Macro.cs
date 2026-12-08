@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Sanmon.GameDevTools.Extension;
@@ -14,6 +15,36 @@ namespace Sanmon.GameDevTools.GameUI
         private Label _macroFailure; // 错误仅显示在 Macro 页, 不阻塞其他页签.
 
         private string _macroFailureReason; // 完整异常交给日志, 面板仅显示简短原因.
+
+        /// <summary> 工具打开或最小化时执行快捷宏, 输入文字和显示帮助时暂停响应. </summary>
+        internal void HandleMacroShortcuts()
+        {
+            if (_disposed || !_isOpen || _appearance.IsChanging || _help.BlocksInputThisFrame || _macroSystem == null || _macroSystem.RunningId != null) return;
+
+            if (!IsMinimized)
+            {
+                for (var focus = _desktop.panel?.focusController.focusedElement as VisualElement; focus != null; focus = focus.parent)
+                {
+                    if (focus.ClassListContains(TextInputBaseField<string>.ussClassName)) return;
+                }
+            }
+
+            for (var slot = 0; slot < Config.FLOATING_MACRO_SHORTCUT_COUNT; slot++)
+            {
+                var id = Config.GetFloatingMacroShortcutId(slot);
+
+                if (Macro.IsBuiltInId(id) && !_macroSystem.IsReady) _macroSystem.RequestCommands();
+
+                if (!ToolShortcut.WasPressed(Config.GetMacroShortcutKey(slot))) continue;
+
+                var macro = _macroSystem.Macros.FirstOrDefault(value => value.Id == id);
+
+                if (macro == null) continue;
+
+                _macroSystem.Run(macro);
+                return;
+            }
+        }
 
         // 原生编辑器仅在首次进入 Macro 时建立, 失败的构造由面板自身清理.
         private void InitializeMacroPanel()

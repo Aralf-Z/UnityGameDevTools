@@ -1556,7 +1556,7 @@ Button.search-history-entry {
     -unity-text-align: middle-left;
 }
 
-Button.search-history-entry:hover, Button.search-history-entry.search-history-hovered, Button.search-history-entry:focus {
+Button.search-history-entry:hover:enabled, Button.search-history-entry.search-history-hovered:enabled, Button.search-history-entry:focus:enabled {
     --dev-opacity-background: #396fa3;
     --dev-opacity-background-set: 1;
     background-color: var(--dev-opacity-background);

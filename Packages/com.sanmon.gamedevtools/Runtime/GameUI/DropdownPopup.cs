@@ -30,6 +30,8 @@ namespace Sanmon.GameDevTools.GameUI
 
         private Action<int> _select;
 
+        private Func<int, bool> _isEnabled;
+
         private Action<int> _remove;
 
         private Action _clear;
@@ -86,12 +88,13 @@ namespace Sanmon.GameDevTools.GameUI
         }
 
         /// <summary> 保留全部选项, 超出可见行数时通过原生滚动条和滚轮查看. </summary>
-        internal void Show(IReadOnlyList<string> choices, Action<int> select, string emptyMessage = null, Action<int> remove = null, Action clear = null)
+        internal void Show(IReadOnlyList<string> choices, Action<int> select, string emptyMessage = null, Action<int> remove = null, Action clear = null, Func<int, bool> isEnabled = null)
         {
             Close();
             if (_disposed || _trigger.panel == null) return;
 
             _select = select;
+            _isEnabled = isEnabled;
             _remove = remove;
             _clear = clear;
             _actions.EnableInClassList("is-hidden", clear == null);
@@ -132,6 +135,7 @@ namespace Sanmon.GameDevTools.GameUI
             _revision++;
             Application.focusChanged -= OnFocusChanged;
             _select = null;
+            _isEnabled = null;
             _remove = null;
             _clear = null;
             _textUpdate.Pause();
@@ -245,6 +249,7 @@ namespace Sanmon.GameDevTools.GameUI
             { text = text, enableRichText = false, parseEscapeSequences = false };
 
             btnChoice.AddToClassList("search-history-entry");
+            btnChoice.SetEnabled(_isEnabled?.Invoke(index) != false);
             _text.Track(btnChoice);
             btnChoice.RegisterCallback<PointerEnterEvent>(evt => btnChoice.AddToClassList("search-history-hovered"));
             btnChoice.RegisterCallback<PointerLeaveEvent>(evt => btnChoice.RemoveFromClassList("search-history-hovered"));
@@ -284,7 +289,7 @@ namespace Sanmon.GameDevTools.GameUI
 
         private void Select(int index, int revision)
         {
-            if (!IsOpen || revision != _revision) return;
+            if (!IsOpen || revision != _revision || _isEnabled?.Invoke(index) == false) return;
 
             var select = _select;
 

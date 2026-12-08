@@ -98,6 +98,20 @@
                                 <ui:Button name="floatingClearShortcut2" text="@loc:macro.shortcut.clear2" tooltip="@loc:macro.shortcut.clear2.tooltip" />
                             </ui:VisualElement>
                         </ui:VisualElement>
+                        <ui:VisualElement class="setting-row unity-base-field ui-style-option">
+                            <ui:Label text="@loc:macro.shortcut.key1" class="unity-base-field__label" />
+                            <ui:Button name="macroShortcutKey1" class="ui-style-picker">
+                                <ui:Label text="@loc:icon.open" class="ui-style-arrow" picking-mode="Ignore" />
+                                <ui:Label name="macroShortcutKeyName1" class="ui-style-name" picking-mode="Ignore" />
+                            </ui:Button>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="setting-row unity-base-field ui-style-option">
+                            <ui:Label text="@loc:macro.shortcut.key2" class="unity-base-field__label" />
+                            <ui:Button name="macroShortcutKey2" class="ui-style-picker">
+                                <ui:Label text="@loc:icon.open" class="ui-style-arrow" picking-mode="Ignore" />
+                                <ui:Label name="macroShortcutKeyName2" class="ui-style-name" picking-mode="Ignore" />
+                            </ui:Button>
+                        </ui:VisualElement>
                         <ui:Toggle name="floatingRealtimeFps" label="@loc:floating.frameMonitor.realtime" class="setting-row" />
                         <ui:Toggle name="floatingAverageFps" label="@loc:floating.frameMonitor.average" class="setting-row" />
                         <ui:Toggle name="floatingLowFps" label="@loc:floating.frameMonitor.low" class="setting-row" />

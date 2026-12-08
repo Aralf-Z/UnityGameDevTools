@@ -74,7 +74,13 @@ namespace Sanmon.GameDevTools
         /// <summary> 工具开关键的基础键, 仅允许功能键, 字母, 数字和标点. </summary>
         public static KeyCode KeyCode
         {
-            get => Data.keyCode; set => Data.keyCode = ToolShortcut.NormalizeKey(value);
+            get => Data.keyCode;
+            set
+            {
+                var key = ToolShortcut.NormalizeKey(value);
+
+                if (IsShortcutKeyAvailable(key)) Data.keyCode = key;
+            }
         }
 
         public static ShortcutModifier KeyModifier
@@ -282,10 +288,10 @@ namespace Sanmon.GameDevTools
         // 统一磁盘数据, Inspector 和运行时的边界.
         private static void Normalize(GameDevToolsConfig data)
         {
-            NormalizeMacroShortcuts(data);
             data.mainTagger = NormalizeMainTagger(data.mainTagger);
             data.keyCode = ToolShortcut.NormalizeKey(data.keyCode);
             data.keyModifier = ToolShortcut.NormalizeModifier(data.keyModifier);
+            NormalizeMacroShortcuts(data);
             data.panelOpacity = NormalizePanelOpacity(data.panelOpacity);
             data.wheelScrollSensitivity = NormalizeWheelScrollSensitivity(data.wheelScrollSensitivity);
             data.uiStyle = NormalizeResourcePath(data.uiStyle);

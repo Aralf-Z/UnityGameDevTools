@@ -266,7 +266,9 @@ namespace Sanmon.GameDevTools
         {
             if (_changingModule || Console == null) return;
 
-            if (ShortcutEnabled && ToolShortcut.WasPressed())
+            var shortcutPressed = ShortcutEnabled && ToolShortcut.WasPressed();
+
+            if (shortcutPressed)
             {
                 if (_view?.IsMinimized == true)
                 {
@@ -290,6 +292,7 @@ namespace Sanmon.GameDevTools
             }
 
             _view?.Tick();
+            if (!shortcutPressed) _view?.HandleMacroShortcuts();
             Macros?.Tick();
             Console?.Update();
             Config.TickInputHistory();

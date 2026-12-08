@@ -85,6 +85,10 @@ namespace Sanmon.GameDevTools
         [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
         public List<string> floatingMacroShortcuts;
 
+        /// <summary> 两个宏快捷槽的单键, 不支持修饰键. </summary>
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        public List<KeyCode> macroShortcutKeys;
+
         public string macroWaitForColor;
 
         public string macroRepeatColor;
@@ -127,6 +131,7 @@ namespace Sanmon.GameDevTools
             cheatPinnedCommands = new List<string>();
             cheatPinnedMacros = new List<string>();
             floatingMacroShortcuts = new List<string> { string.Empty, string.Empty };
+            macroShortcutKeys = new List<KeyCode> { Config.DEFAULT_MACRO_SHORTCUT_KEY_1, Config.DEFAULT_MACRO_SHORTCUT_KEY_2 };
             macroWaitForColor = MacroSyntaxColors.DEFAULT_WAIT;
             macroRepeatColor = MacroSyntaxColors.DEFAULT_REPEAT;
             mainTagger = Config.defaultMainTagger;

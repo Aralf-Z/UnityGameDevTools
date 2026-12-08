@@ -58,6 +58,7 @@ namespace Sanmon.GameDevTools.GameUI
             BindFont(root);
             BindLanguage(root);
             BindShortcut(root);
+            BindMacroShortcuts(root);
             BindToggle(root, "minimizeOnShortcut", () => Config.MinimizeOnShortcut, value => Config.MinimizeOnShortcut = value, true);
             _text.Track(View.Require<SliderInt>(root, "cheatPreviewLogLines").labelElement);
             BindToggle(root, "consoleShowLogIcons", () => Config.ConsoleShowLogIcons, value => Config.ConsoleShowLogIcons = value);
@@ -137,6 +138,7 @@ namespace Sanmon.GameDevTools.GameUI
             _fontMenu?.Dispose();
             _shortcutModifierMenu?.Dispose();
             _shortcutKeyMenu?.Dispose();
+            foreach (var menu in _macroShortcutKeyMenus) menu?.Dispose();
             _languageMenu?.Dispose();
             _fontMenu = null;
             _floatingSettings.Dispose();
@@ -156,6 +158,7 @@ namespace Sanmon.GameDevTools.GameUI
             _languageMenu?.Close();
             _shortcutModifierMenu?.Close();
             _shortcutKeyMenu?.Close();
+            foreach (var menu in _macroShortcutKeyMenus) menu?.Close();
         }
 
         // 复用窗口设置的即时通知及合并保存, 不触发重新构造页面.
