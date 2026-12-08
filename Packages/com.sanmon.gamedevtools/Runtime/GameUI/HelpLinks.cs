@@ -44,8 +44,8 @@ namespace Sanmon.GameDevTools.GameUI
             return true;
         }
 
-        /// <summary> 普通正文关闭富文本解析, 保留 Task&lt;T&gt; 等代码字面量. </summary>
-        internal static string Escape(string text) => "<noparse>" + text + "</noparse>";
+        /// <summary> 普通正文保留代码字面量, 内嵌图标交给原生 Sprite 排版. </summary>
+        internal static string Escape(string text) => MixedText.Escape(text);
 
         /// <summary> 跨页关键词在每页分别生成有效链接, 不把标记计入测量或返回位置. </summary>
         internal static string Format(string text, IReadOnlyList<HelpLink> links, int offset, Color color)

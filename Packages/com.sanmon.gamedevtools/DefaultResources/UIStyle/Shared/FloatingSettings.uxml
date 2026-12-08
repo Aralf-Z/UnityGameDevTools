@@ -6,7 +6,6 @@
         <ui:VisualElement name="floatingSettingsHeader" class="header">
             <ui:VisualElement class="window-heading" picking-mode="Ignore">
                 <ui:Label text="@loc:ui.FloatingSettings.label1.text" class="title" picking-mode="Ignore" />
-                <dev:HeaderPattern class="window-header-pattern" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement class="window-controls" picking-mode="Ignore">
                 <ui:Button name="helpFloatingSettings" text="@loc:icon.help" class="icon-button help-button" />

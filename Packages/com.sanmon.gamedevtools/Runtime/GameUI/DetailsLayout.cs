@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 
 namespace Sanmon.GameDevTools.GameUI
 {
-    /// <summary> 无滚动的悬停详情布局, 在主框下边界内延长并按完整行省略. </summary>
+    /// <summary> 在主框下边界内分配悬停详情高度, 由原生文本处理省略. </summary>
     internal sealed class DetailsLayout
     {
         private readonly VisualElement _root; // 卡片外框, 默认 340 面板单位高.
@@ -37,6 +37,12 @@ namespace Sanmon.GameDevTools.GameUI
             _imgIcon = View.Require<Image>(root, "hoverDetailIcon");
             _labels = new[]
             { View.Require<Label>(root, "hoverDetailName"), View.Require<Label>(root, "hoverDetailKind"), View.Require<Label>(root, "hoverDetailBody") };
+            foreach (var label in _labels)
+            {
+                label.AddToClassList("native-ellipsis");
+                label.AddToClassList("native-wrap");
+                label.displayTooltipWhenElided = false;
+            }
         }
 
         internal void SetText(string name, string kind, string body)
@@ -63,7 +69,9 @@ namespace Sanmon.GameDevTools.GameUI
             _lastAvailable = available;
             _lastFontKey = fontKey;
             _dirty = false;
-            var shell = _root.resolvedStyle.paddingTop + _root.resolvedStyle.paddingBottom + _root.resolvedStyle.borderTopWidth + _root.resolvedStyle.borderBottomWidth + Mathf.Max(24f, TextEllipsis.Measure(_title, _title.text, width, false).y) + 8f;
+            var titleText = MixedText.GetText(_title);
+            var titleHeight = MixedText.Measure(_title, titleText, width, false).y;
+            var shell = _root.resolvedStyle.paddingTop + _root.resolvedStyle.paddingBottom + _root.resolvedStyle.borderTopWidth + _root.resolvedStyle.borderBottomWidth + Mathf.Max(24f, titleHeight) + 8f;
             var showIcon = _imgIcon.sprite != null && available >= shell + 72f + fontSize;
 
             _imgIcon.EnableInClassList("is-hidden", !showIcon);
@@ -74,7 +82,7 @@ namespace Sanmon.GameDevTools.GameUI
             {
                 _heights[i] = string.IsNullOrEmpty(_sources[i])
                     ? 0
-                    : TextEllipsis.Measure(_labels[i], _sources[i], width, true).y;
+                    : MixedText.Measure(_labels[i], _sources[i], width, true).y;
                 natural += _heights[i] + Margin(i);
             }
 
@@ -82,11 +90,10 @@ namespace Sanmon.GameDevTools.GameUI
 
             _root.style.height = height;
             var remaining = Mathf.Max(0, height - shell);
-            var lastVisible = -1;
 
             for (var i = 0; i < _labels.Length; i++)
             {
-                var minimum = TextEllipsis.Measure(_labels[i], "...", width, true).y;
+                var minimum = MixedText.Measure(_labels[i], "...", width, true).y;
                 var budget = Mathf.Max(0, remaining - Margin(i));
 
                 _heights[i] = budget >= minimum
@@ -94,7 +101,6 @@ namespace Sanmon.GameDevTools.GameUI
                     : 0;
                 if (_heights[i] > 0)
                 {
-                    lastVisible = i;
                     remaining -= _heights[i] + Margin(i);
                 }
             }
@@ -105,16 +111,7 @@ namespace Sanmon.GameDevTools.GameUI
 
                 label.EnableInClassList("detail-field-hidden", _heights[i] <= 0);
                 label.style.height = _heights[i];
-                var omittedFields = false;
-
-                for (var next = i + 1; i == lastVisible && next < _labels.Length; next++)
-                {
-                    omittedFields |= !string.IsNullOrEmpty(_sources[next]);
-                }
-
-                label.text = _heights[i] <= 0
-                    ? string.Empty
-                    : TextEllipsis.Fit(_sources[i], width, _heights[i], candidate => TextEllipsis.Measure(label, candidate, width, true), forceEllipsis: omittedFields);
+                MixedText.SetText(label, _sources[i]);
             }
         }
 

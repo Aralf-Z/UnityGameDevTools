@@ -936,8 +936,7 @@ Button.floating-settings-button.icon-control {
     border-left-color: var(--dev-opacity-border-left);
 }
 
-.context-menu-root .unity-base-dropdown__item:hover .unity-base-dropdown__label,
-.context-menu-root .unity-base-dropdown__item:hover .mixed-text {
+.context-menu-root .unity-base-dropdown__item:hover .unity-base-dropdown__label {
     color: var(--menu-hover-text);
 }
 

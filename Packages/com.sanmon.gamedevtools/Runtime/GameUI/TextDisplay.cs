@@ -4,26 +4,53 @@ using UnityEngine.UIElements;
 
 namespace Sanmon.GameDevTools.GameUI
 {
-    /// <summary> 缓存原文与展示结果, 仅在内容或几何变化后执行字体测量. </summary>
+    /// <summary> 使用原生文本省略, 仅缓存换行卡片的对齐测量结果. </summary>
     internal sealed class TextDisplay : IDisposable
     {
+        private static void RemoveClasses(TextElement element)
+        {
+            element.RemoveFromClassList("native-ellipsis");
+            element.RemoveFromClassList("native-wrap");
+            element.RemoveFromClassList("text-multiline");
+        }
+
+        // 测量只决定对齐方式, 完整文本始终由原生控件保留并省略.
+        private static void UpdateAlignment(Entry entry)
+        {
+            var element = entry.element;
+            var width = element.contentRect.width;
+
+            if (element.panel == null || width <= 0 || float.IsNaN(width) || float.IsInfinity(width) || element.resolvedStyle.display == DisplayStyle.None) return;
+
+            var text = MixedText.GetText(element);
+            var fontKey = FontMetrics.GetKey(element);
+
+            if (entry.width == width && entry.fontKey == fontKey && entry.measuredText == text) return;
+
+            var singleLine = MixedText.Measure(element, text, width, false);
+
+            if (float.IsNaN(singleLine.x) || float.IsInfinity(singleLine.x)) return;
+
+            entry.width = width;
+            entry.fontKey = fontKey;
+            entry.measuredText = text;
+            var multiline = text.Contains('\n') || text.Contains('\r') || singleLine.x > width + .01f;
+
+            element.EnableInClassList("text-multiline", multiline);
+        }
+
         private readonly Dictionary<TextElement, Entry> _entries = new();
 
-        /// <summary> 注册静态或虚拟化控件, 换行模式使用控件内容区宽高并按实际行数对齐. </summary>
         internal void Track(TextElement element, bool wrap = false)
         {
             if (_entries.ContainsKey(element)) return;
 
-            var source = MixedText.GetText(element);
-            var entry = new Entry
-            { element = element, source = source, rendered = source, wrap = wrap };
-
-            entry.geometry = evt => entry.dirty = true;
-            element.RegisterCallback(entry.geometry);
-            _entries.Add(element, entry);
+            element.AddToClassList("native-ellipsis");
+            element.EnableInClassList("native-wrap", wrap);
+            element.displayTooltipWhenElided = false;
+            _entries.Add(element, new Entry { element = element, wrap = wrap });
         }
 
-        /// <summary> 预设在纯文字与配图模式之间切换时重新按可用区域排版. </summary>
         internal void SetWrapping(TextElement element, bool wrap)
         {
             var entry = _entries[element];
@@ -31,101 +58,38 @@ namespace Sanmon.GameDevTools.GameUI
             if (entry.wrap == wrap) return;
 
             entry.wrap = wrap;
-            entry.dirty = true;
+            entry.width = float.NaN;
+            element.EnableInClassList("native-wrap", wrap);
+            element.RemoveFromClassList("text-multiline");
         }
 
         internal void SetText(TextElement element, string source)
         {
-            LocalizedBindings.UnbindText(element);
-            if (!_entries.TryGetValue(element, out var entry))
+            if (!_entries.ContainsKey(element))
             {
                 throw new InvalidOperationException(Localization.Get("ui.TextDisplay.SetText"));
             }
 
-            source ??= string.Empty;
-            if (entry.source == source && MixedText.GetText(element) == entry.rendered) return;
-
-            entry.source = source;
-            entry.dirty = true;
+            LocalizedBindings.UnbindText(element);
+            MixedText.SetText(element, source ?? string.Empty);
         }
 
-        internal void Clear(TextElement element)
-        {
-            SetText(element, string.Empty);
-            _entries[element].rendered = string.Empty;
-            MixedText.SetText(element, string.Empty);
-        }
+        internal void Clear(TextElement element) => SetText(element, string.Empty);
 
         internal void Untrack(TextElement element)
         {
-            if (!_entries.TryGetValue(element, out var entry)) return;
+            if (!_entries.Remove(element)) return;
 
-            element.UnregisterCallback(entry.geometry);
-            element.RemoveFromClassList("text-multiline");
-
-            _entries.Remove(element);
+            RemoveClasses(element);
         }
 
         internal void Tick()
         {
             foreach (var entry in _entries.Values)
             {
-                var element = entry.element;
+                if (!entry.wrap) continue;
 
-                if (entry.languageVersion != Localization.Version)
-                {
-                    var key = LocalizedBindings.TextKey(element);
-
-                    if (key != null)
-                    {
-                        entry.source = Localization.Get(key);
-                    }
-
-                    entry.languageVersion = Localization.Version;
-                    entry.dirty = true;
-                }
-
-                if (MixedText.GetText(element) != entry.rendered)
-                {
-                    entry.source = MixedText.GetText(element);
-                    entry.dirty = true;
-                }
-
-                var fontKey = FontMetrics.GetKey(element);
-
-                if (entry.fontKey != fontKey)
-                {
-                    entry.fontKey = fontKey;
-                    entry.dirty = true;
-                }
-
-                if (!entry.dirty || element.panel == null || element.contentRect.width <= 0 || float.IsNaN(element.contentRect.width) || float.IsInfinity(element.contentRect.width) || element.resolvedStyle.display == DisplayStyle.None)
-                {
-                    continue;
-                }
-
-                var height = entry.wrap
-                    ? element.contentRect.height
-                    : float.PositiveInfinity;
-                var text = entry.wrap
-                    ? entry.source
-                    : entry.source.Replace('\r', ' ').Replace('\n', ' ');
-
-                entry.rendered = TextEllipsis.Fit(text, element.contentRect.width, height, candidate => TextEllipsis.Measure(element, candidate, element.contentRect.width, entry.wrap), element.enableRichText);
-                MixedText.SetText(element, entry.rendered);
-                if (entry.wrap)
-                {
-                    var singleLine = TextEllipsis.Measure(element, entry.rendered, element.contentRect.width, false);
-                    var multiline = entry.rendered.Contains('\n') || singleLine.x > element.contentRect.width + .01f;
-
-                    element.EnableInClassList("text-multiline", multiline);
-                }
-                else
-                {
-                    element.RemoveFromClassList("text-multiline");
-                }
-
-                entry.dirty = false;
+                UpdateAlignment(entry);
             }
         }
 
@@ -134,8 +98,7 @@ namespace Sanmon.GameDevTools.GameUI
         {
             foreach (var entry in _entries.Values)
             {
-                entry.element.UnregisterCallback(entry.geometry);
-                entry.element.RemoveFromClassList("text-multiline");
+                RemoveClasses(entry.element);
             }
 
             _entries.Clear();
@@ -145,20 +108,13 @@ namespace Sanmon.GameDevTools.GameUI
         {
             internal TextElement element;
 
-            internal string source;
-
-            internal string rendered;
-
             internal bool wrap;
 
-            internal bool dirty = true;
-
-            internal EventCallback<GeometryChangedEvent> geometry;
+            internal float width = float.NaN;
 
             internal int fontKey;
 
-            /// <summary> 相同省略结果也不能保留旧语言的完整源文. </summary>
-            internal int languageVersion = -1;
+            internal string measuredText; // 仅用于对齐测量失效, 不作为展示原文写回.
         }
     }
 }

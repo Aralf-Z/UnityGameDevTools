@@ -6,7 +6,7 @@ namespace Sanmon.GameDevTools.GameUI
     /// <summary> 根据显示层提供的实际文字高度分页, 不依赖 UI 或文案存储. </summary>
     internal static class HelpPagination
     {
-        internal delegate IEnumerable<int> Measure(string text, float heightLimit, Action<float, InlineLayout.Result> complete);
+        internal delegate IEnumerable<int> Measure(string text, Action<float> complete);
 
         internal static IEnumerable<int> BuildSteps(IReadOnlyList<HelpFeature> features, int priority, float availableHeight, Measure measure, Action<HelpPage> preview, Action<List<HelpPage>> complete)
         {
@@ -46,27 +46,14 @@ namespace Sanmon.GameDevTools.GameUI
             do
             {
                 var end = last;
-                InlineLayout.Result layout = null;
-                foreach (var step in FindEnd(text, boundaries, element, availableHeight, measure, (result, measuredLayout) =>
-                {
-                    end = result;
-                    layout = measuredLayout;
-                }))
+                foreach (var step in FindEnd(text, boundaries, element, availableHeight, measure, result => end = result))
                 {
                     yield return step;
                 }
 
                 var offset = boundaries[element];
                 var content = text.Substring(offset, boundaries[end] - offset);
-                if (layout == null && Icons.tokens.IsMatch(content))
-                {
-                    foreach (var step in measure(content, float.PositiveInfinity, (_, measuredLayout) => layout = measuredLayout))
-                    {
-                        yield return step;
-                    }
-                }
-
-                var page = new HelpPage(featureIndex, offset, content, pages.Count + 1, layout);
+                var page = new HelpPage(featureIndex, offset, content, pages.Count + 1);
 
                 pages.Add(page);
                 if (pages.Count == 1)
@@ -80,38 +67,34 @@ namespace Sanmon.GameDevTools.GameUI
             while (element < last);
         }
 
-        private static IEnumerable<int> FindEnd(string text, int[] boundaries, int start, float availableHeight, Measure measure, Action<int, InlineLayout.Result> complete)
+        private static IEnumerable<int> FindEnd(string text, int[] boundaries, int start, float availableHeight, Measure measure, Action<int> complete)
         {
             var offset = boundaries[start];
             var last = boundaries.Length - 1;
             var height = 0f;
-            InlineLayout.Result layout = null;
-            void Measured(float value, InlineLayout.Result measuredLayout)
-            {
-                height = value;
-                layout = measuredLayout;
-            }
+            Action<float> measured = value => height = value;
 
-            foreach (var step in measure(text.Substring(offset), availableHeight, Measured))
+            var remaining = text.Substring(offset);
+
+            foreach (var step in measure(remaining, measured))
             {
                 yield return step;
             }
 
             if (height <= availableHeight || start == last)
             {
-                complete(last, layout);
+                complete(last);
                 yield break;
             }
 
             var low = start;
             var high = last - 1;
-            InlineLayout.Result fittingLayout = null;
             while (low < high)
             {
                 var middle = low + (high - low + 1) / 2;
                 var prefix = text.Substring(offset, boundaries[middle] - offset);
 
-                foreach (var step in measure(prefix, availableHeight, Measured))
+                foreach (var step in measure(prefix, measured))
                 {
                     yield return step;
                 }
@@ -119,7 +102,6 @@ namespace Sanmon.GameDevTools.GameUI
                 if (height <= availableHeight)
                 {
                     low = middle;
-                    fittingLayout = layout;
                 }
                 else
                 {
@@ -129,7 +111,7 @@ namespace Sanmon.GameDevTools.GameUI
 
             var furthest = Math.Max(start + 1, low);
             var end = furthest == last ? furthest : PreferredBoundary(text, boundaries, start, furthest);
-            complete(end, end == low ? fittingLayout : null);
+            complete(end);
         }
 
         // 在当前页后半部分优先找段落, 然后换行或句末, 避免过早拆出大量短页.
@@ -164,19 +146,16 @@ namespace Sanmon.GameDevTools.GameUI
 
         internal int PartIndex { get; }
 
-        internal InlineLayout.Result Layout { get; }
-
         /// <summary> 当前特性的总页数. </summary>
         internal int PartCount { get; set; }
 
         /// <summary> 创建保留源位置的分页结果. </summary>
-        internal HelpPage(int featureIndex, int offset, string text, int partIndex, InlineLayout.Result layout)
+        internal HelpPage(int featureIndex, int offset, string text, int partIndex)
         {
             FeatureIndex = featureIndex;
             Offset = offset;
             Text = text;
             PartIndex = partIndex;
-            Layout = layout;
         }
     }
 }

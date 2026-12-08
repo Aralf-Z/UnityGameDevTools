@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Style
   m_EditorClassIdentifier: 
   uiStyles:
-  - name: "\u7EC8\u7AEF"
+  - name: "\u7B80\u7EA6\u5F00\u53D1"
     path: UIStyle/Terminal
   - name: "\u8D5B\u535A\u670B\u514B"
     path: UIStyle/Cyberpunk

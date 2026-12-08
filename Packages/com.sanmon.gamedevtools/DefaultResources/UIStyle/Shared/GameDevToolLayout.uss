@@ -2633,7 +2633,8 @@ Button.search-history-entry:hover, Button.search-history-entry.search-history-ho
 }
 
 .title, .command-button, .command-description, .preset-name, .status, .footer, .floating-log-line {
-    text-overflow: clip;
+    text-overflow: ellipsis;
+    -unity-text-overflow-position: end;
 }
 
 .execute-button {
@@ -3577,4 +3578,17 @@ Button.tag-overflow-button {
     overflow: hidden;
     color: var(--dev-muted);
     -unity-text-align: middle-left;
+}
+
+/* 控件始终保留完整文字, 原生省略优先于各控件的默认 clip 规则. */
+.dev-desktop .native-ellipsis, .context-menu-root .native-ellipsis {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    -unity-text-overflow-position: end;
+}
+
+.dev-desktop .native-ellipsis.native-wrap, .context-menu-root .native-ellipsis.native-wrap {
+    white-space: normal;
 }

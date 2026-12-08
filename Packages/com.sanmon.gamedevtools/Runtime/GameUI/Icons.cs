@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -8,14 +7,10 @@ using UnityEngine.UIElements;
 
 namespace Sanmon.GameDevTools.GameUI
 {
-    /// <summary> 图标按风格加载普通 Sprite, 本地化只保存图文组件识别的文件键. </summary>
+    /// <summary> 文案保留语义图标键, 显示层使用主题的原生 SpriteAsset. </summary>
     internal static class Icons
     {
-        private const string ICON_ROOT = "Icon/";
-
         internal static readonly Regex tokens = new(@"<icon=([A-Za-z0-9_-]+)>", RegexOptions.Compiled);
-
-        private static readonly Dictionary<string, Sprite> _cache = new(StringComparer.Ordinal);
 
         internal static string Token(string key)
         {
@@ -24,39 +19,9 @@ namespace Sanmon.GameDevTools.GameUI
             return "<icon=" + key + ">";
         }
 
-        internal static string Resolve(string text)
-        {
-            return tokens.Replace(text, ResolveToken);
-        }
-
         internal static string PlainText(string text)
         {
             return tokens.Replace(text ?? string.Empty, "$1");
-        }
-
-        /// <summary> 使用已提交风格, 缺失时回退 Shared, 两处均缺失返回 null. </summary>
-        internal static Sprite Load(string key)
-        {
-            var folder = Factory.ActiveUIStyle ?? string.Empty;
-
-            if (folder.StartsWith("UIStyle/", StringComparison.Ordinal))
-            {
-                folder = folder.Substring("UIStyle/".Length);
-            }
-
-            var path = ICON_ROOT + folder + "/" + key;
-
-            if (_cache.TryGetValue(path, out var cached)) return cached;
-
-            var sprite = ResourceLoader.Load<Sprite>(path);
-
-            if (sprite == null)
-            {
-                sprite = ResourceLoader.Load<Sprite>(ICON_ROOT + "Shared/" + key);
-            }
-
-            _cache[path] = sprite;
-            return sprite;
         }
 
         internal static int[] TextBoundaries(string text)
@@ -91,21 +56,12 @@ namespace Sanmon.GameDevTools.GameUI
             return character >= 'A' && character <= 'Z' || character >= 'a' && character <= 'z' || character >= '0' && character <= '9' || character == '_' || character == '-';
         }
 
-        private static string ResolveToken(Match match)
-        {
-            var key = match.Groups[1].Value;
-
-            if (Load(key) == null) return key;
-
-            return match.Value;
-        }
-
         // 关闭 Domain Reload 时也不保留旧界面和上一次运行的缺失结果.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         internal static void ReleaseCache()
         {
             MixedText.Reset();
-            _cache.Clear();
+            NativeSprites.Use(null);
         }
     }
 }

@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using PageKey = System.ValueTuple<Sanmon.GameDevTools.GameUI.HelpTopic, UnityEngine.Vector2, int, UnityEngine.KeyCode, Sanmon.GameDevTools.ShortcutModifier>;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 namespace Sanmon.GameDevTools.GameUI
 {
@@ -55,7 +54,7 @@ namespace Sanmon.GameDevTools.GameUI
             if (TryPresentCached(key)) return;
 
             var sample = Localization.Get("ui.HelpWindow.Tick");
-            var lineHeight = _body.MeasureTextSize(sample, 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined).y;
+            var lineHeight = MixedText.Measure(_body, sample, 0, false).y;
 
             if (!Finite(lineHeight) || lineHeight <= 0)
             {
@@ -106,14 +105,18 @@ namespace Sanmon.GameDevTools.GameUI
         private void StartMeasurements(PageKey key, Vector2 size)
         {
             var priority = _requestedFeature >= 0 ? _requestedFeature : SelectedFeature;
-            var widths = new Dictionary<string, float>(System.StringComparer.Ordinal);
             var warmedGlyphs = new HashSet<string>(System.StringComparer.Ordinal);
             var availableHeight = size.y - 2f;
 
             SetLoading(true);
-            var steps = HelpPagination.BuildSteps(_features, priority, availableHeight,
-                (text, heightLimit, complete) => MixedText.MeasureHeightSteps(_body, HelpLinks.Escape(text), size.x, heightLimit, widths, warmedGlyphs, complete),
-                ShowPreview, pages => FinishMeasurements(key, pages));
+            HelpPagination.Measure measure = (text, complete) =>
+            {
+                var nativeText = HelpLinks.Escape(text);
+
+                return MixedText.MeasureHeightSteps(_body, nativeText, size.x, warmedGlyphs, complete);
+            };
+
+            var steps = HelpPagination.BuildSteps(_features, priority, availableHeight, measure, ShowPreview, pages => FinishMeasurements(key, pages));
 
             _pagination = steps.GetEnumerator();
         }

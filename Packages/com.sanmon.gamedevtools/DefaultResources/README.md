@@ -43,7 +43,7 @@ DefaultResources/
 | 各风格的 `GameDevToolUIStyles.uss`、`UITextures.uss` | 配色、圆角和可选装饰；主样式表导入同目录的纹理配置 |
 
 - UXML 统一放在 `UIStyle/Shared/`，引用 `GameDevToolLayout.uss` 和 `Controls.uss`。运行时依次使用公共 TSS、布局 USS、当前风格 USS 和控件 USS。`Factory.NormalizeThemeSheets` 管理主题挂载，`Factory.InstantiateTemplate` 接入本地化和挂载生命周期。
-- 主窗口 `#windowHeader`、帮助窗口 `#helpHeader` 和浮标设置 `#floatingSettingsHeader` 共用 `.header`、`.title`、`.window-heading`、`.window-header-pattern` 与 `.window-controls`。主题在同一套规则中配置标题栏底色、分隔线、标题字色和纹理。标题栏贴齐各自窗框内沿，帮助与浮标设置的正文内边距分别设在 `.help-columns` 和 `.floating-settings-form`。
+- 主窗口 `#windowHeader`、帮助窗口 `#helpHeader` 和浮标设置 `#floatingSettingsHeader` 共用 `.header`、`.title`、`.window-heading` 与 `.window-controls`。主窗口和帮助窗口使用 `.window-header-pattern` 装饰，浮标设置标题栏不挂载纹样或装饰纹理节点。主题在同一套规则中配置标题栏底色、分隔线、标题字色和纹理。标题栏贴齐各自窗框内沿，帮助与浮标设置的正文内边距分别设在 `.help-columns` 和 `.floating-settings-form`。
 - UXML `name` 使用 camelCase，`class` 使用 kebab-case。`dev` 对应 `Sanmon.GameDevTools.GameUI`。必需节点由 `View.Require` 查询，改名时同步 C#、USS 选择器和嵌套模板。用 `is-hidden` 切换可见性，复用列表项时重新绑定选中、置顶等状态。
 - 新风格在 `Style.asset` 的 `uiStyles` 中登记 `name` 和相对资源根目录的 `path`，例如 `UIStyle/Cyberpunk`。`RequestUIStyle` 接收路径，实际生效值见 `Factory.ActiveUIStyle`。有效的保存值优先，其次按 `uiStyles` 的登记顺序加载可用风格。公共控件尺寸、命中区、布局、分页与交互逻辑由共享模板和代码维护。使用 Unity 2022.3 支持的 USS 属性。
 - 工具面板以 1920 × 1080 为基准，使用 `ScaleWithScreenSize`、`Expand`，`scale` 为 1。整体缩放系数为 `min(渲染宽 / 1920, 渲染高 / 1080)`，取游戏实际渲染区域。USS 尺寸与纹理显示尺寸均为面板单位，PNG 规格用源图像素。24 × 24 的逻辑图标框在 1080p 约为 24 × 24 渲染像素，在 4K 约为 48 × 48。
@@ -153,7 +153,7 @@ DefaultResources/
 
 在 `Style.asset` 的 `fonts` 中登记显示名及不带扩展名的资源键，例如 `Font/MapleMono-NF-CN-Medium`。优先使用有效的已保存选项，其次用首个可用目录字体，再回退到 UI Toolkit 默认字体。宿主可用 `GameDevToolsController.RegisterFont(name, font)` 登记外部字体，配置键以 `external:` 开头。替换随包字体时同步维护 `Font/Notices/` 中的许可。
 
-`Factory` 向窗口、菜单和浮层应用当前字体。换行、省略、语法高亮对齐和帮助分页采用实际字体与可用区域测量，复用 `FontMetrics`、`TextDisplay` 等公共逻辑。正文保留原始字形，以语义颜色和状态文案表达警告、错误、运行与空态。
+`Factory` 向窗口、菜单和浮层应用当前字体。普通文本和图文混排的换行与末尾省略由 UI Toolkit/TextCore 原生完成，控件始终保留完整文本，不将截断后的字符串写回原文。原生末尾省略使用 U+2026 `…`，字体或其后备字体需包含该字形。`TextDisplay` 只维护原生省略样式及卡片单行居中、多行左对齐；`FontMetrics` 用于帮助分页等仍需测量的布局失效。正文保留原始字形，以语义颜色和状态文案表达警告、错误、运行与空态。
 
 ## 本地化规范
 
@@ -184,7 +184,8 @@ DefaultResources/
 | Control | 纯图标按钮、纯图标 Toggle 和显式独立图标角色 | 24 × 24 图标框，按钮外框由控件规范确定 |
 | Auto | 动态文案 | 单图标 Button、Toggle 或已有独立图标角色采用 Control，其余采用 Inline |
 
-- 动态混排使用 `MixedText.SetText`，折叠标题使用 `MixedText.SetFoldoutText`。`MixedText.GetText` 读取当前展示用的文本，业务原值由数据层保存。输入内容保持原样。换行、省略和分页按实际文字与图标宽度测量，保留完整图标和组合字符。
+- 动态混排使用 `MixedText.SetText`，折叠标题使用 `MixedText.SetFoldoutText`。显示层将 `<icon=键名>` 转为原生 `<sprite name="键名">`，不拆分 Image/Label 子节点，不手工截断富文本。`MixedText.GetText` 返回完整业务文案，业务原值由数据层保存。普通文字中的泛型等标记保持字面量。帮助分页与显示共用原生图文测量。
+- `NativeSpriteAssetImporter` 在 Editor 中按已登记风格合并 Shared 和主题 PNG，主题同名图标覆盖 Shared，在项目副本 `Icon/<主题>/` 生成 `NativeIcons.png`、`NativeIcons.mat` 和 TextCore `NativeIcons.asset`。源 PNG 及其导入设置不变；重新生成保留输出 GUID。域重载时补齐缺失资源，源图标或风格目录变更后重建，构建前确保资源有效。运行时不拼图，不通过反射修改 TextCore；窗口克隆独立 `PanelTextSettings` 并引用主题 SpriteAsset。
 - 搜索与输入历史使用 `icon.searchHistory`，日志使用 `icon.log`，置顶拖动手柄使用 `icon.dragHandle`，浮标设置入口使用 `icon.moreVertical`。置顶、取消置顶、复制和宏快捷槽的菜单译文中，图标之后保留两个半角空格。
 - 使用 64 × 64 透明 PNG，导入为 Sprite (2D and UI) / Single，使用 Bilinear 和 Clamp，关闭 Mipmap 和压缩。显示时保持图标原色、比例和透明留白。
 

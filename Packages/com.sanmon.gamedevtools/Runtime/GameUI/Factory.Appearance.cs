@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.TextCore.Text;
 using UnityEngine.UIElements;
 
 namespace Sanmon.GameDevTools.GameUI
@@ -18,12 +19,15 @@ namespace Sanmon.GameDevTools.GameUI
 
         internal readonly StyleSheet sheet;
 
-        internal AppearanceResources(string uiStyle, string fontPath, Font font, StyleSheet sheet)
+        internal readonly SpriteAsset sprites;
+
+        internal AppearanceResources(string uiStyle, string fontPath, Font font, StyleSheet sheet, SpriteAsset sprites)
         {
             this.uiStyle = uiStyle;
             this.fontPath = fontPath;
             this.font = font;
             this.sheet = sheet;
+            this.sprites = sprites;
         }
     }
 
@@ -177,12 +181,23 @@ namespace Sanmon.GameDevTools.GameUI
             var sheetRequest = cached?.sheet != null
                 ? null
                 : ResourceLoader.LoadAsync<StyleSheet>(prefix + "GameDevToolUIStyles");
+            var spriteRequest = cached?.sprites != null
+                ? null
+                : ResourceLoader.LoadAsync<SpriteAsset>(NativeSprites.ResourcePath(style));
 
             if (sheetRequest != null)
             {
                 while (!sheetRequest.isDone)
                 {
                     yield return sheetRequest;
+                }
+            }
+
+            if (spriteRequest != null)
+            {
+                while (!spriteRequest.isDone)
+                {
+                    yield return spriteRequest;
                 }
             }
 
@@ -195,7 +210,15 @@ namespace Sanmon.GameDevTools.GameUI
                 throw new InvalidOperationException(Localization.Format("ui.Factory_Appearance.PrepareAppearance.4", ("p0", (object)(style))));
             }
 
-            var prepared = new AppearanceResources(style, font, loadedFont, sheet);
+            var sprites = spriteRequest == null
+                ? cached.sprites
+                : spriteRequest.asset as SpriteAsset;
+            if (sprites == null)
+            {
+                throw new InvalidOperationException("Missing native text sprites: " + NativeSprites.ResourcePath(style));
+            }
+
+            var prepared = new AppearanceResources(style, font, loadedFont, sheet, sprites);
 
             _appearanceCache[style] = prepared;
             if (loadedFont != null) _fontCache[font] = loadedFont;
@@ -261,6 +284,8 @@ namespace Sanmon.GameDevTools.GameUI
             _uiStyleSheet = prepared.sheet;
             _font = prepared.font;
             _appearanceCache[prepared.uiStyle] = prepared;
+            panel.textSettings.defaultSpriteAsset = prepared.sprites;
+            NativeSprites.Use(prepared.sprites);
             AppearanceVersion++;
             Localization.RefreshPresentation();
         }
@@ -296,7 +321,7 @@ namespace Sanmon.GameDevTools.GameUI
         {
             _appearanceCache.Clear();
             _fontCache.Clear();
-            _appearanceCache[ActiveUIStyle] = new AppearanceResources(ActiveUIStyle, ActiveFont, _font, sheet);
+            _appearanceCache[ActiveUIStyle] = new AppearanceResources(ActiveUIStyle, ActiveFont, _font, sheet, NativeSprites.Require(ActiveUIStyle));
             if (_font != null)
             {
                 _fontCache[ActiveFont] = _font;

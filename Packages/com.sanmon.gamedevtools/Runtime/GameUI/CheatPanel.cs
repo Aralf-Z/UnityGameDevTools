@@ -239,9 +239,11 @@ namespace Sanmon.GameDevTools.GameUI
 
             if (loadedBefore != _loaded || _displayCommands.Count != previousCount)
             {
-                _count.text = _displayIndex < _filtered.Count
+                var countText = _displayIndex < _filtered.Count
                     ? Localization.Format("ui.CheatPanel.Tick", ("p0", (object)(_displayIndex)), ("p1", (object)(_filtered.Count)))
                     : Localization.Format("ui.CheatPanel.Tick.2", ("p0", (object)(_filtered.Count)));
+
+                _text.SetText(_count, countText);
             }
 
             if (_restoreSelectionPending && _loaded && _displayIndex == _filtered.Count)
@@ -263,10 +265,13 @@ namespace Sanmon.GameDevTools.GameUI
         {
             _tagFilter.RefreshLanguage();
 
-            _description.text = _showingMacros
+            var description = _showingMacros
                 ? Localization.Get("ui.CheatPanel.ShowMacros")
                 : _selected?.Alias ?? Localization.Get("ui.CheatPanel.ShowCommand");
-            _count.text = Localization.Format("ui.CheatPanel.Filter", ("p0", (object)_filtered.Count));
+            var countText = Localization.Format("ui.CheatPanel.Filter", ("p0", (object)_filtered.Count));
+
+            _text.SetText(_description, description);
+            _text.SetText(_count, countText);
             _details.RefreshLanguage();
             _presets.RefreshLanguage();
             _macroGrid.RefreshLanguage();
@@ -421,7 +426,9 @@ namespace Sanmon.GameDevTools.GameUI
             _displayIndex = 0;
             _restoreSelectionPending = true;
             _commandsView.RefreshItems();
-            _count.text = Localization.Format("ui.CheatPanel.Filter", ("p0", (object)(_filtered.Count)));
+            var countText = Localization.Format("ui.CheatPanel.Filter", ("p0", (object)(_filtered.Count)));
+
+            _text.SetText(_count, countText);
             if (!preserveSelection && !_showingMacros && (_selected == null || !_filtered.Contains(_selected)))
             {
                 ShowCommand(null);
@@ -453,7 +460,9 @@ namespace Sanmon.GameDevTools.GameUI
             var hasPresets = wrapper?.ParameterDefines?.Count > 0;
 
             _form.EnableInClassList("is-hidden", wrapper == null || hasPresets);
-            _description.text = wrapper?.Alias ?? Localization.Get("ui.CheatPanel.ShowCommand");
+            var description = wrapper?.Alias ?? Localization.Get("ui.CheatPanel.ShowCommand");
+
+            _text.SetText(_description, description);
             _commandsView.RefreshItems();
         }
 
@@ -466,7 +475,9 @@ namespace Sanmon.GameDevTools.GameUI
             _selected = null;
             _presets.SetCommand(null);
             _form.AddToClassList("is-hidden");
-            _description.text = Localization.Get("ui.CheatPanel.ShowMacros");
+            var description = Localization.Get("ui.CheatPanel.ShowMacros");
+
+            _text.SetText(_description, description);
             _btnMacroEntry.AddToClassList("selected");
             _macroGrid.SetVisible(_visible);
             _commandsView.RefreshItems();

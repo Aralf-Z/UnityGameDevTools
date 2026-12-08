@@ -117,7 +117,7 @@ namespace Sanmon.GameDevTools.GameUI
         internal static string Get(string key, string fallback = null)
         {
             EnsureInitialized();
-            if (_resolved.TryGetValue(key, out var value)) return Icons.Resolve(FormatConfig(value));
+            if (_resolved.TryGetValue(key, out var value)) return FormatConfig(value);
 
             Report("key:" + key, "Missing localization key: " + key);
             return fallback ?? key;

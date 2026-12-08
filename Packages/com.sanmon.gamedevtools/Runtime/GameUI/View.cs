@@ -309,6 +309,11 @@ namespace Sanmon.GameDevTools.GameUI
             {
                 if (_panelSettings != null)
                 {
+                    if (_panelSettings.textSettings != null)
+                    {
+                        UnityEngine.Object.Destroy(_panelSettings.textSettings);
+                    }
+
                     UnityEngine.Object.Destroy(_panelSettings);
                 }
             }, failures);

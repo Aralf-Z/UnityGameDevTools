@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Sanmon.GameDevTools.GameUI
@@ -10,7 +11,11 @@ namespace Sanmon.GameDevTools.GameUI
         {
             var style = element.resolvedStyle;
 
-            return HashCode.Combine(Factory.AppearanceVersion, Localization.Version, style.unityFontDefinition, style.unityFont, style.unityFontStyleAndWeight, style.fontSize, style.letterSpacing, style.wordSpacing);
+            var font = HashCode.Combine(Factory.AppearanceVersion, Localization.Version, style.unityFontDefinition, style.unityFont, style.unityFontStyleAndWeight, style.fontSize, style.letterSpacing, style.wordSpacing);
+            var transform = element.worldTransform;
+            var scale = HashCode.Combine(Screen.width, Screen.height, Screen.dpi);
+            var text = element as TextElement;
+            return HashCode.Combine(font, style.unityParagraphSpacing, style.whiteSpace, text?.enableRichText, text?.parseEscapeSequences, transform.m00, transform.m11, scale);
         }
     }
 }

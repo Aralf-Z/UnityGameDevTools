@@ -107,12 +107,16 @@ namespace Sanmon.GameDevTools.GameUI
             InitializeAppearanceCache(sheet);
             GameObject window = null;
             PanelSettings instance = null;
+            PanelTextSettings textSettings = null;
 
             try
             {
                 instance = UnityEngine.Object.Instantiate(settings);
                 instance.hideFlags = HideFlags.DontSave;
                 instance.themeStyleSheet = theme;
+                var sprites = NativeSprites.Require(selected);
+                textSettings = NativeSprites.CreateSettings(settings.textSettings, sprites);
+                instance.textSettings = textSettings;
                 ConfigurePanelScale(instance);
                 window = new GameObject("GameDevTools (UI Toolkit)")
                 { hideFlags = HideFlags.DontSave };
@@ -142,6 +146,11 @@ namespace Sanmon.GameDevTools.GameUI
                 {
                     window.SetActive(false);
                     UnityEngine.Object.Destroy(window);
+                }
+
+                if (textSettings != null)
+                {
+                    UnityEngine.Object.Destroy(textSettings);
                 }
 
                 if (instance != null)

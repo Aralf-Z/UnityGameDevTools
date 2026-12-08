@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Sanmon.GameDevTools.GameUI
 {
-    /// <summary> Auto 识别纯图标按钮, Inline 跟随字号, Control 使用固定图标框. </summary>
     internal enum MixedTextMode
     {
         Auto = 0,
@@ -16,22 +16,26 @@ namespace Sanmon.GameDevTools.GameUI
         Control = 2
     }
 
-    /// <summary> 在原文本控件内组合 Image 和 Label, 保留按钮及字段标签的原有交互. </summary>
+    /// <summary> 将业务图标标记转换为原生 Sprite 富文本, 排版和省略均由 TextCore 完成. </summary>
     internal static partial class MixedText
     {
-        /// <summary> 所有纯图标控件共用的 Image 边长, 单位为面板像素. </summary>
         internal const float CONTROL_ICON_SIZE = 24f;
 
         private const string CONTROL_CLASS = "icon-control";
 
         private const string INDICATOR_CLASS = "icon-indicator";
+
         private const int GLYPH_BATCH_SIZE = 4;
 
-        private static readonly ConditionalWeakTable<TextElement, Binding> _bindings = new(); // 控件回收后不延长其生命周期.
+        private static readonly Regex _markup = new("<[^>]*>", RegexOptions.Compiled);
+
+        private static readonly Regex _nativeTokens = new("(?<literal>(?i:</?noparse>))|<icon=(?<key>[A-Za-z0-9_-]+)>", RegexOptions.Compiled);
+
+        private static readonly ConditionalWeakTable<TextElement, Binding> _bindings = new();
 
         private static readonly List<WeakReference<Binding>> _live = new();
 
-        internal static void SetText(TextElement element, string source, MixedTextMode mode = MixedTextMode.Auto, InlineLayout.Result preparedLayout = null)
+        internal static void SetText(TextElement element, string source, MixedTextMode mode = MixedTextMode.Auto)
         {
             source ??= string.Empty;
             if (!Icons.tokens.IsMatch(source))
@@ -48,12 +52,12 @@ namespace Sanmon.GameDevTools.GameUI
                 _live.Add(new WeakReference<Binding>(binding));
             }
 
-            binding.SetText(source, mode, preparedLayout);
+            binding.SetText(source, mode);
         }
 
         internal static string GetText(TextElement element)
         {
-            if (_bindings.TryGetValue(element, out var binding) && string.IsNullOrEmpty(element.text)) return binding.Source;
+            if (_bindings.TryGetValue(element, out var binding) && element.text == binding.Rendered) return binding.Source;
 
             return element.text ?? string.Empty;
         }
@@ -71,18 +75,37 @@ namespace Sanmon.GameDevTools.GameUI
 
         internal static Vector2 Measure(TextElement element, string text, float width, bool wrap)
         {
-            text = Icons.Resolve(text);
-            if (_bindings.TryGetValue(element, out var binding) && binding.IsControl && IsSingleIcon(text)) return new Vector2(CONTROL_ICON_SIZE, CONTROL_ICON_SIZE);
+            var richText = element.enableRichText;
+            var control = false;
+            if (_bindings.TryGetValue(element, out var binding))
+            {
+                richText = binding.RichText;
+                control = binding.IsControl;
+            }
 
-            if (Icons.tokens.IsMatch(text)) return BuildLayout(element, text, width, wrap).Size;
-
-            return element.MeasureTextSize(text, wrap ? width : 0, wrap ? VisualElement.MeasureMode.Exactly : VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined);
+            var icons = Icons.tokens.IsMatch(text ?? string.Empty);
+            var native = icons
+                ? Format(text, richText, control)
+                : text ?? string.Empty;
+            var widthMode = wrap
+                ? VisualElement.MeasureMode.Exactly
+                : VisualElement.MeasureMode.Undefined;
+            var original = element.enableRichText;
+            element.enableRichText = richText || icons;
+            try
+            {
+                return element.MeasureTextSize(native, wrap ? width : 0, widthMode, 0, VisualElement.MeasureMode.Undefined);
+            }
+            finally
+            {
+                element.enableRichText = original;
+            }
         }
 
-        internal static void RefreshAll()
-        {
-            Visit(binding => binding.Refresh());
-        }
+        /// <summary> 帮助正文保留代码字面量, 只有业务图标标记参与原生排版. </summary>
+        internal static string Escape(string source) => Format(source ?? string.Empty, false, false);
+
+        internal static void RefreshAll() => Visit(binding => binding.Refresh());
 
         internal static void Release(VisualElement root)
         {
@@ -97,61 +120,24 @@ namespace Sanmon.GameDevTools.GameUI
             });
         }
 
-        /// <summary> 关闭 Domain Reload 时清理上一次运行的图文节点. </summary>
         internal static void Reset()
         {
             Visit(binding => Unbind(binding.Element));
             _live.Clear();
         }
 
-        internal static IEnumerable<int> MeasureHeightSteps(TextElement element, string text, float width, float availableHeight, IDictionary<string, float> widths, HashSet<string> warmedGlyphs, Action<float, InlineLayout.Result> complete)
+        /// <summary> 冷字形分批准备, 最终页高和显示共用原生富文本规则. </summary>
+        internal static IEnumerable<int> MeasureHeightSteps(TextElement element, string nativeText, float width, HashSet<string> warmedGlyphs, Action<float> complete)
         {
-            text = Icons.Resolve(text);
-            if (!Icons.tokens.IsMatch(text))
-            {
-                foreach (var step in WarmGlyphs(element, text, warmedGlyphs))
-                {
-                    yield return step;
-                }
-
-                var size = element.MeasureTextSize(text, width, VisualElement.MeasureMode.Exactly, 0, VisualElement.MeasureMode.Undefined);
-
-                complete(size.y, null);
-                yield return 0;
-                yield break;
-            }
-
-            var fontSize = LayoutFontSize(element);
-            var line = NativeMeasure(element, "Mg", fontSize);
-            var layout = new InlineLayout(width, fontSize, line.y, value => CachedWidth(element, value, fontSize, widths), true);
-
-            yield return 0;
-            foreach (var step in layout.Append(text))
-            {
-                yield return step;
-                if (layout.Size.y > availableHeight)
-                {
-                    complete(layout.Size.y, null);
-                    yield break;
-                }
-            }
-
-            layout.AlignRows(element.resolvedStyle.unityTextAlign);
-            complete(layout.Size.y, new InlineLayout.Result(layout.Size, layout.parts));
-        }
-
-        // 通过正文自身的字体及后备链，每步只生成少量冷字形，再做整段原生换行测量。
-        private static IEnumerable<int> WarmGlyphs(TextElement element, string text, HashSet<string> warmedGlyphs)
-        {
-            var characters = element.resolvedStyle.unityFontDefinition.fontAsset?.characterLookupTable;
-            var elements = StringInfo.GetTextElementEnumerator(text);
+            var visible = _markup.Replace(nativeText, string.Empty);
+            var elements = StringInfo.GetTextElementEnumerator(visible);
             var batch = new StringBuilder();
             var count = 0;
-
             while (elements.MoveNext())
             {
                 var glyph = elements.GetTextElement();
-                if (string.IsNullOrWhiteSpace(glyph) || (glyph.Length == 1 && characters?.ContainsKey(glyph[0]) == true) || !warmedGlyphs.Add(glyph)) continue;
+                if (string.IsNullOrWhiteSpace(glyph) || !warmedGlyphs.Add(glyph)) continue;
+
                 batch.Append(glyph);
                 count++;
                 if (count < GLYPH_BATCH_SIZE) continue;
@@ -162,54 +148,76 @@ namespace Sanmon.GameDevTools.GameUI
                 yield return 0;
             }
 
-            if (count == 0) yield break;
-            element.MeasureTextSize(batch.ToString(), 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined);
+            if (batch.Length > 0)
+            {
+                element.MeasureTextSize(batch.ToString(), 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined);
+                yield return 0;
+            }
+
+            var size = element.MeasureTextSize(nativeText, width, VisualElement.MeasureMode.Exactly, 0, VisualElement.MeasureMode.Undefined);
+            complete(size.y);
             yield return 0;
         }
 
-        private static float CachedWidth(TextElement element, string text, float fontSize, IDictionary<string, float> widths)
+        private static string Format(string source, bool richText, bool control)
         {
-            if (widths.TryGetValue(text, out var width)) return width;
+            var result = new StringBuilder();
+            var offset = 0;
+            var literal = false;
+            foreach (Match match in _nativeTokens.Matches(source))
+            {
+                AppendText(result, source.Substring(offset, match.Index - offset), richText);
+                if (richText && match.Groups["literal"].Success)
+                {
+                    literal = match.Value[1] != '/';
+                    result.Append(match.Value);
+                }
+                else if (literal)
+                {
+                    result.Append(match.Value);
+                }
+                else if (match.Groups["key"].Success)
+                {
+                    AppendIcon(result, match.Groups["key"].Value, control);
+                }
+                else
+                {
+                    AppendText(result, match.Value, richText);
+                }
 
-            width = NativeMeasure(element, text, fontSize).x;
-            widths[text] = width;
-            return width;
+                offset = match.Index + match.Length;
+            }
+
+            AppendText(result, source.Substring(offset), richText);
+            return result.ToString();
         }
 
-        private static float LayoutFontSize(TextElement element)
+        private static void AppendText(StringBuilder result, string text, bool richText)
         {
-            var fontSize = element.resolvedStyle.fontSize;
-
-            return Finite(fontSize) && fontSize > 0 ? fontSize : 14f;
+            var native = richText
+                ? text
+                : text.Replace("<", "<noparse><</noparse>");
+            result.Append(native);
         }
 
-        private static InlineLayout BuildLayout(TextElement element, string text, float width, bool wrap)
+        private static void AppendIcon(StringBuilder result, string key, bool control)
         {
-            var fontSize = LayoutFontSize(element);
-            var line = NativeMeasure(element, "Mg", fontSize);
+            if (!NativeSprites.Contains(key))
+            {
+                result.Append(key);
+                return;
+            }
 
-            return InlineLayout.Build(text, width, fontSize, line.y, value => NativeMeasure(element, value, fontSize).x, wrap);
-        }
+            if (control) result.Append("<size=24>");
 
-        private static Vector2 NativeMeasure(TextElement element, string text, float fontSize)
-        {
-            var measured = element.MeasureTextSize(text, 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined);
-
-            if (Finite(measured.x) && Finite(measured.y) && measured.y > 0) return measured;
-
-            return new Vector2(text.Length * fontSize * .5f, fontSize);
-        }
-
-        private static bool Finite(float value)
-        {
-            return !float.IsNaN(value) && !float.IsInfinity(value);
+            result.Append("<sprite name=\"").Append(key).Append("\" tint=0>");
+            if (control) result.Append("</size>");
         }
 
         private static bool IsSingleIcon(string source)
         {
             var text = source.Trim();
             var match = Icons.tokens.Match(text);
-
             return match.Success && match.Index == 0 && match.Length == text.Length;
         }
 

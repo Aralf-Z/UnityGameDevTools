@@ -1,0 +1,8 @@
+{
+  "name": "GameDevTools.Runtime.Tests",
+  "rootNamespace": "Sanmon.GameDevTools.Tests",
+  "references": ["GameDevTools.Runtime"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}
