@@ -243,7 +243,12 @@ namespace Sanmon.GameDevTools.GameUI
 
         internal void ReleaseRows()
         {
-            _host.Clear();
+            // 测量行不属于对象池, 清理日志时保留其面板连接和已解析样式.
+            foreach (var row in _pool)
+            {
+                row.root.RemoveFromHierarchy();
+            }
+
             _pool.Clear();
             _activeRows.Clear();
             _boundRows.Clear();

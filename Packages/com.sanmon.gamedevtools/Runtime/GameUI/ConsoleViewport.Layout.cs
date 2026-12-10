@@ -79,7 +79,7 @@ namespace Sanmon.GameDevTools.GameUI
 
         private bool EnsureMetrics()
         {
-            if (_measureRow == null) return false;
+            if (_measureRow == null || _measureRow.text.panel == null) return false;
 
             var style = _measureRow.text.resolvedStyle;
 
