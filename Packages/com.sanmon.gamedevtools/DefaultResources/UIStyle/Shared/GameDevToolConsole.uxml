@@ -7,11 +7,11 @@
             <ui:Button name="helpConsole" text="@loc:icon.help" class="icon-button help-button" />
         </ui:VisualElement>
         <ui:VisualElement class="console-filter-toolbar">
-            <ui:Button name="consoleNewLogs" text="@loc:ui.Console.consoleNewLogs.text" class="is-hidden" />
             <ui:VisualElement class="console-display-options console-log-functions">
                 <ui:Toggle name="consoleIconsToggle" text="@loc:icon.type" class="icon-button console-toolbar-button console-display-toggle" />
                 <ui:Toggle name="consoleTimestampsToggle" text="@loc:icon.timestamp" class="icon-button console-toolbar-button console-display-toggle" />
                 <ui:Button name="consoleCollapse" text="@loc:icon.collapse" class="icon-button console-toolbar-button icon-switch-button" />
+                <ui:Button name="consoleNewLogs" text="@loc:ui.Console.consoleNewLogs.text" class="is-hidden" />
             </ui:VisualElement>
             <ui:VisualElement class="console-command-actions console-log-functions">
                 <ui:Button name="clearOutput" text="@loc:icon.clear" class="icon-button console-toolbar-button" />

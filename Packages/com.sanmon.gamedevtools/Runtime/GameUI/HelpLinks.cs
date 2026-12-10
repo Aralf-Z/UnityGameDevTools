@@ -20,13 +20,25 @@ namespace Sanmon.GameDevTools.GameUI
             foreach (Match match in _markup.Matches(source))
             {
                 text.Append(source, offset, match.Index - offset);
+                offset = match.Index + match.Length;
                 if (TryGetTarget(match.Groups[2].Value, out var target))
                 {
-                    links.Add(new HelpLink(text.Length, match.Groups[1].Length, target));
-                }
+                    if (text.Length == 0 || !char.IsWhiteSpace(text[text.Length - 1]))
+                    {
+                        text.Append(' ');
+                    }
 
-                text.Append(match.Groups[1].Value);
-                offset = match.Index + match.Length;
+                    links.Add(new HelpLink(text.Length, match.Groups[1].Length, target));
+                    text.Append(match.Groups[1].Value);
+                    if (offset == source.Length || !char.IsWhiteSpace(source[offset]))
+                    {
+                        text.Append(' ');
+                    }
+                }
+                else
+                {
+                    text.Append(match.Groups[1].Value);
+                }
             }
 
             text.Append(source, offset, source.Length - offset);
@@ -62,9 +74,9 @@ namespace Sanmon.GameDevTools.GameUI
                 if (end <= start) continue;
 
                 result.Append(Escape(text.Substring(cursor, start - cursor)));
-                result.Append("<link=\"").Append(link.target.Id).Append("\"><color=#").Append(htmlColor).Append("><u>");
+                result.Append("<link=\"").Append(link.target.Id).Append("\"><color=#").Append(htmlColor).Append('>');
                 result.Append(Escape(text.Substring(start, end - start)));
-                result.Append("</u></color></link>");
+                result.Append("</color></link>");
                 cursor = end;
             }
 

@@ -8,10 +8,6 @@ namespace Sanmon.GameDevTools.GameUI
     /// <summary> 文字会话持有的共享动态字体, 生命周期覆盖 TextCore 的静态更新队列. </summary>
     internal static class RuntimeFonts
     {
-        private const uint UNDERLINE_CHARACTER = 0x5F;
-
-        private const int UNDERLINE_ATLAS_SIZE = 128;
-
         private static readonly Dictionary<Font, Entry> _fonts = new();
 
         private static readonly List<Entry> _retired = new(); // 已替换的字体随文字会话回收, 保留 TextCore 尚未消费的引用.
@@ -92,8 +88,6 @@ namespace Sanmon.GameDevTools.GameUI
         {
             internal readonly FontAsset asset;
 
-            private readonly FontAsset _underline;
-
             private int _checkedGlyphs = -1;
 
             private int _checkedAtlases = -1; // 图集页数改变时也重新检查字形引用.
@@ -111,14 +105,11 @@ namespace Sanmon.GameDevTools.GameUI
                 asset.hideFlags = HideFlags.HideAndDontSave;
                 asset.isMultiAtlasTexturesEnabled = true;
                 asset.material.hideFlags = HideFlags.HideAndDontSave;
-                _underline = CreateUnderline(source);
             }
 
             internal bool IsValid()
             {
                 if (asset == null || asset.material == null) return false;
-
-                if (_underline == null || _underline.material == null || _underline.atlasTexture == null || _underline.material.mainTexture != _underline.atlasTexture) return false;
 
                 var textures = asset.atlasTextures;
                 var count = asset.atlasTextureCount;
@@ -149,13 +140,6 @@ namespace Sanmon.GameDevTools.GameUI
             /// <summary> 追加图集页也保持运行时所有权, 不只保护第一页纹理. </summary>
             internal void ProtectTextures()
             {
-                // TextCore 的同字体多图集路径沿用正文材质, 独立字形资产使装饰线使用自己的材质.
-                if (_underline.characterLookupTable.TryGetValue(UNDERLINE_CHARACTER, out var character))
-                {
-                    asset.characterLookupTable[UNDERLINE_CHARACTER] = character;
-                }
-
-                _underline.atlasTexture.hideFlags = HideFlags.HideAndDontSave;
                 var textures = asset.atlasTextures;
 
                 for (var index = 0; index < asset.atlasTextureCount; index++)
@@ -173,22 +157,6 @@ namespace Sanmon.GameDevTools.GameUI
             public void Dispose()
             {
                 DestroyResource(asset);
-                DestroyResource(_underline);
-            }
-
-            // 与正文字体保持相同的字形度量, 只准备下划线和删除线共用的下划线字符.
-            private FontAsset CreateUnderline(Font source)
-            {
-                var result = FontAsset.CreateFontAsset(source, (int)asset.faceInfo.pointSize, asset.atlasPadding, asset.atlasRenderMode, UNDERLINE_ATLAS_SIZE, UNDERLINE_ATLAS_SIZE);
-
-                if (result == null) throw new InvalidOperationException("Cannot create GameDevTools underline FontAsset: " + source.name);
-
-                result.name = source.name + " (GameDevTools Underline)";
-                result.hideFlags = HideFlags.HideAndDontSave;
-                result.material.hideFlags = HideFlags.HideAndDontSave;
-                result.isMultiAtlasTexturesEnabled = false;
-                result.TryAddCharacters("_");
-                return result;
             }
         }
     }

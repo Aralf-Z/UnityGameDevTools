@@ -29,7 +29,7 @@ namespace Sanmon.GameDevTools.GameUI
         private static Dictionary<HelpTopic, HelpSection> CreateTopics() => new()
         {
             [HelpTopic.Window] = CreateTopic(HelpTopic.Window, 4),
-            [HelpTopic.ToolSettings] = CreateTopic(HelpTopic.ToolSettings, 2),
+            [HelpTopic.ToolSettings] = CreateTopic(HelpTopic.ToolSettings, 1),
             [HelpTopic.Console] = CreateTopic(HelpTopic.Console, 7),
             [HelpTopic.Stack] = CreateTopic(HelpTopic.Stack, 1),
             [HelpTopic.ConsoleSettings] = CreateTopic(HelpTopic.ConsoleSettings, 1),
