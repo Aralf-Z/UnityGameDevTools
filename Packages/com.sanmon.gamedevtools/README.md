@@ -8,7 +8,7 @@
 
 - **控制台**：命令补全、属性读写、输入历史、日志筛选与折叠、堆栈查看和复制。
 - **作弊器**：分类搜索、参数表单、业务预设、命令置顶和可保存的搜索历史。
-- **宏**：内置宏、游戏内宏编辑、循环、异步等待、编译诊断和停止执行。
+- **宏**：内置宏、游戏内宏编辑、循环、异步等待、编译诊断和停止执行。两个快捷宏可分别设置快捷键。
 - **浮标**：拖动停靠、最近日志、双快捷宏、FPS / 平均 FPS / 1% Low / 帧耗时曲线。
 
 ## 安装与使用
@@ -16,7 +16,7 @@
 Unity 基线为 **2022.3**，开发工程使用 **2022.3.62f3**。在 Package Manager 中通过 Git URL 订阅：
 
 ```text
-https://github.com/Aralf-Z/UnityGameDevTools.git?path=/Packages/com.sanmon.gamedevtools#v1.0.2
+https://github.com/Aralf-Z/UnityGameDevTools.git?path=/Packages/com.sanmon.gamedevtools#v1.0.3
 ```
 
 本地安装选择 `Packages/com.sanmon.gamedevtools/package.json`。场景中添加 `Sanmon.GameDevTools.GameDevToolsController`，启用旧 Input Manager 或 Both。Inspector 中“开关键启用”默认勾选，进入 Play Mode 可按反引号键打开；可调用 `GameDevToolsController.Instance.SetShortcutEnabled(false)` 设置按键开关是否启用。自定义 asmdef 需引用 `GameDevTools.Runtime`。
